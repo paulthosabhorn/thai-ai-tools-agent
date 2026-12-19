@@ -232,32 +232,32 @@ def enrich_candidate(
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
 
-    chosen_provider = ""
-    chosen_model = ""
-    is_free_tier = True
+    provider_attempts: list[tuple[str, str, str, bool]] = []
+    gemini_model = str(provider_cfg.get("gemini_model", "gemini-2.5-flash"))
+    openrouter_model = str(provider_cfg.get("openrouter_model", "openrouter/free"))
+    gemini_free = os.environ.get("AI_PAID_TIER", "").lower() != "true"
+    openrouter_free = (":free" in openrouter_model) or (openrouter_model == "openrouter/free")
 
-    if provider == "gemini" and gemini_key:
-        chosen_provider = "gemini"
-        chosen_model = str(provider_cfg.get("gemini_model", "gemini-2.5-flash"))
-        is_free_tier = os.environ.get("AI_PAID_TIER", "").lower() != "true"
-    elif openrouter_key:
-        chosen_provider = "openrouter"
-        chosen_model = str(provider_cfg.get("openrouter_model", "google/gemini-2.0-flash-exp:free"))
-        is_free_tier = ":free" in chosen_model
-    elif gemini_key:
-        chosen_provider = "gemini"
-        chosen_model = str(provider_cfg.get("gemini_model", "gemini-2.5-flash"))
-        is_free_tier = os.environ.get("AI_PAID_TIER", "").lower() != "true"
+    if provider == "openrouter":
+        if openrouter_key:
+            provider_attempts.append(("openrouter", openrouter_model, openrouter_key, openrouter_free))
+        if gemini_key:
+            provider_attempts.append(("gemini", gemini_model, gemini_key, gemini_free))
+    else:
+        if gemini_key:
+            provider_attempts.append(("gemini", gemini_model, gemini_key, gemini_free))
+        if openrouter_key:
+            provider_attempts.append(("openrouter", openrouter_model, openrouter_key, openrouter_free))
 
-    if chosen_provider:
+    for chosen_provider, chosen_model, api_key, is_free_tier in provider_attempts:
         decision = budget_guard.can_call_ai(is_free_tier=is_free_tier)
         if decision.allowed:
             prompt = _build_prompt(candidate, verification)
             try:
                 if chosen_provider == "gemini":
-                    raw_text, in_tok, out_tok = _call_gemini(prompt, chosen_model, gemini_key)
+                    raw_text, in_tok, out_tok = _call_gemini(prompt, chosen_model, api_key)
                 else:
-                    raw_text, in_tok, out_tok = _call_openrouter(prompt, chosen_model, openrouter_key)
+                    raw_text, in_tok, out_tok = _call_openrouter(prompt, chosen_model, api_key)
 
                 budget_guard.record_usage(
                     provider=chosen_provider,

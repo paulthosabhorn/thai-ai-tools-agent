@@ -144,11 +144,13 @@ def run_pipeline(
 
         # 2.5 Upgrade up to 2 older rule-based tools into full Thai AI reviews when an AI key is available
         upgraded = 0
+        upgrade_attempts = 0
         for idx, item in enumerate(tools):
-            if upgraded >= 2:
+            if upgraded >= 2 or upgrade_attempts >= 2:
                 break
             if item.get("enriched_by") != "rule-based-zero-cost" or item.get("verified_status") != "verified":
                 continue
+            upgrade_attempts += 1
             cand = ResearchCandidate(
                 name=str(item.get("name", "")),
                 url=str(item.get("url", "")),
@@ -169,6 +171,9 @@ def run_pipeline(
                 tools[idx] = re_enriched
                 upgraded += 1
                 print(f"[upgrade] {item['name']} -> {re_enriched.get('enriched_by')}")
+            else:
+                # Stop retrying immediately if the AI provider returned an error/fallback
+                break
 
     # Persist updated database & budget ledger
     save_json(data_dir / "tools.json", tools)

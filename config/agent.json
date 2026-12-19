@@ -11,7 +11,7 @@
   "ai_provider": {
     "provider": "gemini",
     "gemini_model": "gemini-2.5-flash",
-    "openrouter_model": "google/gemini-2.0-flash-exp:free",
+    "openrouter_model": "openrouter/free",
     "estimated_usd_per_1m_input_tokens": 0.30,
     "estimated_usd_per_1m_output_tokens": 2.50,
     "fallback_to_rule_based_when_capped": true

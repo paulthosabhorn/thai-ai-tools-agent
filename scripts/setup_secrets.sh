@@ -9,11 +9,18 @@ echo "ระบบจะไม่บันทึกคีย์ลงไฟล�
 echo "(ตัวไหนยังไม่ใช้ กด Enter ข้ามได้ทุกข้อ)"
 echo ""
 
-read -r -s -p "1) GEMINI_API_KEY (สร้างฟรี Free Tier ที่ https://aistudio.google.com/apikey): " GEMINI_KEY
+read -r -s -p "1) GEMINI_API_KEY (สร้างฟรี Free Tier ในโปรเจกต์ใหม่ที่ https://aistudio.google.com/apikey — ข้ามได้): " GEMINI_KEY
 echo ""
 if [[ -n "$GEMINI_KEY" ]]; then
   printf "%s" "$GEMINI_KEY" | "$GH_BIN" secret set GEMINI_API_KEY -R "$REPO"
   echo "   ✓ บันทึก GEMINI_API_KEY เรียบร้อย"
+fi
+
+read -r -s -p "1b) OPENROUTER_API_KEY (ทางเลือกฟรี 0 บาท ไม่ต้องผูกบัตร https://openrouter.ai/keys — ข้ามได้): " OR_KEY
+echo ""
+if [[ -n "$OR_KEY" ]]; then
+  printf "%s" "$OR_KEY" | "$GH_BIN" secret set OPENROUTER_API_KEY -R "$REPO"
+  echo "   ✓ บันทึก OPENROUTER_API_KEY เรียบร้อย"
 fi
 
 read -r -s -p "2) GMAIL_APP_PASSWORD 16 หลักของ paulthosabhorn@gmail.com (https://myaccount.google.com/apppasswords): " GMAIL_PW
