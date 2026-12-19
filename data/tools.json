@@ -197,10 +197,9 @@
     "source_name": "Curated Seed (Official)",
     "source_url": "https://github.com/ollama/ollama",
     "is_open_source": true,
-    "verified_status": "blocked_policy",
+    "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T21:57:56+07:00",
-    "policy_reason": "Destination page blocked: ไม่ผ่านเกณฑ์กฎหมาย/จริยธรรม (พบคำต้องห้าม: phishing)"
+    "last_verified_at": "2026-12-19T21:57:56+07:00"
   },
   {
     "slug": "canva",
