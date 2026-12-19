@@ -5,26 +5,26 @@
 
 ---
 
-2/5 **Openclaw** (Open-Source ฟรี)
-• เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: OpenClaw is an open-source AI agent that uses a computer to get work done. Build websites, auto
+2/5 **Ohmyzsh** (Open-Source ฟรี)
+• เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Oh My Zsh is a popular open-source Zsh configuration framework loved by developers worldwide. I
 • ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/openclaw.html
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ohmyzsh.html
 
 ---
 
-3/5 **ECC** (Open-Source ฟรี)
-• เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: The operating layer for agent harnesses: skills, hooks, Plan Canvas, unified memory, compute wo
+3/5 **AutoGPT** (Open-Source ฟรี)
+• เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Build your team of AI Experts for content, sales, research, and recurring work. Share the conte
 • ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ecc.html
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/autogpt.html
 
 ---
 
-4/5 **Hermes Agent** (Open-Source ฟรี)
-• เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skil
+4/5 **Prompts.Chat** (Open-Source ฟรี)
+• เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Free, open-source AI prompts library, formerly Awesome ChatGPT Prompts. Discover, copy and shar
 • ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/hermes-agent.html
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/prompts-chat.html
 
 ---
 
-5/5 รวมทั้งหมด 23 เครื่องมือที่ระบบตรวจลิงก์ให้อัตโนมัติทุกวัน + โหลดตัวอย่าง CSV ฟรีได้ที่:
+5/5 รวมทั้งหมด 28 เครื่องมือที่ระบบตรวจลิงก์ให้อัตโนมัติทุกวัน + โหลดตัวอย่าง CSV ฟรีได้ที่:
 https://paulthosabhorn.github.io/thai-ai-tools-agent

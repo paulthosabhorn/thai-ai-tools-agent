@@ -25,7 +25,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T21:57:46+07:00",
+    "last_verified_at": "2026-12-19T22:01:16+07:00",
     "consecutive_failures": 0
   },
   {
@@ -54,7 +54,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "last_verified_at": "2026-12-19T22:01:25+07:00",
     "consecutive_failures": 0
   },
   {
@@ -315,7 +315,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:13+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "excalidraw",
@@ -343,7 +344,8 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:14+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "open-webui",
@@ -371,7 +373,8 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:14+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "github-actions",
@@ -399,7 +402,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:14+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "whisper-cpp",
@@ -427,7 +431,8 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:15+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "gumroad",
@@ -455,7 +460,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:15+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "cloudflare-pages",
@@ -483,7 +489,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:15+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "deepl",
@@ -511,7 +518,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T22:01:16+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "openclaw",
@@ -662,5 +670,155 @@
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T21:57:59+07:00",
     "last_verified_at": "2026-12-19T21:57:59+07:00"
+  },
+  {
+    "slug": "ohmyzsh",
+    "name": "Ohmyzsh",
+    "url": "https://ohmyz.sh",
+    "category": "coding",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Oh My Zsh is a popular open-source Zsh configuration framework loved by developers worldwide. I",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Oh My Zsh is a popular open-source Zsh configuration framework loved by developers worldwide. It includes 300+ plugins, themes, and tweaks to supercharge your terminal experience.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/ohmyzsh/ohmyzsh",
+    "is_open_source": true,
+    "stars": 191385,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:01:35+07:00",
+    "last_verified_at": "2026-12-19T22:01:35+07:00"
+  },
+  {
+    "slug": "autogpt",
+    "name": "AutoGPT",
+    "url": "https://agpt.co",
+    "category": "automation",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Build your team of AI Experts for content, sales, research, and recurring work. Share the conte",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Build your team of AI Experts for content, sales, research, and recurring work. Share the context, connect your tools, and let Otto coordinate.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/Significant-Gravitas/AutoGPT",
+    "is_open_source": true,
+    "stars": 188615,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:01:35+07:00",
+    "last_verified_at": "2026-12-19T22:01:35+07:00"
+  },
+  {
+    "slug": "prompts-chat",
+    "name": "Prompts.Chat",
+    "url": "https://prompts.chat",
+    "category": "opensource",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Free, open-source AI prompts library, formerly Awesome ChatGPT Prompts. Discover, copy and shar",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Free, open-source AI prompts library, formerly Awesome ChatGPT Prompts. Discover, copy and share thousands of prompts for ChatGPT, Claude, Gemini and more.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/f/prompts.chat",
+    "is_open_source": true,
+    "stars": 180363,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:01:36+07:00",
+    "last_verified_at": "2026-12-19T22:01:36+07:00"
+  },
+  {
+    "slug": "agency-agents",
+    "name": "Agency Agents",
+    "url": "https://github.com/msitarzewski/agency-agents",
+    "category": "automation",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, fro",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables. - msitarzewski/a",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/msitarzewski/agency-agents",
+    "is_open_source": true,
+    "stars": 176895,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:01:36+07:00",
+    "last_verified_at": "2026-12-19T22:01:36+07:00"
+  },
+  {
+    "slug": "transformers",
+    "name": "Transformers",
+    "url": "https://huggingface.co/docs/transformers/index",
+    "category": "design",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: We’re on a journey to advance and democratize artificial intelligence through open source and o",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/huggingface/transformers",
+    "is_open_source": true,
+    "stars": 170013,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:01:37+07:00",
+    "last_verified_at": "2026-12-19T22:01:37+07:00"
   }
 ]
