@@ -328,7 +328,8 @@ def verify_slip_via_gemini_vision(
         "generationConfig": {
             "temperature": 0.0,
             "responseMimeType": "application/json",
-            "maxOutputTokens": 400,
+            "maxOutputTokens": 350,
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
     req = urllib.request.Request(

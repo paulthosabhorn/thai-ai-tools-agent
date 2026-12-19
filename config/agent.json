@@ -1,9 +1,10 @@
 {
   "budget": {
     "monthly_cap_thb": 100.0,
-    "thb_per_usd": 35.0,
+    "thb_per_usd": 36.0,
     "free_tier_only": true,
-    "max_ai_calls_per_run": 8,
+    "max_ai_calls_per_run": 5,
+    "max_ai_calls_per_day": 15,
     "max_ai_calls_per_month": 200,
     "warning_threshold_pct": 80
   },
@@ -11,8 +12,8 @@
     "provider": "gemini",
     "gemini_model": "gemini-2.5-flash",
     "openrouter_model": "google/gemini-2.0-flash-exp:free",
-    "estimated_usd_per_1m_input_tokens": 0.15,
-    "estimated_usd_per_1m_output_tokens": 0.60,
+    "estimated_usd_per_1m_input_tokens": 0.30,
+    "estimated_usd_per_1m_output_tokens": 2.50,
     "fallback_to_rule_based_when_capped": true
   },
   "research": {

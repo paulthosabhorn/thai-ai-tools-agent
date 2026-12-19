@@ -51,6 +51,23 @@ class TestBudgetGuard(unittest.TestCase):
         self.assertTrue(guard.can_call_ai(is_free_tier=True).allowed)
         self.assertFalse(guard.can_call_ai(is_free_tier=False).allowed)
 
+    def test_daily_call_cap_blocks_excess_calls(self) -> None:
+        cfg = {
+            "budget": {
+                "monthly_cap_thb": 100.0,
+                "free_tier_only": True,
+                "max_ai_calls_per_run": 10,
+                "max_ai_calls_per_day": 2,
+                "max_ai_calls_per_month": 50,
+            }
+        }
+        guard = BudgetGuard(cfg, ledger_path=self.tmp / "daily_ledger.json")
+        guard.record_usage("gemini", "gemini-2.5-flash", 1000, 300, is_free_tier=True)
+        guard.record_usage("gemini", "gemini-2.5-flash", 1000, 300, is_free_tier=True)
+        blocked = guard.can_call_ai(is_free_tier=True)
+        self.assertFalse(blocked.allowed)
+        self.assertIn("ต่อวัน", blocked.reason)
+
     def test_hard_cap_100_thb_never_exceeded(self) -> None:
         cfg = {
             "budget": {

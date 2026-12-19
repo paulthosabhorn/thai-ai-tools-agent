@@ -77,7 +77,8 @@ def _call_gemini(prompt: str, model: str, api_key: str, timeout: int = 20) -> tu
         "generationConfig": {
             "temperature": 0.2,
             "responseMimeType": "application/json",
-            "maxOutputTokens": 900,
+            "maxOutputTokens": 800,
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
     req = urllib.request.Request(
