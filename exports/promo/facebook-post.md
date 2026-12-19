@@ -31,10 +31,10 @@
 ## คอมเมนต์แรก (ใส่ลิงก์ตรงนี้)
 
 🔗 ดูรีวิวเต็มและกรองตามหมวดหมู่ฟรีทั้ง 18 เครื่องมือได้ที่:
-https://YOUR_GITHUB_USERNAME.github.io/thai-ai-tools-agent
+https://paulthosabhorn.github.io/thai-ai-tools-agent
 
 📘 คู่มือรวมเครื่องมือ AI ฟรี 100%:
-https://YOUR_GITHUB_USERNAME.github.io/thai-ai-tools-agent/guides/free-ai-tools-thailand.html
+https://paulthosabhorn.github.io/thai-ai-tools-agent/guides/free-ai-tools-thailand.html
 
 📦 มีไฟล์ตัวอย่าง CSV ให้โหลดลองใช้ฟรีบนหน้าเว็บ (และชุด Pro Pack ฉบับเต็ม 89 บาท สนับสนุนผ่าน PromptPay ได้โดยตรงครับ)
 

@@ -64,5 +64,16 @@
     "spent_thb": 0.0,
     "monthly_cap_thb": 100.0,
     "warnings_count": 0
+  },
+  {
+    "at": "2026-12-19T21:55:15+07:00",
+    "mode": "offline-build",
+    "total_tools": 18,
+    "newly_added_count": 0,
+    "newly_added_names": [],
+    "checked_existing": 0,
+    "spent_thb": 0.0,
+    "monthly_cap_thb": 100.0,
+    "warnings_count": 0
   }
 ]
