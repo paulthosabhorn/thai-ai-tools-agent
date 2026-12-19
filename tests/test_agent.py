@@ -401,6 +401,7 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
         self.assertEqual(gsc_content, "google-site-verification: google1c7ccdbb0e60162b.html")
         idx_html = (site_dir / "index.html").read_text(encoding="utf-8")
         upd_html = (site_dir / "updates.html").read_text(encoding="utf-8")
+        self.assertIn('name="google-site-verification" content="b4ncEt89j5KEE8CKPSU8bm-aPCtWKx2TPVPNdzV83IQ"', idx_html)
         self.assertNotIn("offline-build", upd_html)
         self.assertNotIn("งบ AI สะสมเดือนนี้", upd_html)
         self.assertNotIn("/ 100 ฿", idx_html)

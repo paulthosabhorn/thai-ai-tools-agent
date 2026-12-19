@@ -559,17 +559,23 @@ def _render_head(
     css_path: str,
     json_ld: dict[str, Any] | None = None,
     prefix: str = "",
+    google_verification: str = "",
 ) -> str:
     ld_html = ""
     if json_ld:
         ld_html = f'<script type="application/ld+json">{_safe_json_for_script(json_ld)}</script>'
+    gsc_meta = (
+        f'\n  <meta name="google-site-verification" content="{_esc(google_verification)}">'
+        if google_verification
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="th">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{_esc(title)}</title>
-  <meta name="description" content="{_esc(description)}">
+  <meta name="description" content="{_esc(description)}">{gsc_meta}
   <link rel="canonical" href="{_esc(canonical)}">
   <meta property="og:title" content="{_esc(title)}">
   <meta property="og:description" content="{_esc(description)}">
@@ -1003,6 +1009,7 @@ def build_site(
             f"{site_url}/" if site_url else "./",
             "styles.css",
             index_ld,
+            google_verification=str(site_config.get("google_site_verification") or "").strip(),
         )
         + f"""
 <body>
