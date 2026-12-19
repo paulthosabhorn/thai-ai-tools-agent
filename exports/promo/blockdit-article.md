@@ -2,26 +2,10 @@
 
 ทุกวันนี้มีเครื่องมือ AI ออกใหม่แทบทุกวัน แต่หลายตัวโฆษณาเกินจริงหรือคิดค่าบริการแพงโดยไม่จำเป็น บทความนี้คัดเฉพาะเครื่องมือที่ตรวจสอบลิงก์ทางการแล้ว โดยยึดหลัก **บอกทั้งข้อดีและข้อจำกัดตามจริง** เพื่อช่วยให้คนทำงานและเจ้าของธุรกิจไทยเลือกใช้ได้คุ้มค่าที่สุดครับ
 
-## 1. Grad (Open-Source ฟรี)
-**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Open-source post-training stack for developers. Train, evaluate and ship task-specific models. 
+## 1. AI Era (มีแพ็กเกจฟรี (Freemium))
+**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field
 
-ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Open-source post-training stack for developers. Train, evaluate and ship task-specific models. - Gradiated/grad
-
-**จุดเด่นที่ใช้งานได้จริง:**
-- ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))
-- เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้
-
-**ข้อจำกัดที่ควรรู้ก่อนใช้:**
-- สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-- อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน
-
-**เงื่อนไขราคา:** ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)
-**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/grad.html
-
-## 2. Pomar (มีแพ็กเกจฟรี (Freemium))
-**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta
-
-ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build takes about 48 ms and 48 MB of RAM, and Pomar marks every mutation, allocation and hand-over at the call site.
+ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: An open timeline of how artificial intelligence developed since 1700 and what it changed, field by field. Every event cites its sources.
 
 **จุดเด่นที่ใช้งานได้จริง:**
 - ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))
@@ -32,9 +16,9 @@
 - อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน
 
 **เงื่อนไขราคา:** ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ
-**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/pomar.html
+**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ai-era.html
 
-## 3. Ollama (Open-Source ฟรี)
+## 2. Ollama (Open-Source ฟรี)
 **สรุปสั้น:** รันโมเดล AI บนเครื่องคอมพิวเตอร์ของตัวเองแบบออฟไลน์ 100% เป็นส่วนตัวและไม่มีค่า API
 
 ช่วยให้ติดตั้งและรันโมเดล Open-Source เช่น Gemma, Llama, Qwen ได้ด้วยคำสั่งเดียวบน Mac, Windows และ Linux ข้อมูลไม่ถูกส่งออกอินเทอร์เน็ต เหมาะกับงานที่ต้องการความเป็นส่วนตัวสูงหรือลดค่า API เป็นศูนย์
@@ -51,10 +35,27 @@
 **เงื่อนไขราคา:** ฟรี 100% Open-Source รันบนคอมพิวเตอร์ของตัวเอง ไม่มีค่ารายเดือนหรือค่า API
 **ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ollama.html
 
+## 3. Open WebUI (Open-Source ฟรี)
+**สรุปสั้น:** หน้าตาแชต AI แบบครบเครื่องที่ติดตั้งเองได้ เชื่อมต่อได้ทั้ง Ollama ออฟไลน์และ API ภายนอก
+
+เปลี่ยนโมเดล Local AI หรือ API ราคาประหยัดให้มีหน้าตาแชตใช้งานง่ายเหมือนแอปดัง พร้อมฟีเจอร์อัปโหลดเอกสาร RAG, ค้นหาเว็บ, สร้างผู้ช่วยเฉพาะทาง และแบ่งผู้ใช้งานในทีมได้โดยไม่ต้องจ่ายค่ารายเดือนต่อคน
+
+**จุดเด่นที่ใช้งานได้จริง:**
+- รวมโมเดลหลายค่ายไว้ในหน้าจอเดียว ประหยัดค่าสมัครสมาชิกหลายแพลตฟอร์ม
+- มีระบบคลังเอกสาร (RAG) และประวัติแชตครบถ้วน
+- ชุมชน Open-Source พัฒนาอัปเดตต่อเนื่องมาก
+
+**ข้อจำกัดที่ควรรู้ก่อนใช้:**
+- ต้องติดตั้งด้วย Docker หรือ Python ไม่ใช่เว็บที่กดเปิดใช้ทันที
+- ต้องดูแลเรื่องการอัปเดตและการตั้งค่าความปลอดภัยเองหากเปิดให้ทีมใช้ผ่านเน็ต
+
+**เงื่อนไขราคา:** ฟรี 100% Open-Source ติดตั้งใช้งานเองบนเครื่องหรือเซิร์ฟเวอร์
+**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/open-webui.html
+
 ---
 
 ## สรุป: เลือกตัวไหนดี?
 หากยังไม่แน่ใจว่าจะเริ่มจากตัวไหน แนะนำให้ลองจากตัวที่มีแพ็กเกจฟรีหรือ Open-Source ก่อนเสมอ เพื่อทดสอบว่าเข้ากับงานประจำของคุณจริงหรือไม่
 
-คุณสามารถค้นหาและเปรียบเทียบเครื่องมือทั้งหมด 30 รายการ พร้อมดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่ [ThaiAIHub](https://paulthosabhorn.github.io/thai-ai-tools-agent)
+คุณสามารถค้นหาและเปรียบเทียบเครื่องมือทั้งหมด 31 รายการ พร้อมดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่ [ThaiAIHub](https://paulthosabhorn.github.io/thai-ai-tools-agent)
 *(นโยบายความโปร่งใส: คัดเฉพาะซอฟต์แวร์ถูกกฎหมายและสุจริต 100% และติดป้ายชัดเจนหากมีลิงก์ Affiliate)*
