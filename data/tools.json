@@ -25,7 +25,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:46+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "gemini",
@@ -53,7 +54,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "claude",
@@ -81,7 +83,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "perplexity",
@@ -109,7 +112,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "n8n",
@@ -137,7 +141,8 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "make",
@@ -165,7 +170,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "ollama",
@@ -191,9 +197,10 @@
     "source_name": "Curated Seed (Official)",
     "source_url": "https://github.com/ollama/ollama",
     "is_open_source": true,
-    "verified_status": "verified",
+    "verified_status": "blocked_policy",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "policy_reason": "Destination page blocked: ไม่ผ่านเกณฑ์กฎหมาย/จริยธรรม (พบคำต้องห้าม: phishing)"
   },
   {
     "slug": "canva",
@@ -221,7 +228,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "notion",
@@ -249,7 +257,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:56+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "gamma",
@@ -277,7 +286,8 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T00:00:00+07:00"
+    "last_verified_at": "2026-12-19T21:57:57+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "obsidian",
@@ -502,5 +512,155 @@
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
     "last_verified_at": "2026-12-19T00:00:00+07:00"
+  },
+  {
+    "slug": "openclaw",
+    "name": "Openclaw",
+    "url": "https://openclaw.ai",
+    "category": "automation",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: OpenClaw is an open-source AI agent that uses a computer to get work done. Build websites, auto",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: OpenClaw is an open-source AI agent that uses a computer to get work done. Build websites, automate your work and collaborate with your team from the app or a chat.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/openclaw/openclaw",
+    "is_open_source": true,
+    "stars": 396443,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T21:57:58+07:00",
+    "last_verified_at": "2026-12-19T21:57:58+07:00"
+  },
+  {
+    "slug": "ecc",
+    "name": "ECC",
+    "url": "https://ecc.tools",
+    "category": "automation",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: The operating layer for agent harnesses: skills, hooks, Plan Canvas, unified memory, compute wo",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: The operating layer for agent harnesses: skills, hooks, Plan Canvas, unified memory, compute workflows and AgentShield security across coding agents.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/affaan-m/ECC",
+    "is_open_source": true,
+    "stars": 324939,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T21:57:58+07:00",
+    "last_verified_at": "2026-12-19T21:57:58+07:00"
+  },
+  {
+    "slug": "hermes-agent",
+    "name": "Hermes Agent",
+    "url": "https://hermesagent.com",
+    "category": "automation",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skil",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skills. Download for Mac, Windows or Linux.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/NousResearch/hermes-agent",
+    "is_open_source": true,
+    "stars": 274453,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T21:57:58+07:00",
+    "last_verified_at": "2026-12-19T21:57:58+07:00"
+  },
+  {
+    "slug": "firecrawl",
+    "name": "Firecrawl",
+    "url": "https://www.firecrawl.dev/",
+    "category": "automation",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents ",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/firecrawl/firecrawl",
+    "is_open_source": true,
+    "stars": 221887,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T21:57:59+07:00",
+    "last_verified_at": "2026-12-19T21:57:59+07:00"
+  },
+  {
+    "slug": "ponytail",
+    "name": "Ponytail",
+    "url": "https://ponytail.dev",
+    "category": "automation",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Ponytail 5 makes AI coding agents write the least code that works. Rebuilt from the ground up: ",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Ponytail 5 makes AI coding agents write the least code that works. Rebuilt from the ground up: 53% less code, 41% faster, 26% cheaper, 45% fewer tokens, and 98% of risky logic ships with a test.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.7,
+    "source_name": "GitHub Public API",
+    "source_url": "https://github.com/DietrichGebert/ponytail",
+    "is_open_source": true,
+    "stars": 216386,
+    "hn_points": null,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T21:57:59+07:00",
+    "last_verified_at": "2026-12-19T21:57:59+07:00"
   }
 ]
