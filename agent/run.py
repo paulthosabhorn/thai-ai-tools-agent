@@ -12,7 +12,7 @@ from agent.ethics import check_tool_record_policy, evaluate_candidate, verify_pa
 from agent.exporter import generate_exports
 from agent.notifier import send_run_summary
 from agent.promoter import build_promo_bundle, publish_auto_promotions
-from agent.sources import gather_all_candidates
+from agent.sources import ResearchCandidate, gather_all_candidates
 from agent.utils import (
     CONFIG_DIR,
     DATA_DIR,
@@ -141,6 +141,34 @@ def run_pipeline(
             existing_urls.add(normalize_url(enriched["url"]))
             existing_domains.add(extract_domain(enriched["url"]))
             existing_slugs.add(slug)
+
+        # 2.5 Upgrade up to 2 older rule-based tools into full Thai AI reviews when an AI key is available
+        upgraded = 0
+        for idx, item in enumerate(tools):
+            if upgraded >= 2:
+                break
+            if item.get("enriched_by") != "rule-based-zero-cost" or item.get("verified_status") != "verified":
+                continue
+            cand = ResearchCandidate(
+                name=str(item.get("name", "")),
+                url=str(item.get("url", "")),
+                raw_description=str(item.get("summary_th") or item.get("tagline_th") or ""),
+                source_name=str(item.get("source_name") or "GitHub Public API"),
+                source_url=str(item.get("source_url") or item.get("url") or ""),
+                is_open_source=bool(item.get("is_open_source")),
+                stars=item.get("stars"),
+                hn_points=item.get("hn_points"),
+            )
+            ver = verify_url(cand.url, timeout=timeout)
+            if not ver.ok:
+                continue
+            re_enriched, note = enrich_candidate(cand, ver, agent_config, budget_guard)
+            if re_enriched and re_enriched.get("enriched_by") != "rule-based-zero-cost":
+                re_enriched["slug"] = item["slug"]
+                re_enriched["added_at"] = item.get("added_at", re_enriched["added_at"])
+                tools[idx] = re_enriched
+                upgraded += 1
+                print(f"[upgrade] {item['name']} -> {re_enriched.get('enriched_by')}")
 
     # Persist updated database & budget ledger
     save_json(data_dir / "tools.json", tools)

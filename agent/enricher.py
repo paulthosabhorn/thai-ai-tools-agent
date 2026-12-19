@@ -71,24 +71,40 @@ def _extract_json_object(text: str) -> dict[str, Any] | None:
 
 
 def _call_gemini(prompt: str, model: str, api_key: str, timeout: int = 20) -> tuple[str, int, int]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    gen_cfg: dict[str, Any] = {
+        "temperature": 0.2,
+        "responseMimeType": "application/json",
+        "maxOutputTokens": 800,
+        "thinkingConfig": {"thinkingBudget": 0},
+    }
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.2,
-            "responseMimeType": "application/json",
-            "maxOutputTokens": 800,
-            "thinkingConfig": {"thinkingBudget": 0},
-        },
+        "generationConfig": gen_cfg,
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": api_key,
+        "User-Agent": USER_AGENT,
+    }
+    try:
+        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as exc:
+        # Retry once without thinkingConfig in case the model does not support it
+        if exc.code == 400 and "thinkingConfig" in gen_cfg:
+            gen_cfg.pop("thinkingConfig", None)
+            req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        else:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace")[:220]
+            except Exception:
+                pass
+            raise urllib.error.URLError(f"HTTP {exc.code}: {err_body}") from exc
 
     candidates = data.get("candidates") or []
     parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
@@ -312,6 +328,7 @@ def enrich_candidate(
                         f"สรุปภาษาไทยด้วย {chosen_provider} ({chosen_model}) เรียบร้อย",
                     )
             except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+                print(f"[enricher] {chosen_provider} fallback ({candidate.name}): {exc}")
                 if not fallback_allowed:
                     return None, f"เรียก AI ไม่สำเร็จ: {exc}"
         elif not fallback_allowed:
