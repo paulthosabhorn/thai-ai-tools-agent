@@ -315,7 +315,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:01:13+07:00",
+    "last_verified_at": "2026-12-19T22:11:54+07:00",
     "consecutive_failures": 0
   },
   {
@@ -344,7 +344,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:01:14+07:00",
+    "last_verified_at": "2026-12-19T22:11:54+07:00",
     "consecutive_failures": 0
   },
   {
@@ -373,7 +373,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:01:14+07:00",
+    "last_verified_at": "2026-12-19T22:11:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -402,7 +402,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:01:14+07:00",
+    "last_verified_at": "2026-12-19T22:11:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -431,7 +431,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:01:15+07:00",
+    "last_verified_at": "2026-12-19T22:11:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -460,7 +460,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:01:15+07:00",
+    "last_verified_at": "2026-12-19T22:11:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -489,7 +489,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:01:15+07:00",
+    "last_verified_at": "2026-12-19T22:11:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -611,7 +611,8 @@
     "verified_status": "verified",
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T21:57:58+07:00",
-    "last_verified_at": "2026-12-19T21:57:58+07:00"
+    "last_verified_at": "2026-12-19T22:11:54+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "firecrawl",
@@ -641,7 +642,8 @@
     "verified_status": "verified",
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T21:57:59+07:00",
-    "last_verified_at": "2026-12-19T21:57:59+07:00"
+    "last_verified_at": "2026-12-19T22:11:54+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "ponytail",
@@ -671,7 +673,8 @@
     "verified_status": "verified",
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T21:57:59+07:00",
-    "last_verified_at": "2026-12-19T21:57:59+07:00"
+    "last_verified_at": "2026-12-19T22:11:54+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "ohmyzsh",
@@ -972,5 +975,155 @@
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T22:06:24+07:00",
     "last_verified_at": "2026-12-19T22:06:24+07:00"
+  },
+  {
+    "slug": "pomar",
+    "name": "Pomar",
+    "url": "https://bbodi.github.io/pomarlang/",
+    "category": "coding",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build takes about 48 ms and 48 MB of RAM, and Pomar marks every mutation, allocation and hand-over at the call site.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.0,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=50891170",
+    "is_open_source": false,
+    "stars": null,
+    "hn_points": 68,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:11:56+07:00",
+    "last_verified_at": "2026-12-19T22:11:56+07:00"
+  },
+  {
+    "slug": "fixing-ikea-s-locked-air-monitor-by-writing-to-i",
+    "name": "Fixing IKEA's locked air monitor by writing to i",
+    "url": "https://github.com/tuct/alpstuga-esphome",
+    "category": "writing",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): IKEA ALPSTUGA air quality sensor: settable temperature offset and all values over Wi-Fi via ESP",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: IKEA ALPSTUGA air quality sensor: settable temperature offset and all values over Wi-Fi via ESPHome, with a XIAO ESP32-C3 on the SEN63C I²C bus - tuct/alpstuga-esphome",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.4,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=50868134",
+    "is_open_source": true,
+    "stars": null,
+    "hn_points": 137,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:11:57+07:00",
+    "last_verified_at": "2026-12-19T22:11:57+07:00"
+  },
+  {
+    "slug": "hacker-news-power-tools",
+    "name": "Hacker News Power Tools",
+    "url": "https://veeragoni.github.io/hackernews-powertools/",
+    "category": "research",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Enhance Hacker News with keyboard shortcuts, custom themes, original-poster highlights, thread ",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Enhance Hacker News with keyboard shortcuts, custom themes, original-poster highlights, thread and commenter rankings, shared links, and optional AI summaries and Q&A.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.0,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=50867755",
+    "is_open_source": false,
+    "stars": null,
+    "hn_points": 41,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:11:57+07:00",
+    "last_verified_at": "2026-12-19T22:11:57+07:00"
+  },
+  {
+    "slug": "i-left-ai-agents-running-for-15-days-to-build-a",
+    "name": "I left AI agents running for 15 days to build a",
+    "url": "https://cribbinsb.github.io/nanocodec/",
+    "category": "automation",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): I left AI agents running for 15 days to build a video codec",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: I left AI agents running for 15 days to build a video codec",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.0,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=50866957",
+    "is_open_source": false,
+    "stars": null,
+    "hn_points": 23,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:11:57+07:00",
+    "last_verified_at": "2026-12-19T22:11:57+07:00"
+  },
+  {
+    "slug": "no-slop-ui",
+    "name": "No Slop UI",
+    "url": "https://no-slop-ui.dev/",
+    "category": "design",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the be",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the before and after slider or borrow a prompt for your own app.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.4,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=50865101",
+    "is_open_source": false,
+    "stars": null,
+    "hn_points": 221,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:11:57+07:00",
+    "last_verified_at": "2026-12-19T22:11:57+07:00"
   }
 ]

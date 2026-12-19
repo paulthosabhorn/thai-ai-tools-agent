@@ -126,5 +126,22 @@
     "spent_thb": 0.0,
     "monthly_cap_thb": 100.0,
     "warnings_count": 0
+  },
+  {
+    "at": "2026-12-19T22:11:57+07:00",
+    "mode": "live-autonomous",
+    "total_tools": 38,
+    "newly_added_count": 5,
+    "newly_added_names": [
+      "Pomar",
+      "Fixing IKEA's locked air monitor by writing to i",
+      "Hacker News Power Tools",
+      "I left AI agents running for 15 days to build a",
+      "No Slop UI"
+    ],
+    "checked_existing": 10,
+    "spent_thb": 0.0,
+    "monthly_cap_thb": 100.0,
+    "warnings_count": 0
   }
 ]

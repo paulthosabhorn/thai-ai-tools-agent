@@ -5,26 +5,26 @@
 
 ---
 
-2/5 **Dotplane, SQL editor with built-in data analysis** (มีแพ็กเกจฟรี (Freemium))
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Fast desktop database browser for SQLite, PostgreSQL, MySQL, MariaDB and Qdrant. Run SQL, inspe
+2/5 **Pomar** (มีแพ็กเกจฟรี (Freemium))
+• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta
 • ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/dotplane-sql-editor-with-built-in-data-analysis.html
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/pomar.html
 
 ---
 
-3/5 **Whiteboard (YC W26)** (มีแพ็กเกจฟรี (Freemium))
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Whiteboard turns pull requests into visual, interactive RFCs. Start with the architecture, then
+3/5 **Fixing IKEA's locked air monitor by writing to i** (Open-Source ฟรี)
+• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): IKEA ALPSTUGA air quality sensor: settable temperature offset and all values over Wi-Fi via ESP
 • ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/whiteboard-yc-w26.html
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/fixing-ikea-s-locked-air-monitor-by-writing-to-i.html
 
 ---
 
-4/5 **We built an ML engineer agent that topped OpenAI** (มีแพ็กเกจฟรี (Freemium))
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Impulse AI is an autonomous ML engineer agent, #1 on OpenAI
+4/5 **Hacker News Power Tools** (มีแพ็กเกจฟรี (Freemium))
+• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Enhance Hacker News with keyboard shortcuts, custom themes, original-poster highlights, thread 
 • ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/we-built-an-ml-engineer-agent-that-topped-openai.html
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/hacker-news-power-tools.html
 
 ---
 
-5/5 รวมทั้งหมด 33 เครื่องมือที่ระบบตรวจลิงก์ให้อัตโนมัติทุกวัน + โหลดตัวอย่าง CSV ฟรีได้ที่:
+5/5 รวมทั้งหมด 38 เครื่องมือที่ระบบตรวจลิงก์ให้อัตโนมัติทุกวัน + โหลดตัวอย่าง CSV ฟรีได้ที่:
 https://paulthosabhorn.github.io/thai-ai-tools-agent
