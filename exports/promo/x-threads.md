@@ -5,24 +5,24 @@
 
 ---
 
-2/5 **AI Era** (มีแพ็กเกจฟรี (Freemium))
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field
-• ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ai-era.html
-
----
-
-3/5 **Ollama** (Open-Source ฟรี)
-• รันโมเดล AI บนเครื่องคอมพิวเตอร์ของตัวเองแบบออฟไลน์ 100% เป็นส่วนตัวและไม่มีค่า API
-• ข้อควรรู้: ต้องใช้เครื่องที่มี RAM/GPU เพียงพอ (แนะนำ RAM 16GB ขึ้นไปสำหรับโมเดลขนาดกลาง)
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ollama.html
-
----
-
-4/5 **Open WebUI** (Open-Source ฟรี)
+2/5 **Open WebUI** (Open-Source ฟรี)
 • หน้าตาแชต AI แบบครบเครื่องที่ติดตั้งเองได้ เชื่อมต่อได้ทั้ง Ollama ออฟไลน์และ API ภายนอก
 • ข้อควรรู้: ต้องติดตั้งด้วย Docker หรือ Python ไม่ใช่เว็บที่กดเปิดใช้ทันที
 • รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/open-webui.html
+
+---
+
+3/5 **Perplexity** (มีแพ็กเกจฟรี (Freemium))
+• เครื่องมือค้นหาข้อมูลด้วย AI ที่สรุปคำตอบพร้อมแนบลิงก์อ้างอิงจากเว็บจริงทุกประโยค
+• ข้อควรรู้: บางครั้งอาจดึงแหล่งข้อมูลที่ไม่ใช่ต้นทางหลัก ต้องคลิกเช็กลิงก์อ้างอิงเสมอ
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/perplexity.html
+
+---
+
+4/5 **Excalidraw** (Open-Source ฟรี)
+• ไวท์บอร์ดวาดแผนภาพ Workflow และโครงสร้างระบบสไตล์ลายเส้นวาดมือ ฟรีและไม่ต้องสมัครสมาชิก
+• ข้อควรรู้: ฟอนต์ลายมือเริ่มต้นเน้นภาษาอังกฤษ ภาษาไทยจะแสดงเป็นฟอนต์ระบบมาตรฐาน
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/excalidraw.html
 
 ---
 
