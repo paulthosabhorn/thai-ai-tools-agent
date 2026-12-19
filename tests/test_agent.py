@@ -392,8 +392,18 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
             "guides/ai-automation-for-sme.html",
             "guides/ai-design-and-slides.html",
             "guides/offline-local-ai-privacy.html",
+            "google1c7ccdbb0e60162b.html",
         ):
             self.assertTrue((site_dir / rel).exists(), f"Missing {rel}")
+
+        # Verify Google Search Console file content and that internal budget/offline-build are hidden from public HTML
+        gsc_content = (site_dir / "google1c7ccdbb0e60162b.html").read_text(encoding="utf-8").strip()
+        self.assertEqual(gsc_content, "google-site-verification: google1c7ccdbb0e60162b.html")
+        idx_html = (site_dir / "index.html").read_text(encoding="utf-8")
+        upd_html = (site_dir / "updates.html").read_text(encoding="utf-8")
+        self.assertNotIn("offline-build", upd_html)
+        self.assertNotIn("งบ AI สะสมเดือนนี้", upd_html)
+        self.assertNotIn("/ 100 ฿", idx_html)
 
         # Verify FAQPage JSON-LD exists on SEO guides and guides are in sitemap.xml
         guide_html = (site_dir / "guides" / "free-ai-tools-thailand.html").read_text(encoding="utf-8")

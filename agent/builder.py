@@ -915,8 +915,12 @@ def build_site(
     site_exports_dir.mkdir(parents=True, exist_ok=True)
     site_assets_dir.mkdir(parents=True, exist_ok=True)
 
-    # Copy verified PromptPay QR image & free sample CSV into public site
+    # Copy verified PromptPay QR image, Google Search Console verification files & free sample CSV
     shutil.copy2(qr_source_path, site_assets_dir / "promptpay-qr.jpg")
+    assets_root = (root_dir or ROOT_DIR) / "assets"
+    if assets_root.exists():
+        for verify_file in sorted(assets_root.glob("google*.html")):
+            shutil.copy2(verify_file, out_dir / verify_file.name)
     sample_src = exp_dir / "thai-ai-tools-sample.csv"
     if sample_src.exists():
         shutil.copy2(sample_src, site_exports_dir / "thai-ai-tools-sample.csv")
@@ -1025,8 +1029,8 @@ def build_site(
           <div class="lbl">ซอฟต์แวร์ Open-Source โปร่งใส</div>
         </div>
         <div class="stat-card">
-          <div class="num">{budget_summary.get("spent_thb", 0):.0f} / {budget_summary.get("monthly_cap_thb", 100):.0f} ฿</div>
-          <div class="lbl">งบ AI ที่ใช้จริงเดือนนี้ (คุมงบอัตโนมัติ)</div>
+          <div class="num">ทุกวัน</div>
+          <div class="lbl">ตรวจลิงก์และอัปเดตข้อมูลอัตโนมัติ (07:00 น.)</div>
         </div>
       </div>
     </section>
@@ -1244,27 +1248,43 @@ def build_site(
     )
     sitemap_urls.extend(guide_urls)
 
-    # 3. updates.html (transparency & freshness log)
+    # 3. updates.html (Clean public Changelog — hides internal offline builds & budget figures)
+    slug_by_name = {t.get("name", ""): t.get("slug", "") for t in public_tools}
+    live_runs = [r for r in run_history if r.get("mode") == "live-autonomous"]
     history_cards = []
-    for run in reversed(run_history[-20:]):
+    for run in reversed(live_runs[-20:]):
         added = run.get("newly_added_names", [])
-        added_str = ", ".join(added) if added else "ไม่มีรายการใหม่ (ตรวจสอบลิงก์เดิมและอัปเดตเว็บเรียบร้อย)"
+        if added:
+            links = []
+            for nm in added:
+                sl = slug_by_name.get(nm)
+                if sl:
+                    links.append(f'<a href="tools/{_esc(sl)}.html">{_esc(nm)}</a>')
+                else:
+                    links.append(_esc(nm))
+            added_html = " · ".join(links)
+        else:
+            added_html = "ตรวจสอบความพร้อมใช้งานของลิงก์เดิมและอัปเดตข้อมูลเรียบร้อย"
+        checked_n = int(run.get("checked_existing", 0))
         history_cards.append(
             f"""<article class="stat-card" style="margin-bottom:12px">
-  <strong>รอบทำงานอัตโนมัติ: {_esc(format_thai_date(run.get('at')))}</strong>
-  <p style="margin:6px 0 0;color:var(--muted);font-size:0.92rem">
-    โหมด: {_esc(run.get('mode', 'live'))} · เครื่องมือทั้งหมด: {_esc(run.get('total_tools', 0))} · เพิ่มใหม่: {_esc(added_str)} ·
-    งบ AI สะสมเดือนนี้: {_esc(run.get('spent_thb', 0))} / {_esc(run.get('monthly_cap_thb', 100))} บาท
-  </p>
+  <div class="badges" style="margin-bottom:6px">
+    <span class="tag tag-free">อัปเดตเมื่อ {_esc(format_thai_date(run.get('at')))}</span>
+    <span class="tag">รวม {_esc(run.get('total_tools', len(public_tools)))} เครื่องมือ</span>
+    <span class="tag">ตรวจลิงก์แล้ว {checked_n} รายการ</span>
+  </div>
+  <p style="margin:6px 0 0;font-size:0.95rem"><strong>เครื่องมือที่เพิ่มใหม่:</strong> {added_html}</p>
 </article>"""
         )
     if not history_cards:
-        history_cards.append('<p class="empty-state">เพิ่งเริ่มต้นระบบ ยังไม่มีประวัติรอบทำงานก่อนหน้า</p>')
+        history_cards.append(
+            f'<article class="stat-card"><p style="margin:0">คลังข้อมูลปัจจุบันพร้อมใช้งานแล้ว รวม {len(public_tools)} เครื่องมือที่ตรวจสอบลิงก์เรียบร้อย</p></article>'
+        )
 
     updates_html = (
         _render_head(
-            f"บันทึกการทำงานอัตโนมัติ | {site_name}",
-            "รายงานความโปร่งใส การค้นหาเครื่องมือใหม่ และการคุมงบประมาณของ Agent",
+            f"บันทึกการอัปเดตเครื่องมือใหม่ | {site_name}",
+            "ติดตามรายการเครื่องมือ AI ที่เพิ่มใหม่และการตรวจสอบลิงก์ประจำวันบน ThaiAIHub",
             f"{site_url}/updates.html" if site_url else "updates.html",
             "styles.css",
         )
@@ -1272,8 +1292,8 @@ def build_site(
 <body>
   {_render_nav(site_config)}
   <main class="container" style="padding-top:24px">
-    <h1>บันทึกการทำงานอัตโนมัติ (Agent Transparency Log)</h1>
-    <p style="color:var(--muted)">หน้านี้บันทึกทุกรอบที่ระบบค้นหาข้อมูล ตรวจสอบลิงก์ และคุมงบประมาณอัตโนมัติ เพื่อความโปร่งใส 100%</p>
+    <h1>บันทึกการอัปเดตเครื่องมือใหม่ (Changelog)</h1>
+    <p style="color:var(--muted)">สรุปรายการเครื่องมือ AI ที่ผ่านการคัดกรองและตรวจสอบลิงก์ทางการในแต่ละรอบการอัปเดตประจำวัน</p>
     {"".join(history_cards)}
   </main>
   {_render_footer(site_config, monetization, updated_th)}
