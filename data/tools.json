@@ -141,7 +141,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:06:20+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -170,7 +170,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:06:20+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -199,7 +199,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:06:21+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -228,7 +228,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:06:21+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -257,7 +257,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:06:21+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -286,7 +286,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:06:21+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -315,7 +315,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-19T22:11:54+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -549,7 +549,7 @@
     "verified_status": "verified",
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T21:57:58+07:00",
-    "last_verified_at": "2026-12-19T22:06:21+07:00",
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
     "consecutive_failures": 0
   },
   {
@@ -766,7 +766,8 @@
     "verified_status": "verified",
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T22:06:23+07:00",
-    "last_verified_at": "2026-12-19T22:06:23+07:00"
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "whiteboard-yc-w26",
@@ -796,7 +797,8 @@
     "verified_status": "verified",
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T22:06:23+07:00",
-    "last_verified_at": "2026-12-19T22:06:23+07:00"
+    "last_verified_at": "2026-12-19T22:25:01+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "no-slop-ui",
@@ -827,5 +829,65 @@
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-19T22:11:57+07:00",
     "last_verified_at": "2026-12-19T22:11:57+07:00"
+  },
+  {
+    "slug": "grad",
+    "name": "Grad",
+    "url": "https://github.com/gradiated/grad",
+    "category": "coding",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Open-source post-training stack for developers. Train, evaluate and ship task-specific models. ",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Open-source post-training stack for developers. Train, evaluate and ship task-specific models. - Gradiated/grad",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.4,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=50893397",
+    "is_open_source": true,
+    "stars": null,
+    "hn_points": 231,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:25:02+07:00",
+    "last_verified_at": "2026-12-19T22:25:02+07:00"
+  },
+  {
+    "slug": "pomar",
+    "name": "Pomar",
+    "url": "https://bbodi.github.io/pomarlang/",
+    "category": "coding",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build takes about 48 ms and 48 MB of RAM, and Pomar marks every mutation, allocation and hand-over at the call site.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.0,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=50891170",
+    "is_open_source": false,
+    "stars": null,
+    "hn_points": 68,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-19T22:25:02+07:00",
+    "last_verified_at": "2026-12-19T22:25:02+07:00"
   }
 ]
