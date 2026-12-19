@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.local
+.venv/
+venv/
+*.log
+site/
+# ป้องกันไม่ให้ไฟล์ชุด Pro Pack แบบเสียเงินถูกอัปโหลดขึ้น Public GitHub (ระบบจะสร้างสดตอนส่งให้ลูกค้าที่ชำระเงินแล้ว)
+exports/thai-ai-tools-database.csv
+exports/thai-ai-tools-notion-import.csv
+exports/monthly-thai-ai-guide.html

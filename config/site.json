@@ -1,0 +1,48 @@
+{
+  "site_name": "ThaiAIHub",
+  "site_tagline": "คลังเครื่องมือ AI และซอฟต์แวร์คุ้มค่าสำหรับคนทำงานและธุรกิจไทย",
+  "site_description": "รวมเครื่องมือ AI และซอฟต์แวร์ช่วยทำงานที่คัดกรองและตรวจสอบลิงก์อัตโนมัติทุกวัน สรุปจุดเด่น-ข้อจำกัดอย่างตรงไปตรงมา พร้อมแพ็กเกจฟรีและตัวเลือก Open-Source",
+  "site_url": "https://YOUR_GITHUB_USERNAME.github.io/thai-ai-tools-agent",
+  "language": "th",
+  "timezone_offset_hours": 7,
+  "contact_email": "paulthosabhorn@gmail.com",
+  "submit_form_url": "",
+  "analytics_plausible_domain": "",
+  "categories": [
+    {
+      "id": "writing",
+      "name_th": "เขียน & เอกสาร",
+      "icon": "✍️"
+    },
+    {
+      "id": "research",
+      "name_th": "ค้นคว้า & สรุปข้อมูล",
+      "icon": "🔎"
+    },
+    {
+      "id": "automation",
+      "name_th": "อัตโนมัติ & Workflow",
+      "icon": "⚡"
+    },
+    {
+      "id": "design",
+      "name_th": "ออกแบบ & สื่อวิดีโอ",
+      "icon": "🎨"
+    },
+    {
+      "id": "coding",
+      "name_th": "โค้ด & สร้างเว็บ/แอป",
+      "icon": "💻"
+    },
+    {
+      "id": "business",
+      "name_th": "ธุรกิจ การตลาด & บัญชี",
+      "icon": "📊"
+    },
+    {
+      "id": "opensource",
+      "name_th": "Open-Source ฟรี 100%",
+      "icon": "🔓"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "budget": {
+    "monthly_cap_thb": 100.0,
+    "thb_per_usd": 35.0,
+    "free_tier_only": true,
+    "max_ai_calls_per_run": 8,
+    "max_ai_calls_per_month": 200,
+    "warning_threshold_pct": 80
+  },
+  "ai_provider": {
+    "provider": "gemini",
+    "gemini_model": "gemini-2.5-flash",
+    "openrouter_model": "google/gemini-2.0-flash-exp:free",
+    "estimated_usd_per_1m_input_tokens": 0.15,
+    "estimated_usd_per_1m_output_tokens": 0.60,
+    "fallback_to_rule_based_when_capped": true
+  },
+  "research": {
+    "enabled_sources": [
+      "github_trending_ai",
+      "hackernews_show_hn",
+      "rss_feeds"
+    ],
+    "max_candidates_per_source": 12,
+    "max_new_tools_per_run": 5,
+    "http_timeout_seconds": 10,
+    "verify_existing_sample_per_run": 10,
+    "min_github_stars": 150,
+    "min_hn_points": 15,
+    "rss_feeds": [
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml"
+      },
+      {
+        "name": "GitHub Blog AI",
+        "url": "https://github.blog/ai-and-ml/feed/"
+      }
+    ]
+  }
+}

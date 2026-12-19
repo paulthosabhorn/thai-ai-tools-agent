@@ -1,0 +1,429 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+from agent.ethics import check_text_policy, check_tool_record_policy
+from agent.exporter import PRICING_LABELS
+from agent.utils import (
+    DATA_DIR,
+    EXPORTS_DIR,
+    USER_AGENT,
+    format_thai_date,
+    iso_now_bkk,
+    load_json,
+    now_bkk,
+    save_json,
+)
+
+DAY_THEMES_TH = [
+    ("วันจันทร์ — เครื่องมือลดเวลาทำงานออฟฟิศ", ("writing", "research")),
+    ("วันอังคาร — ระบบอัตโนมัติทำงานแทนคน (Automation)", ("automation", "business")),
+    ("วันพุธ — ซอฟต์แวร์ฟรี 100% & Open-Source ประหยัดงบ", ("opensource", "coding")),
+    ("วันพฤหัสบดี — ออกแบบกราฟิกและทำสไลด์ไวขึ้น 5 เท่า", ("design", "writing")),
+    ("วันศุกร์ — รวมเครื่องมือช่วยทำธุรกิจและสร้างรายได้สุจริต", ("business", "automation")),
+    ("วันเสาร์ — เครื่องมือค้นคว้าและเรียนรู้ทักษะใหม่", ("research", "opensource")),
+    ("วันอาทิตย์ — สรุปเครื่องมือ AI คุ้มค่าประจำสัปดาห์", ("writing", "research", "automation", "opensource")),
+]
+
+
+def _pick_daily_spotlight(
+    tools: list[dict[str, Any]], newly_added: list[dict[str, Any]], count: int = 3
+) -> tuple[str, list[dict[str, Any]]]:
+    safe_tools = [
+        t for t in tools
+        if t.get("verified_status") not in ("unreachable", "blocked_policy")
+        and check_tool_record_policy(t).accepted
+    ]
+    weekday = now_bkk().weekday()  # 0=Mon .. 6=Sun
+    day_of_year = now_bkk().timetuple().tm_yday
+    theme_title, preferred_cats = DAY_THEMES_TH[weekday]
+
+    picked: list[dict[str, Any]] = []
+    seen_slugs: set[str] = set()
+
+    # Priority 1: Newly discovered verified tools from today's run
+    for t in newly_added:
+        if t.get("slug") not in seen_slugs and check_tool_record_policy(t).accepted:
+            picked.append(t)
+            seen_slugs.add(t["slug"])
+            if len(picked) >= count:
+                return f"อัปเดตเครื่องมือใหม่ประจำวัน — {theme_title}", picked
+
+    # Priority 2: Rotate among theme-matching tools so daily posts stay varied & non-repetitive
+    themed = [t for t in safe_tools if t.get("category") in preferred_cats and t.get("slug") not in seen_slugs]
+    themed.sort(key=lambda x: (-float(x.get("value_score", 0)), x.get("slug", "")))
+    if themed:
+        offset = day_of_year % len(themed)
+        rotated = themed[offset:] + themed[:offset]
+        for t in rotated:
+            picked.append(t)
+            seen_slugs.add(t["slug"])
+            if len(picked) >= count:
+                return theme_title, picked
+
+    # Priority 3: Fill remaining from highest-value tools
+    rest = [t for t in safe_tools if t.get("slug") not in seen_slugs]
+    rest.sort(key=lambda x: (-float(x.get("value_score", 0)), x.get("slug", "")))
+    for t in rest:
+        picked.append(t)
+        seen_slugs.add(t["slug"])
+        if len(picked) >= count:
+            break
+
+    return theme_title, picked
+
+
+def _safe_join_url(base: str, path: str) -> str:
+    clean_base = (base or "").rstrip("/")
+    clean_path = path.lstrip("/")
+    return f"{clean_base}/{clean_path}" if clean_base else clean_path
+
+
+def build_promo_bundle(
+    tools: list[dict[str, Any]],
+    newly_added: list[dict[str, Any]],
+    site_config: dict[str, Any],
+    monetization: dict[str, Any],
+    exports_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Generate channel-specific, non-spam Thai promotion assets automatically on every run."""
+    out_dir = (exports_dir or EXPORTS_DIR) / "promo"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    site_name = site_config.get("site_name", "ThaiAIHub")
+    site_url = site_config.get("site_url", "").rstrip("/")
+    pro_price = (monetization.get("digital_product") or {}).get("price_thb", 89)
+    updated_th = format_thai_date()
+    today_str = now_bkk().strftime("%Y-%m-%d")
+
+    theme_title, spotlight = _pick_daily_spotlight(tools, newly_added, count=3)
+    if not spotlight:
+        return {"generated": False, "files": {}, "reason": "ไม่มีเครื่องมือที่ผ่านเกณฑ์สำหรับสร้างคอนเทนต์"}
+
+    lead = spotlight[0]
+    lead_tier = PRICING_LABELS.get(lead.get("pricing_tier", ""), "")
+    lead_url = _safe_join_url(site_url, f"tools/{lead['slug']}.html")
+    guide_url = _safe_join_url(site_url, "guides/free-ai-tools-thailand.html")
+
+    # 1. Facebook Page / Group Post (Algorithm-safe: NO link in main caption, link in First Comment!)
+    fb_items = []
+    carousel_slides = [
+        f"สไลด์ 1 (ปก): {theme_title}\nคัดมาแล้ว {len(spotlight)} ตัวที่ใช้งานได้จริง บอกทั้งข้อดีและข้อจำกัดตรงไปตรงมา",
+    ]
+    for idx, t in enumerate(spotlight, 1):
+        tier = PRICING_LABELS.get(t.get("pricing_tier", ""), "")
+        pro_1 = (t.get("pros_th") or ["ใช้งานได้จริง"])[0]
+        con_1 = (t.get("cons_th") or ["ควรตรวจสอบเงื่อนไขล่าสุดที่เว็บทางการ"])[0]
+        fb_items.append(
+            f"{idx}) {t['name']} ({tier})\n"
+            f"   ✅ เด่น: {pro_1}\n"
+            f"   ⚠️ ข้อควรรู้: {con_1}\n"
+            f"   👤 เหมาะกับ: {t.get('best_for_th', '-')}"
+        )
+        carousel_slides.append(
+            f"สไลด์ {idx + 1}: {t['name']} ({tier})\n"
+            f"• ทำอะไรได้: {t.get('tagline_th', '')}\n"
+            f"• จุดเด่น: {pro_1}\n"
+            f"• ข้อจำกัดจริง: {con_1}"
+        )
+    carousel_slides.append(
+        f"สไลด์ {len(spotlight) + 2} (ปิดท้าย): อยากได้ตารางเปรียบเทียบครบทั้ง {len(tools)} ตัว + ชุด Prompt ภาษาไทย?\n"
+        f"ดูเว็บฟรี + โหลดตัวอย่าง CSV ฟรีได้ที่ลิงก์ในคอมเมนต์แรก ({site_name})"
+    )
+
+    fb_caption = (
+        f"📌 {theme_title}\n"
+        f"สรุป {len(spotlight)} เครื่องมือ AI ช่วยทำงานแบบไม่อวย บอกทั้งข้อดีและข้อจำกัดก่อนตัดสินใจใช้:\n\n"
+        + "\n\n".join(fb_items)
+        + "\n\n"
+        f"💬 ปกติคุณใช้ตัวไหนช่วยลดเวลางานอยู่บ้าง คอมเมนต์แลกเปลี่ยนกันได้ครับ\n"
+        f"(แปะลิงก์รวมทั้ง {len(tools)} เครื่องมือ + ไฟล์ตัวอย่าง CSV ให้โหลดฟรีในคอมเมนต์แรกนะครับ)\n\n"
+        f"#เครื่องมือAI #AIช่วยทำงาน #ลดเวลางาน #เทคโนโลยีเพื่อธุรกิจ #{site_name}"
+    )
+    fb_first_comment = (
+        f"🔗 ดูรีวิวเต็มและกรองตามหมวดหมู่ฟรีทั้ง {len(tools)} เครื่องมือได้ที่:\n"
+        f"{site_url}\n\n"
+        f"📘 คู่มือรวมเครื่องมือ AI ฟรี 100%:\n"
+        f"{guide_url}\n\n"
+        f"📦 มีไฟล์ตัวอย่าง CSV ให้โหลดลองใช้ฟรีบนหน้าเว็บ (และชุด Pro Pack ฉบับเต็ม {pro_price} บาท สนับสนุนผ่าน PromptPay ได้โดยตรงครับ)"
+    )
+
+    fb_md = (
+        f"# ชุดโพสต์ Facebook / Facebook Group ({today_str})\n"
+        f"> เทคนิคเพิ่มการมองเห็น: **ห้ามใส่ลิงก์ในแคปชันหลัก** ให้คัดลอกข้อความหลักโพสต์ก่อน แล้วค่อยวางลิงก์ในคอมเมนต์แรกครับ\n\n"
+        f"## ข้อความโพสต์หลัก (Copy โพสต์ได้เลย)\n\n{fb_caption}\n\n"
+        f"---\n\n## คอมเมนต์แรก (ใส่ลิงก์ตรงนี้)\n\n{fb_first_comment}\n\n"
+        f"---\n\n## ข้อความสำหรับทำสไลด์ภาพ Carousel ใน Canva (5 สไลด์)\n\n"
+        + "\n\n".join(carousel_slides)
+        + "\n"
+    )
+
+    # 2. TikTok / Instagram Reels / YouTube Shorts 40-second Script
+    lead_pro = (lead.get("pros_th") or ["ช่วยลดเวลาทำงาน"])[0]
+    lead_con = (lead.get("cons_th") or ["ต้องตรวจสอบข้อจำกัดแพ็กเกจฟรีก่อน"])[0]
+    tiktok_md = f"""# สคริปต์คลิปสั้น TikTok / Reels / YouTube Shorts (35–45 วินาที)
+วันที่สร้าง: {updated_th}
+เครื่องมือเด่นวันนี้: **{lead['name']}** ({lead_tier})
+
+---
+
+## [0–3 วินาที] Hook (หยุดนิ้วคนดู)
+> "ใครทำงานกับเอกสารหรืองานซ้ำ ๆ ทุกวัน แต่ยังเสียเวลาทำมืออยู่ ลองดู **{lead['name']}** ตัวนี้ครับ — {lead_tier} แต่ผมจะบอกทั้งข้อดีและข้อเสียให้จบใน 40 วิ"
+
+## [4–18 วินาที] ปัญหา & วิธีใช้จริง (เปิดหน้าจอเว็บ {lead['url']} ประกอบ)
+> "{lead.get('tagline_th', '')} จุดที่คุ้มมากคือ {lead_pro} เหมาะมากสำหรับ {lead.get('best_for_th', 'คนทำงานทั่วไป')}"
+
+## [19–30 วินาที] บอกข้อจำกัดอย่างตรงไปตรงมา (สร้างความน่าเชื่อถือ)
+> "แต่ข้อควรรู้ก่อนใช้คือ {lead_con} เพราะฉะนั้นให้เช็กเงื่อนไข {lead.get('pricing_note_th', 'ที่เว็บทางการ')} ให้เหมาะกับงานตัวเองก่อนนะครับ"
+
+## [31–42 วินาที] Call-to-Action (ดึงคนเข้าเว็บ & โหลดฟรี)
+> "ผมรวมเครื่องมือ AI สุจริตที่ตรวจลิงก์แล้วกว่า {len(tools)} ตัว พร้อมตารางเทียบข้อดี-ข้อเสียและไฟล์ CSV ตัวอย่างฟรีไว้ที่ **{site_name}** กดลิงก์ที่หน้าโปรไฟล์เข้าไปค้นหาได้เลยครับ"
+
+---
+**แคปชันสั้น:** รีวิวตรงไปตรงมา {lead['name']} ({lead_tier}) ดีจริงไหม มีข้อจำกัดอะไร? รวมเครื่องมือ AI คัดกรองแล้วที่ลิงก์หน้าโปรไฟล์ #AIฟรี #เครื่องมือAI #ทริคทำงาน #รีวิวซอฟต์แวร์
+"""
+
+    # 3. Blockdit / Medium Thailand SEO Article
+    article_sections = []
+    for idx, t in enumerate(spotlight, 1):
+        pros_md = "\n".join(f"- {p}" for p in t.get("pros_th", []))
+        cons_md = "\n".join(f"- {c}" for c in t.get("cons_th", []))
+        tool_page_url = _safe_join_url(site_url, f"tools/{t['slug']}.html")
+        article_sections.append(
+            f"## {idx}. {t['name']} ({PRICING_LABELS.get(t.get('pricing_tier', ''), '')})\n"
+            f"**สรุปสั้น:** {t.get('tagline_th', '')}\n\n"
+            f"{t.get('summary_th', '')}\n\n"
+            f"**จุดเด่นที่ใช้งานได้จริง:**\n{pros_md}\n\n"
+            f"**ข้อจำกัดที่ควรรู้ก่อนใช้:**\n{cons_md}\n\n"
+            f"**เงื่อนไขราคา:** {t.get('pricing_note_th', '')}\n"
+            f"**ดูรายละเอียดเพิ่มเติม:** {tool_page_url}\n"
+        )
+
+    blockdit_md = (
+        f"# {theme_title}: คัด {len(spotlight)} เครื่องมือ AI คุ้มค่าสำหรับคนไทย (อัปเดต {today_str})\n\n"
+        f"ทุกวันนี้มีเครื่องมือ AI ออกใหม่แทบทุกวัน แต่หลายตัวโฆษณาเกินจริงหรือคิดค่าบริการแพงโดยไม่จำเป็น "
+        f"บทความนี้คัดเฉพาะเครื่องมือที่ตรวจสอบลิงก์ทางการแล้ว โดยยึดหลัก **บอกทั้งข้อดีและข้อจำกัดตามจริง** เพื่อช่วยให้คนทำงานและเจ้าของธุรกิจไทยเลือกใช้ได้คุ้มค่าที่สุดครับ\n\n"
+        + "\n".join(article_sections)
+        + "\n---\n\n"
+        f"## สรุป: เลือกตัวไหนดี?\n"
+        f"หากยังไม่แน่ใจว่าจะเริ่มจากตัวไหน แนะนำให้ลองจากตัวที่มีแพ็กเกจฟรีหรือ Open-Source ก่อนเสมอ เพื่อทดสอบว่าเข้ากับงานประจำของคุณจริงหรือไม่\n\n"
+        f"คุณสามารถค้นหาและเปรียบเทียบเครื่องมือทั้งหมด {len(tools)} รายการ พร้อมดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่ [{site_name}]({site_url})\n"
+        f"*(นโยบายความโปร่งใส: คัดเฉพาะซอฟต์แวร์ถูกกฎหมายและสุจริต 100% และติดป้ายชัดเจนหากมีลิงก์ Affiliate)*\n"
+    )
+
+    # 4. X (Twitter) / Threads 5-part Thread
+    thread_parts = [
+        f"1/{len(spotlight) + 2} 🧵 {theme_title}\nคัด {len(spotlight)} เครื่องมือ AI ที่ใช้งานได้จริง + บอกข้อจำกัดตรง ๆ แบบไม่อวย (อัปเดต {today_str}) 👇",
+    ]
+    for idx, t in enumerate(spotlight, 1):
+        tier = PRICING_LABELS.get(t.get("pricing_tier", ""), "")
+        con_1 = (t.get("cons_th") or ["เช็กเงื่อนไขล่าสุดที่เว็บทางการ"])[0]
+        tool_page_url = _safe_join_url(site_url, f"tools/{t['slug']}.html")
+        thread_parts.append(
+            f"{idx + 1}/{len(spotlight) + 2} **{t['name']}** ({tier})\n"
+            f"• {t.get('tagline_th', '')}\n"
+            f"• ข้อควรรู้: {con_1}\n"
+            f"• รายละเอียด: {tool_page_url}"
+        )
+    thread_parts.append(
+        f"{len(spotlight) + 2}/{len(spotlight) + 2} รวมทั้งหมด {len(tools)} เครื่องมือที่ระบบตรวจลิงก์ให้อัตโนมัติทุกวัน + โหลดตัวอย่าง CSV ฟรีได้ที่:\n{site_url}"
+    )
+    x_md = "# เธรดสำหรับ X (Twitter) / Threads\n\n" + "\n\n---\n\n".join(thread_parts) + "\n"
+
+    # 5. Weekly 7-Day Organic Promotion Calendar
+    calendar_lines = [
+        f"# ตารางแผนโปรโมทประจำสัปดาห์อัตโนมัติ ({site_name})",
+        f"อัปเดตเมื่อ: {updated_th}",
+        "",
+        "| วัน | ธีมคอนเทนต์ | ช่องทางหลักที่แนะนำ | เป้าหมายรายได้ |",
+        "|---|---|---|---|",
+        "| จันทร์ | เครื่องมือลดเวลาออฟฟิศ/เอกสาร | Facebook Page + กลุ่มสายทำงาน (ลิงก์ในคอมเมนต์แรก) | ทราฟฟิกเข้าเว็บ + โหลด CSV ฟรี |",
+        "| อังคาร | ระบบ Automation ลดต้นทุน SME | Blockdit / LinkedIn บทความยาว | Affiliate (Make/Notion) + Pro Pack 89฿ |",
+        "| พุธ | เครื่องมือฟรี 100% & Open-Source | TikTok / Reels คลิปสั้น 40 วิ | เพิ่มผู้ติดตามเร็วสุด (0 บาท) |",
+        "| พฤหัสบดี | AI ทำสไลด์ & ออกแบบกราฟิก | สไลด์ Carousel 5 ภาพ (Facebook/IG) | Affiliate (Canva/Gamma) |",
+        "| ศุกร์ | รวมชุด Prompt & วิธีใช้งานจริง | LINE OA / Telegram / X Thread | ปิดยอด Pro Pack (89฿ PromptPay) |",
+        "| เสาร์ | เปรียบเทียบ 2 เครื่องมือยอดฮิต | Pantip / Facebook Group (ตอบคำถามจริง ไม่สแปม) | ความน่าเชื่อถือ + SEO ระยะยาว |",
+        "| อาทิตย์ | สรุปเครื่องมือใหม่ที่ Agent เจอสัปดาห์นี้ | Newsletter / Telegram Channel / RSS | สะสมคนอ่านประจำ & สปอนเซอร์ 490฿/เดือน |",
+    ]
+    calendar_md = "\n".join(calendar_lines) + "\n"
+
+    # Mandatory zero-tolerance policy check on ALL generated promotion copy before writing!
+    all_generated_texts = {
+        "facebook": fb_md,
+        "tiktok": tiktok_md,
+        "blockdit": blockdit_md,
+        "x_threads": x_md,
+        "calendar": calendar_md,
+    }
+    for key, text in all_generated_texts.items():
+        pol = check_text_policy(text)
+        if not pol.accepted:
+            raise ValueError(f"คอนเทนต์โปรโมท ({key}) ไม่ผ่านนโยบายความสุจริต/ห้ามเว็บพนัน: {pol.reason}")
+
+    paths = {
+        "facebook": out_dir / "facebook-post.md",
+        "tiktok": out_dir / "tiktok-reels-script.md",
+        "blockdit": out_dir / "blockdit-article.md",
+        "x_threads": out_dir / "x-threads.md",
+        "calendar": out_dir / "weekly-campaign-calendar.md",
+    }
+    for key, path in paths.items():
+        path.write_text(all_generated_texts[key], encoding="utf-8")
+
+    # Compact broadcast message for automated push channels (Telegram Channel / FB Page / Webhook)
+    broadcast_text = (
+        f"✨ {theme_title}\n\n"
+        f"แนะนำวันนี้: {lead['name']} ({lead_tier})\n"
+        f"• {lead.get('tagline_th', '')}\n"
+        f"• ข้อควรรู้: {lead_con}\n\n"
+        f"ดูรายละเอียด + รวม {len(tools)} เครื่องมือ AI คัดกรองแล้วฟรี:\n{lead_url}"
+    )
+
+    return {
+        "generated": True,
+        "date": today_str,
+        "theme": theme_title,
+        "lead_slug": lead["slug"],
+        "files": {k: str(v) for k, v in paths.items()},
+        "fb_caption": fb_caption,
+        "fb_first_comment": fb_first_comment,
+        "broadcast_text": broadcast_text,
+        "lead_url": lead_url,
+    }
+
+
+def _http_post_json(url: str, payload: dict[str, Any], timeout: int = 12) -> dict[str, Any]:
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return {"raw": raw}
+
+
+def _http_post_form(url: str, fields: dict[str, str], timeout: int = 12) -> dict[str, Any]:
+    encoded = urllib.parse.urlencode(fields).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=encoded,
+        headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": USER_AGENT},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return {"raw": raw}
+
+
+def publish_auto_promotions(
+    promo_bundle: dict[str, Any],
+    data_dir: Path = DATA_DIR,
+) -> list[str]:
+    """Autonomously distribute at most 1 verified daily promo post to configured official channels."""
+    if not promo_bundle.get("generated"):
+        return []
+
+    broadcast = str(promo_bundle.get("broadcast_text") or "")
+    fb_caption = str(promo_bundle.get("fb_caption") or "")
+    fb_comment = str(promo_bundle.get("fb_first_comment") or "")
+
+    # Re-verify zero-tolerance policy right before any outbound API call
+    for txt in (broadcast, fb_caption, fb_comment):
+        if not check_text_policy(txt).accepted:
+            return ["ยกเลิกการโพสต์อัตโนมัติเนื่องจากไม่ผ่านนโยบายความสุจริต"]
+
+    state_path = data_dir / "promo_state.json"
+    state = load_json(state_path, default={})
+    if not isinstance(state, dict):
+        state = {}
+
+    today = str(promo_bundle.get("date") or now_bkk().strftime("%Y-%m-%d"))
+    content_hash = hashlib.sha256(broadcast.encode("utf-8")).hexdigest()[:16]
+
+    # Anti-spam guard: never publish more than once per calendar day!
+    if state.get("last_published_date") == today:
+        return ["ข้ามการโพสต์อัตโนมัติ (วันนี้โพสต์ครบโควต้า 1 ครั้ง/วันแล้ว เพื่อป้องกันสแปม)"]
+
+    logs: list[str] = []
+    published_any = False
+
+    # 1. Telegram Public Channel (100% free & autonomous!)
+    tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    tg_channel = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
+    if tg_token and tg_channel:
+        try:
+            _http_post_json(
+                f"https://api.telegram.org/bot{tg_token}/sendMessage",
+                {"chat_id": tg_channel, "text": broadcast, "disable_web_page_preview": False},
+            )
+            logs.append("เผยแพร่โพสต์อัตโนมัติไป Telegram Channel สำเร็จ")
+            published_any = True
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            logs.append(f"โพสต์ Telegram Channel ไม่สำเร็จ: {exc}")
+
+    # 2. Official Facebook Page Graph API (Posts caption + puts link in First Comment!)
+    fb_page_id = os.environ.get("FB_PAGE_ID", "").strip()
+    fb_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+    if fb_page_id and fb_token:
+        try:
+            post_resp = _http_post_form(
+                f"https://graph.facebook.com/v21.0/{fb_page_id}/feed",
+                {"message": fb_caption, "access_token": fb_token},
+            )
+            post_id = post_resp.get("id")
+            if post_id and fb_comment:
+                _http_post_form(
+                    f"https://graph.facebook.com/v21.0/{post_id}/comments",
+                    {"message": fb_comment, "access_token": fb_token},
+                )
+            logs.append("เผยแพร่โพสต์ + คอมเมนต์แรกลิงก์บน Facebook Page อัตโนมัติสำเร็จ")
+            published_any = True
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            logs.append(f"โพสต์ Facebook Page ไม่สำเร็จ: {exc}")
+
+    # 3. Generic Automation Webhook (for Make.com / n8n / LINE OA / Buffer)
+    promo_webhook = os.environ.get("PROMO_WEBHOOK_URL", "").strip()
+    if promo_webhook.startswith("https://"):
+        try:
+            _http_post_json(
+                promo_webhook,
+                {
+                    "date": today,
+                    "theme": promo_bundle.get("theme"),
+                    "lead_slug": promo_bundle.get("lead_slug"),
+                    "lead_url": promo_bundle.get("lead_url"),
+                    "broadcast_text": broadcast,
+                    "fb_caption": fb_caption,
+                    "fb_first_comment": fb_comment,
+                },
+            )
+            logs.append("ส่งชุดคอนเทนต์เข้า Automation Webhook สำเร็จ")
+            published_any = True
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            logs.append(f"ส่ง Promo Webhook ไม่สำเร็จ: {exc}")
+
+    if published_any:
+        state["last_published_date"] = today
+        state["last_content_hash"] = content_hash
+        state["last_published_at"] = iso_now_bkk()
+        history = state.setdefault("history", [])
+        history.append({"date": today, "hash": content_hash, "logs": logs})
+        state["history"] = history[-30:]
+        save_json(state_path, state)
+
+    return logs

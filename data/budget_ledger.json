@@ -1,0 +1,17 @@
+{
+  "months": {
+    "2026-12": {
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": 0.0,
+      "estimated_thb": 0.0,
+      "free_tier_calls": 0,
+      "paid_calls": 0,
+      "recent_events": []
+    }
+  },
+  "monthly_cap_thb": 100.0,
+  "free_tier_only": true,
+  "updated_at": "2026-12-19T21:51:01+07:00"
+}

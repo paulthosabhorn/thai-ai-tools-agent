@@ -1,0 +1,78 @@
+{
+  "disclosure_th": "ความโปร่งใสและจริยธรรม: เว็บไซต์นี้ต่อต้านเว็บพนันออนไลน์และสิ่งผิดกฎหมายทุกรูปแบบ 100% ลิงก์ที่มีป้าย 'Affiliate' คือลิงก์แนะนำซอฟต์แวร์ถูกกฎหมายที่อาจทำให้ผู้จัดทำได้รับค่าคอมมิชชันเล็กน้อยโดยคุณไม่ต้องจ่ายเพิ่ม",
+  "zero_tolerance_policy_th": "นโยบายเด็ดขาด: ห้ามเว็บพนันออนไลน์ คาสิโน สล็อต บาคาร่า แทงบอล หวยออนไลน์ และการหลอกลวงทุกรูปแบบ ระบบคัดกรองอัตโนมัติจะบล็อกและถอดออกทันทีทุกระดับ",
+  "payment_lock": {
+    "enforce_only_promptpay_qr": true,
+    "allowed_channels": [
+      "promptpay_qr_only"
+    ],
+    "bank_name_th": "ธนาคารกรุงไทย (Krungthai) — Thai QR Payment PromptPay",
+    "account_name_th": "นายทศพร อิศรางกูร ณ อยุธยา",
+    "qr_asset_path": "assets/promptpay-qr.jpg",
+    "qr_sha256": "b2fd00b3dba357dd70ce85720ab5e0115c6a79aff4fcedeb9ec5d73b524f8fed",
+    "verify_qr_hash_on_build": true,
+    "slip_confirm_instruction_th": "หลังโอนเงินแล้ว กรุณาส่งรูปสลิปการโอนมาที่ paulthosabhorn@gmail.com (หัวข้อ: แจ้งสลิปโอนเงิน ThaiAIHub) ระบบอัตโนมัติจะตรวจสอบสลิปและส่งไฟล์ ThaiAIHub-Pro-Pack.zip กลับไปยังอีเมลของคุณภายใน 15–30 นาที ตลอด 24 ชม.",
+    "warning_th": "คำเตือนเพื่อความปลอดภัย: โอนเงินเข้าบัญชี 'นายทศพร อิศรางกูร ณ อยุธยา' (ธนาคารกรุงไทย) ผ่าน Thai QR PromptPay ด้านบนนี้เท่านั้น เว็บไซต์นี้ไม่มีบัญชีรับโอนอื่น"
+  },
+  "digital_product": {
+    "enabled": true,
+    "title_th": "ชุดคู่มือ & ฐานข้อมูล ThaiAIHub Pro Pack (อัปเดตล่าสุด)",
+    "subtitle_th": "ไฟล์ CSV นำเข้า Notion/Excel ได้ทันที + คู่มือเลือกเครื่องมือ AI ลดเวลาทำงานสำหรับคนไทย + ชุด Prompt พร้อมใช้ (ชำระผ่าน PromptPay QR กรุงไทยเท่านั้น)",
+    "price_thb": 89,
+    "free_sample_path": "exports/thai-ai-tools-sample.csv"
+  },
+  "sponsor": {
+    "enabled": true,
+    "title_th": "ประชาสัมพันธ์ซอฟต์แวร์/เครื่องมือถูกกฎหมายอย่างโปร่งใส (Sponsored)",
+    "price_note_th": "เริ่มต้น 490 บาท/เดือน (ติดป้ายผู้สนับสนุนชัดเจน • รับเฉพาะซอฟต์แวร์สุจริต ห้ามเว็บพนันออนไลน์เด็ดขาด • ชำระผ่าน PromptPay QR กรุงไทยเท่านั้น)",
+    "contact_url": "mailto:paulthosabhorn@gmail.com?subject=Sponsor%20ThaiAIHub"
+  },
+  "tool_affiliates": {
+    "notion": {
+      "affiliate_url": "",
+      "program": "Notion Partner Program"
+    },
+    "canva": {
+      "affiliate_url": "",
+      "program": "Canva Affiliate Program"
+    },
+    "make": {
+      "affiliate_url": "",
+      "program": "Make.com Partner Program"
+    },
+    "perplexity": {
+      "affiliate_url": "",
+      "program": "Perplexity / Referral"
+    },
+    "gamma": {
+      "affiliate_url": "",
+      "program": "Gamma Affiliate"
+    }
+  },
+  "thai_gear_recommendations": [
+    {
+      "id": "gear-mic",
+      "category": "research",
+      "title_th": "ไมโครโฟน USB ตัดเสียงรบกวน (ช่วยให้ AI ถอดเทปประชุมภาษาไทยแม่นยำขึ้น)",
+      "note_th": "แนะนำสำหรับคนที่ใช้ AI สรุปการประชุมหรือถอดเสียง",
+      "shopee_affiliate_url": "",
+      "lazada_affiliate_url": ""
+    },
+    {
+      "id": "gear-book",
+      "category": "business",
+      "title_th": "หนังสือคู่มือ AI & Productivity สำหรับคนทำงานและ SME",
+      "note_th": "อ่านเสริมแนวคิดการออกแบบ Workflow ใช้งานจริงในองค์กร",
+      "shopee_affiliate_url": "",
+      "lazada_affiliate_url": ""
+    },
+    {
+      "id": "gear-ssd",
+      "category": "opensource",
+      "title_th": "External SSD ความเร็วสูงสำหรับเก็บโมเดล AI ออฟไลน์ (Ollama / Local LLM)",
+      "note_th": "ไฟล์โมเดล Local AI มักมีขนาด 4-40 GB ช่วยให้เครื่องหลักไม่เต็ม",
+      "shopee_affiliate_url": "",
+      "lazada_affiliate_url": ""
+    }
+  ]
+}

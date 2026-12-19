@@ -1,0 +1,61 @@
+name: ThaiAIHub 24/7 Auto-Fulfill Email Orders
+
+on:
+  schedule:
+    # ตรวจสอบอีเมลสลิปและส่ง Pro Pack อัตโนมัติทุก 30 นาที ตลอด 24 ชม. (100% ฟรี)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "ทดสอบแบบไม่เชื่อมต่อ Gmail (true/false)"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "thaiaihub-email-fulfillment"
+  cancel-in-progress: false
+
+jobs:
+  check-and-fulfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 100% Automatic Gmail Slip Verifier & Pro Pack Delivery
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SLIP_VERIFY_API_URL: ${{ secrets.SLIP_VERIFY_API_URL }}
+          SLIP_VERIFY_API_KEY: ${{ secrets.SLIP_VERIFY_API_KEY }}
+          LEDGER_SALT: ${{ secrets.LEDGER_SALT }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 -m agent.fulfillment --dry-run
+          else
+            python3 -m agent.fulfillment
+          fi
+
+      - name: Commit PDPA-safe hashed fulfillment ledger
+        run: |
+          git config user.name "ThaiAIHub Autonomous Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/fulfillment_ledger.json data/budget_ledger.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(fulfillment): update PDPA-safe hashed ledger [skip ci]"
+            git push
+          else
+            echo "No fulfillment ledger changes."
+          fi

@@ -1,0 +1,38 @@
+{
+  "enabled": true,
+  "mailbox_email": "paulthosabhorn@gmail.com",
+  "imap_host": "imap.gmail.com",
+  "imap_port": 993,
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "subject_keywords": [
+    "สลิป",
+    "โอนเงิน",
+    "pro pack",
+    "thaiaihub",
+    "สั่งซื้อ",
+    "slip",
+    "payment"
+  ],
+  "min_amount_thb": 89.0,
+  "expected_receiver_keywords": [
+    "ทศพร",
+    "อิศรางกูร",
+    "thosabhorn",
+    "isarankura"
+  ],
+  "expected_bank_keywords": [
+    "กรุงไทย",
+    "krungthai",
+    "ktb",
+    "promptpay",
+    "พร้อมเพย์"
+  ],
+  "max_slip_age_days": 7,
+  "max_attachment_mb": 10,
+  "max_emails_per_run": 10,
+  "max_deliveries_per_sender_per_day": 1,
+  "verification_mode": "auto",
+  "send_rejection_reply": true,
+  "zip_filename": "ThaiAIHub-Pro-Pack.zip"
+}
