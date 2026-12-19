@@ -120,6 +120,16 @@ class TestEthicsAndSecurity(unittest.TestCase):
         )
         self.assertFalse(evaluate_candidate(dup, existing_urls, existing_domains, existing_slugs).accepted)
 
+        # Ensure blog/article URLs and narrative headlines are rejected as software tools
+        blog_cand = ResearchCandidate(
+            name="Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+            url="https://huggingface.co/blog/mapping-evaluation-ecosystem",
+            raw_description="AI research blog post",
+            source_name="RSS",
+            source_url="https://huggingface.co/blog/mapping-evaluation-ecosystem",
+        )
+        self.assertFalse(evaluate_candidate(blog_cand, existing_urls, existing_domains, existing_slugs).accepted)
+
         legit = ResearchCandidate(
             name="DocuFlow Open",
             url="https://docuflow.dev",
@@ -393,6 +403,7 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
             "guides/ai-design-and-slides.html",
             "guides/offline-local-ai-privacy.html",
             "google1c7ccdbb0e60162b.html",
+            "7a9e4c2b8f104d6aa3e5b7c9d2f40186.txt",
         ):
             self.assertTrue((site_dir / rel).exists(), f"Missing {rel}")
 

@@ -55,7 +55,7 @@ def fetch_github_trending_ai(research_cfg: dict[str, Any]) -> list[ResearchCandi
     min_stars = int(research_cfg.get("min_github_stars", 150))
 
     since_date = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
-    query = f"(ai OR llm OR productivity OR automation) stars:>={min_stars} pushed:>={since_date} archived:false fork:false"
+    query = f"(topic:ai OR topic:llm OR topic:ai-agent OR topic:ai-tools) stars:>={min_stars} pushed:>={since_date} archived:false fork:false"
     params = urllib.parse.urlencode(
         {"q": query, "sort": "stars", "order": "desc", "per_page": min(limit, 25)}
     )
@@ -122,16 +122,25 @@ def fetch_hackernews_show_hn(research_cfg: dict[str, Any]) -> list[ResearchCandi
         clean_title = re.sub(r"^Show HN:\s*", "", title, flags=re.IGNORECASE).strip()
         if " – " in clean_title:
             name, desc = clean_title.split(" – ", 1)
+        elif " — " in clean_title:
+            name, desc = clean_title.split(" — ", 1)
         elif " - " in clean_title:
             name, desc = clean_title.split(" - ", 1)
         elif ": " in clean_title:
             name, desc = clean_title.split(": ", 1)
         else:
-            name, desc = clean_title[:48], clean_title
+            # Skip narrative story headlines without a clean "ToolName - Description" format
+            continue
+
+        clean_name = name.strip()
+        if len(clean_name) > 40 or len(clean_name.split()) > 4:
+            continue
+        if re.match(r"^(i|i'm|we|my|how|why|fixing|building|turning|making)\b", clean_name, re.IGNORECASE):
+            continue
 
         candidates.append(
             ResearchCandidate(
-                name=name.strip(),
+                name=clean_name,
                 url=url,
                 raw_description=desc.strip() or clean_title,
                 source_name="Hacker News (Show HN)",

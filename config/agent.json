@@ -18,24 +18,14 @@
   "research": {
     "enabled_sources": [
       "github_trending_ai",
-      "hackernews_show_hn",
-      "rss_feeds"
+      "hackernews_show_hn"
     ],
     "max_candidates_per_source": 12,
-    "max_new_tools_per_run": 5,
+    "max_new_tools_per_run": 2,
     "http_timeout_seconds": 10,
     "verify_existing_sample_per_run": 10,
-    "min_github_stars": 150,
-    "min_hn_points": 15,
-    "rss_feeds": [
-      {
-        "name": "Hugging Face Blog",
-        "url": "https://huggingface.co/blog/feed.xml"
-      },
-      {
-        "name": "GitHub Blog AI",
-        "url": "https://github.blog/ai-and-ml/feed/"
-      }
-    ]
+    "min_github_stars": 500,
+    "min_hn_points": 30,
+    "rss_feeds": []
   }
 }

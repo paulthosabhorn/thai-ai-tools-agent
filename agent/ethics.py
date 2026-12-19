@@ -292,6 +292,13 @@ def evaluate_candidate(
 ) -> FilterDecision:
     if not candidate.name or len(candidate.name.strip()) < 2:
         return FilterDecision(False, "ชื่อเครื่องมือสั้นเกินไป")
+    if len(candidate.name.strip()) > 45 or len(candidate.name.strip().split()) > 5:
+        return FilterDecision(False, "ชื่อยาวเกินไปหรือมีลักษณะเป็นพาดหัวบทความ ไม่ใช่ชื่อซอฟต์แวร์")
+
+    # Skip pure blog/article links rather than actual software tool pages
+    low_url_path = urlparse(candidate.url).path.lower()
+    if any(seg in low_url_path for seg in ("/blog/", "/posts/", "/article/", "/news/")):
+        return FilterDecision(False, "เป็นหน้าบทความ/ข่าว ไม่ใช่หน้าหลักของเครื่องมือซอฟต์แวร์")
 
     url_decision = check_url_policy(candidate.url)
     if not url_decision.accepted:

@@ -927,6 +927,9 @@ def build_site(
     if assets_root.exists():
         for verify_file in sorted(assets_root.glob("google*.html")):
             shutil.copy2(verify_file, out_dir / verify_file.name)
+    indexnow_key = str(site_config.get("indexnow_key") or "").strip()
+    if indexnow_key:
+        (out_dir / f"{indexnow_key}.txt").write_text(indexnow_key + "\n", encoding="utf-8")
     sample_src = exp_dir / "thai-ai-tools-sample.csv"
     if sample_src.exists():
         shutil.copy2(sample_src, site_exports_dir / "thai-ai-tools-sample.csv")
