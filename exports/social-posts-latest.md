@@ -1,18 +1,28 @@
 # ร่างคอนเทนต์โปรโมตอัตโนมัติ (สุจริต ให้คุณค่าจริง)
-อัปเดตล่าสุด: 20 ธ.ค. 2569 เวลา 12:33 น.
+อัปเดตล่าสุด: 20 ธ.ค. 2569 เวลา 12:37 น.
 งบ AI ที่ใช้เดือนนี้: 0.00 / 100.00 บาท
 
 ---
 
 ## 1. โพสต์สำหรับ Facebook / Blockdit / LinkedIn
-รวม 1 เครื่องมือ AI ที่คนทำงานควรรู้จัก (คัดกรองทั้งจุดเด่นและข้อจำกัดอย่างตรงไปตรงมา):
+รวม 3 เครื่องมือ AI ที่คนทำงานควรรู้จัก (คัดกรองทั้งจุดเด่นและข้อจำกัดอย่างตรงไปตรงมา):
 
-1. **AI Era** (มีแพ็กเกจฟรี (Freemium))
-   • ทำอะไรได้: เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field
-   • ข้อควรรู้ก่อนใช้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ai-era.html
+1. **GitHub Actions + GitHub Pages** (มีแพ็กเกจฟรี (Freemium))
+   • ทำอะไรได้: โครงสร้างพื้นฐานรันบอท/Agent ตามเวลาและโฮสต์เว็บไซต์อัตโนมัติแบบต้นทุน 0 บาท
+   • ข้อควรรู้ก่อนใช้: เหมาะกับงานตั้งเวลา (Batch/Cron) ไม่เหมาะกับแอปที่ต้องเปิดเซิร์ฟเวอร์รับการเชื่อมต่อตลอดเวลาแบบ Realtime
+   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/github-actions.html
 
-ดูฐานข้อมูลครบทั้ง 30 เครื่องมือ (มีแบบฟรี/Open-Source 100% ถึง 13 ตัว) และดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่:
+2. **Google NotebookLM** (มีแพ็กเกจฟรี (Freemium))
+   • ทำอะไรได้: ผู้ช่วยสรุปและค้นคว้าจากเอกสารของคุณเอง อ้างอิงจุดที่มาแม่นยำ ลดอาการ AI มั่วข้อมูล
+   • ข้อควรรู้ก่อนใช้: ต้องมีบัญชี Google และอัปโหลดเอกสารขึ้นคลาวด์ ไม่เหมาะกับข้อมูลความลับระดับองค์กรที่ห้ามส่งออก
+   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/notebooklm.html
+
+3. **Ollama** (Open-Source ฟรี)
+   • ทำอะไรได้: รันโมเดล AI บนเครื่องคอมพิวเตอร์ของตัวเองแบบออฟไลน์ 100% เป็นส่วนตัวและไม่มีค่า API
+   • ข้อควรรู้ก่อนใช้: ต้องใช้เครื่องที่มี RAM/GPU เพียงพอ (แนะนำ RAM 16GB ขึ้นไปสำหรับโมเดลขนาดกลาง)
+   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ollama.html
+
+ดูฐานข้อมูลครบทั้ง 30 เครื่องมือ (มีแบบฟรี/Open-Source 100% ถึง 14 ตัว) และดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่:
 https://paulthosabhorn.github.io/thai-ai-tools-agent
 
 *(หมายเหตุ: มีการอัปเดตและตรวจสอบลิงก์อัตโนมัติทุกวัน หากมีลิงก์แนะนำ Affiliate จะติดป้ายแจ้งชัดเจนทุกจุด)*
@@ -21,7 +31,7 @@ https://paulthosabhorn.github.io/thai-ai-tools-agent
 
 ## 2. โพสต์สั้นสำหรับ X (Twitter) / Threads
 อัปเดตคลังเครื่องมือ AI คุ้มค่าสำหรับคนทำงานไทย (30 เครื่องมือ ตรวจลิงก์แล้ววันนี้)
-เด่นรอบนี้: AI Era
+เด่นรอบนี้: GitHub Actions + GitHub Pages, Google NotebookLM, Ollama
 เน้นบอกทั้งข้อดี + ข้อจำกัดจริง ไม่ขายฝัน ดูทั้งหมดฟรีที่ https://paulthosabhorn.github.io/thai-ai-tools-agent
 
 ---
@@ -29,11 +39,21 @@ https://paulthosabhorn.github.io/thai-ai-tools-agent
 ## 3. สรุปสำหรับส่ง Newsletter / LINE OA
 หัวข้อ: อัปเดตเครื่องมือ AI ประหยัดเวลาทำงานประจำสัปดาห์ (ThaiAIHub)
 
-สวัสดีครับ รอบนี้ระบบตรวจสอบอัตโนมัติของ ThaiAIHub มีเครื่องมือที่คัดมาแนะนำ 1 รายการ:
+สวัสดีครับ รอบนี้ระบบตรวจสอบอัตโนมัติของ ThaiAIHub มีเครื่องมือที่คัดมาแนะนำ 3 รายการ:
 
-1. **AI Era** (มีแพ็กเกจฟรี (Freemium))
-   • ทำอะไรได้: เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field
-   • ข้อควรรู้ก่อนใช้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ai-era.html
+1. **GitHub Actions + GitHub Pages** (มีแพ็กเกจฟรี (Freemium))
+   • ทำอะไรได้: โครงสร้างพื้นฐานรันบอท/Agent ตามเวลาและโฮสต์เว็บไซต์อัตโนมัติแบบต้นทุน 0 บาท
+   • ข้อควรรู้ก่อนใช้: เหมาะกับงานตั้งเวลา (Batch/Cron) ไม่เหมาะกับแอปที่ต้องเปิดเซิร์ฟเวอร์รับการเชื่อมต่อตลอดเวลาแบบ Realtime
+   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/github-actions.html
+
+2. **Google NotebookLM** (มีแพ็กเกจฟรี (Freemium))
+   • ทำอะไรได้: ผู้ช่วยสรุปและค้นคว้าจากเอกสารของคุณเอง อ้างอิงจุดที่มาแม่นยำ ลดอาการ AI มั่วข้อมูล
+   • ข้อควรรู้ก่อนใช้: ต้องมีบัญชี Google และอัปโหลดเอกสารขึ้นคลาวด์ ไม่เหมาะกับข้อมูลความลับระดับองค์กรที่ห้ามส่งออก
+   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/notebooklm.html
+
+3. **Ollama** (Open-Source ฟรี)
+   • ทำอะไรได้: รันโมเดล AI บนเครื่องคอมพิวเตอร์ของตัวเองแบบออฟไลน์ 100% เป็นส่วนตัวและไม่มีค่า API
+   • ข้อควรรู้ก่อนใช้: ต้องใช้เครื่องที่มี RAM/GPU เพียงพอ (แนะนำ RAM 16GB ขึ้นไปสำหรับโมเดลขนาดกลาง)
+   • ลิงก์รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ollama.html
 
 ดูรายละเอียดทั้งหมดและเช็กแพ็กเกจฟรีได้ที่ https://paulthosabhorn.github.io/thai-ai-tools-agent

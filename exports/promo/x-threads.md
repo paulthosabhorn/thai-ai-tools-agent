@@ -5,24 +5,24 @@
 
 ---
 
-2/5 **AI Era** (มีแพ็กเกจฟรี (Freemium))
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field
-• ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ai-era.html
+2/5 **AutoGPT** (Open-Source ฟรี)
+• แพลตฟอร์มสร้างและรัน AI Agent Workflow แบบต่อเนื่องสำหรับงานคอนเทนต์และวิจัยข้อมูล
+• ข้อควรรู้: การรัน Agent หลายรอบต่อเนื่องอาจกินโควต้า API เร็ว ต้องตั้งเพดานงบประมาณและจำนวนรอบให้ชัดเจน
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/autogpt.html
 
 ---
 
-3/5 **OpenClaw** (Open-Source ฟรี)
-• AI Agent แบบ Open-Source ที่รันบนเครื่องหรือเซิร์ฟเวอร์ส่วนตัวเพื่อช่วยทำงานอัตโนมัติ
-• ข้อควรรู้: ต้องมีความรู้พื้นฐานด้าน Command Line และการตั้งค่าความปลอดภัยก่อนเปิดสิทธิ์เข้าถึงไฟล์/บัญชี
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/openclaw.html
+3/5 **DeepL Translator** (มีแพ็กเกจฟรี (Freemium))
+• เครื่องมือแปลภาษาคุณภาพสูง อ่านลื่นไหลเป็นธรรมชาติ เหมาะสำหรับงานธุรกิจและแปลเอกสารต่างประเทศ
+• ข้อควรรู้: แพ็กเกจฟรีจำกัดจำนวนตัวอักษรต่อครั้งและจำนวนไฟล์เอกสารต่อเดือน
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/deepl.html
 
 ---
 
-4/5 **Prompts.Chat** (Open-Source ฟรี)
-• คลังรวมชุดคำสั่ง (AI Prompts) แบบ Open-Source ขนาดใหญ่ที่ชุมชนช่วยกันคัดสรรและใช้งานได้ฟรี
-• ข้อควรรู้: ชุดคำสั่งส่วนใหญ่เป็นภาษาอังกฤษ ต้องแปลหรือปรับบริบทให้เข้ากับงานและภาษาไทยก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/prompts-chat.html
+4/5 **Hermes Agent** (Open-Source ฟรี)
+• AI Agent แบบ Open-Source จากทีม Nous Research เน้นความสามารถด้านการเรียกใช้เครื่องมือ (Tool Calling)
+• ข้อควรรู้: เป็นเครื่องมือสายเทคนิคที่ต้องติดตั้งและตั้งค่าเอง ยังไม่เหมาะกับผู้ใช้ทั่วไปที่ไม่เขียนโค้ด
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/hermes-agent.html
 
 ---
 

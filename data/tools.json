@@ -83,7 +83,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T08:06:44+07:00",
+    "last_verified_at": "2026-12-20T12:35:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -112,7 +112,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T08:06:44+07:00",
+    "last_verified_at": "2026-12-20T12:35:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -141,7 +141,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T08:06:44+07:00",
+    "last_verified_at": "2026-12-20T12:35:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -170,7 +170,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T08:06:44+07:00",
+    "last_verified_at": "2026-12-20T12:35:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -199,7 +199,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:21:40+07:00",
+    "last_verified_at": "2026-12-20T12:35:57+07:00",
     "consecutive_failures": 0
   },
   {
@@ -228,7 +228,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:21:40+07:00",
+    "last_verified_at": "2026-12-20T12:35:57+07:00",
     "consecutive_failures": 0
   },
   {
@@ -643,7 +643,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:35+07:00",
-    "last_verified_at": "2026-12-20T08:06:44+07:00",
+    "last_verified_at": "2026-12-20T12:35:55+07:00",
     "consecutive_failures": 0
   },
   {
@@ -674,7 +674,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
-    "last_verified_at": "2026-12-20T08:06:45+07:00",
+    "last_verified_at": "2026-12-20T12:35:56+07:00",
     "consecutive_failures": 0
   },
   {
@@ -705,7 +705,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
-    "last_verified_at": "2026-12-20T08:06:45+07:00",
+    "last_verified_at": "2026-12-20T12:35:57+07:00",
     "consecutive_failures": 0
   },
   {
@@ -736,7 +736,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:37+07:00",
-    "last_verified_at": "2026-12-20T12:21:39+07:00",
+    "last_verified_at": "2026-12-20T12:35:57+07:00",
     "consecutive_failures": 0
   },
   {
@@ -805,61 +805,63 @@
     "slug": "grad",
     "name": "Grad",
     "url": "https://github.com/gradiated/grad",
-    "category": "coding",
+    "category": "opensource",
     "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Open-source post-training stack for developers. Train, evaluate and ship task-specific models. ",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Open-source post-training stack for developers. Train, evaluate and ship task-specific models. - Gradiated/grad",
+    "pricing_note_th": "ตรวจสอบราคาล่าสุดที่เว็บทางการ",
+    "tagline_th": "เครื่องมือ open-source สำหรับ train, evaluate, ship โมเดล AI อย่างง่าย",
+    "summary_th": "Grad เป็นแพลตฟอร์ม open-source ที่ช่วยให้นักพัฒนาไทยสามารถฝึก, ประเมินและเผย deploy โมเดล AI ตัวเองได้อย่างรวดเร็วโดยไม่ต้องสร้างโครงสร้างจากศูนย์ รวมถึงรองรับการทำงานกับโมเดลหลายประเภทและสามารถปรับแต่งได้ตามความต้องการของธุรกิจ",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "เปิด-source และฟรี ให้การปรับแต่งและใช้งานได้ตามต้องการ",
+      "ให้ workflow สมบูรณ์สำหรับ train, evaluate, ship โมเดล AI ในขั้นตอนเดียว"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "ต้องมีความรู้ความเชี่ยวชาญด้าน ML และ Python อย่างดี ทำให้ผู้เริ่มต้นเรียนรู้ค่อนข้างยาก",
+      "ไม่มีอินเทอร์เฟซ GUI ที่ชัดเจน ใช้งานหลักผ่าน CLI จึงอาจไม่สะดวกสำหรับผู้ใช้ทั่วไป"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.4,
+    "best_for_th": "นักพัฒนา AI, data scientist, หรือทีมวิศวกรรมที่ต้องการสร้างและ deploy โมเดล AI อย่างอิสระ",
+    "thai_support": "อินเทอร์เฟซอังกฤษ (ใช้งานข้อมูลไทยได้)",
+    "value_score": 8.2,
     "source_name": "Hacker News (Show HN)",
     "source_url": "https://news.ycombinator.com/item?id=50893397",
     "is_open_source": true,
     "stars": null,
     "hn_points": 231,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "openrouter:openrouter/free",
     "added_at": "2026-12-20T12:21:42+07:00",
-    "last_verified_at": "2026-12-20T12:21:42+07:00"
+    "last_verified_at": "2026-12-20T12:36:24+07:00"
   },
   {
     "slug": "pomar",
     "name": "Pomar",
     "url": "https://bbodi.github.io/pomarlang/",
     "category": "coding",
-    "pricing_tier": "freemium",
-    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build takes about 48 ms and 48 MB of RAM, and Pomar marks every mutation, allocation and hand-over at the call site.",
+    "pricing_tier": "free",
+    "pricing_note_th": "ไม่ใช่ซอฟต์แวร์โอเพนซอร์ส (Open-Source: False) และไม่มีข้อมูลราคาหรือแพ็กเกจในแหล่งที่ให้มา โปรดตรวจสอบราคาและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ",
+    "tagline_th": "ภาษาระบบขนาดเล็กสำหรับเนทีฟโค้ดและ WebAssembly คอมไพล์ในพริบตา เผยทุกการจัดสรรหน่วยความจำที่จุดเรียกใช้",
+    "summary_th": "Pomar เป็นภาษาระบบขนาดเล็กสำหรับสร้างโปรแกรมเนทีฟและ WebAssembly โดยเน้นความเร็วในการคอมไพล์และความโปร่งใสของหน่วยความจำ เหมาะสำหรับนักพัฒนาที่ต้องการควบคุมการจัดสรรทรัพยากรในระดับต่ำได้อย่างชัดเจน อย่างไรก็ตาม เนื่องจากยังเป็นเครื่องมือขนาดเล็กและไม่ใช่โอเพนซอร์ส ระบบนิเวศและการสนับสนุนอาจยังจำกัดเมื่อเทียบกับภาษาหลักทั่วไป",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+      "คอมไพล์เร็วมาก โค้ด 50,000 บรรทัดใช้เวลาประมาณ 48 มิลลิวินาทีในโหมดดีบัก",
+      "ใช้หน่วยความจำต่ำ ประมาณ 48 เมกะไบต์สำหรับโปรเจกต์ขนาด 50,000 บรรทัด",
+      "แสดงการกลายพันธุ์ การจัดสรร และการส่งต่อทุกจุดที่เรียกใช้ ช่วยให้มองเห็นการทำงานของหน่วยความจำได้ชัดเจน"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "ไม่ใช่ซอฟต์แวร์โอเพนซอร์ส อาจจำกัดการตรวจสอบและการปรับแต่งจากชุมชน",
+      "ยังเป็นเครื่องมือขนาดเล็ก ระบบนิเวศ เครื่องมือเสริม และชุมชนผู้ใช้อาจยังไม่กว้างขวางเท่าภาษาระบบหลัก เช่น C, Rust หรือ Go",
+      "ไม่มีข้อมูลราคาหรือเงื่อนไขการใช้งานเชิงพาณิชย์ที่ชัดเจนจากแหล่งข้อมูลที่ให้มา"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.0,
+    "best_for_th": "นักพัฒนาระบบและวิศวกรซอฟต์แวร์ที่สนใจภาษาโปรแกรมระดับต่ำ เว็บแอสเซมบลี และการเพิ่มประสิทธิภาพหน่วยความจำ",
+    "thai_support": "อินเทอร์เฟซอังกฤษ (ใช้งานข้อมูลไทยได้)",
+    "value_score": 6.8,
     "source_name": "Hacker News (Show HN)",
     "source_url": "https://news.ycombinator.com/item?id=50891170",
     "is_open_source": false,
     "stars": null,
     "hn_points": 68,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "openrouter:openrouter/free",
     "added_at": "2026-12-20T12:21:42+07:00",
-    "last_verified_at": "2026-12-20T12:21:42+07:00"
+    "last_verified_at": "2026-12-20T12:37:03+07:00"
   },
   {
     "slug": "ai-era",

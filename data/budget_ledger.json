@@ -1,17 +1,42 @@
 {
   "months": {
     "2026-12": {
-      "calls": 0,
-      "input_tokens": 0,
-      "output_tokens": 0,
+      "calls": 2,
+      "input_tokens": 1916,
+      "output_tokens": 6208,
       "estimated_usd": 0.0,
       "estimated_thb": 0.0,
-      "free_tier_calls": 0,
+      "free_tier_calls": 2,
       "paid_calls": 0,
-      "recent_events": []
+      "recent_events": [
+        {
+          "at": "2026-12-20T12:36:24+07:00",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "input_tokens": 937,
+          "output_tokens": 2147,
+          "estimated_thb": 0.0,
+          "is_free_tier": true,
+          "note": "enrich:Grad"
+        },
+        {
+          "at": "2026-12-20T12:37:03+07:00",
+          "provider": "openrouter",
+          "model": "openrouter/free",
+          "input_tokens": 979,
+          "output_tokens": 4061,
+          "estimated_thb": 0.0,
+          "is_free_tier": true,
+          "note": "enrich:Pomar"
+        }
+      ],
+      "daily_calls": {
+        "2026-12-20": 2
+      },
+      "worst_case_if_billed_thb": 0.5794
     }
   },
   "monthly_cap_thb": 100.0,
   "free_tier_only": true,
-  "updated_at": "2026-12-20T12:33:17+07:00"
+  "updated_at": "2026-12-20T12:37:03+07:00"
 }
