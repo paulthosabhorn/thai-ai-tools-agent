@@ -71,6 +71,7 @@ def _extract_json_object(text: str) -> dict[str, Any] | None:
 
 
 def _call_gemini(prompt: str, model: str, api_key: str, timeout: int = 20) -> tuple[str, int, int]:
+    clean_key = re.sub(r"\s+", "", api_key or "")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     gen_cfg: dict[str, Any] = {
         "temperature": 0.2,
@@ -84,26 +85,36 @@ def _call_gemini(prompt: str, model: str, api_key: str, timeout: int = 20) -> tu
     }
     headers = {
         "Content-Type": "application/json",
-        "x-goog-api-key": api_key,
+        "x-goog-api-key": clean_key,
         "User-Agent": USER_AGENT,
     }
-    try:
+
+    def _do_request() -> dict[str, Any]:
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+    try:
+        data = _do_request()
     except urllib.error.HTTPError as exc:
-        # Retry once without thinkingConfig in case the model does not support it
-        if exc.code == 400 and "thinkingConfig" in gen_cfg:
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8", errors="replace")[:260]
+        except Exception:
+            pass
+        # Retry once without thinkingConfig only if the error mentions thinkingConfig
+        if exc.code == 400 and "thinking" in err_body.lower() and "thinkingConfig" in gen_cfg:
             gen_cfg.pop("thinkingConfig", None)
-            req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8", errors="replace"))
-        else:
-            err_body = ""
             try:
-                err_body = exc.read().decode("utf-8", errors="replace")[:220]
-            except Exception:
-                pass
+                data = _do_request()
+            except urllib.error.HTTPError as exc2:
+                err_body2 = ""
+                try:
+                    err_body2 = exc2.read().decode("utf-8", errors="replace")[:260]
+                except Exception:
+                    pass
+                raise urllib.error.URLError(f"HTTP {exc2.code}: {err_body2}") from exc2
+        else:
             raise urllib.error.URLError(f"HTTP {exc.code}: {err_body}") from exc
 
     candidates = data.get("candidates") or []

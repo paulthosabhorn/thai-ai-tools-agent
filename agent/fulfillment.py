@@ -285,7 +285,7 @@ def verify_slip_via_gemini_vision(
     budget_guard: BudgetGuard,
 ) -> SlipClaim:
     """Zero-cost Gemini Vision Free Tier slip inspection guarded by BudgetGuard (100 THB cap)."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    api_key = re.sub(r"\s+", "", os.environ.get("GEMINI_API_KEY", ""))
     if not api_key:
         return SlipClaim(False, "", "", 0.0, "", "", "gemini_vision", "ยังไม่ได้ตั้งค่า GEMINI_API_KEY")
 
@@ -715,7 +715,7 @@ def run_email_fulfillment(
         return {"status": "disabled", "checked": 0, "fulfilled": 0, "rejected": 0}
 
     mailbox = str(fulfillment_cfg.get("mailbox_email") or "").strip()
-    app_password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+    app_password = re.sub(r"\s+", "", os.environ.get("GMAIL_APP_PASSWORD", ""))
     if dry_run or not app_password:
         # Verify ZIP generation works even in dry-run without Gmail credentials
         zip_size = len(build_pro_pack_zip_bytes(config_dir=config_dir, data_dir=data_dir))
@@ -755,40 +755,48 @@ def run_email_fulfillment(
     fulfilled = 0
     rejected = 0
 
-    with imaplib.IMAP4_SSL(imap_host, imap_port) as imap:
-        imap.login(mailbox, app_password)
-        imap.select("INBOX")
-        status, data = imap.uid("search", None, "UNSEEN")
-        if status != "OK" or not data or not data[0]:
-            return {"status": "ok", "checked": 0, "fulfilled": 0, "rejected": 0}
+    try:
+        with imaplib.IMAP4_SSL(imap_host, imap_port) as imap:
+            imap.login(mailbox, app_password)
+            imap.select("INBOX")
+            status, data = imap.uid("search", None, "UNSEEN")
+            if status != "OK" or not data or not data[0]:
+                return {"status": "ok", "checked": 0, "fulfilled": 0, "rejected": 0}
 
-        uids = data[0].decode("ascii", errors="ignore").split()[:max_emails]
-        for uid in uids:
-            # Use BODY.PEEK[] so personal unread emails in the inbox stay unread!
-            f_status, msg_data = imap.uid("fetch", uid, "(BODY.PEEK[])")
-            if f_status != "OK" or not msg_data or not isinstance(msg_data[0], tuple):
-                continue
-            raw_email = msg_data[0][1]
-            order = _parse_email_message(uid, raw_email, max_att_bytes)
-            checked += 1
+            uids = data[0].decode("ascii", errors="ignore").split()[:max_emails]
+            for uid in uids:
+                # Use BODY.PEEK[] so personal unread emails in the inbox stay unread!
+                f_status, msg_data = imap.uid("fetch", uid, "(BODY.PEEK[])")
+                if f_status != "OK" or not msg_data or not isinstance(msg_data[0], tuple):
+                    continue
+                raw_email = msg_data[0][1]
+                order = _parse_email_message(uid, raw_email, max_att_bytes)
+                checked += 1
 
-            result = process_order_email(
-                order=order,
-                fulfillment_cfg=fulfillment_cfg,
-                agent_cfg=agent_cfg,
-                budget_guard=budget_guard,
-                ledger=ledger,
-                verify_fn=verifier,
-                send_fn=sender,
-                zip_builder=make_zip,
-            )
-            if result["status"] == "fulfilled":
-                fulfilled += 1
-                imap.uid("store", uid, "+FLAGS", "(\\Seen)")
-                _notify_owner_sale(float(result.get("amount_thb", 89.0)), str(result.get("verified_by", "")))
-            elif result["status"] == "rejected":
-                rejected += 1
-                imap.uid("store", uid, "+FLAGS", "(\\Seen)")
+                result = process_order_email(
+                    order=order,
+                    fulfillment_cfg=fulfillment_cfg,
+                    agent_cfg=agent_cfg,
+                    budget_guard=budget_guard,
+                    ledger=ledger,
+                    verify_fn=verifier,
+                    send_fn=sender,
+                    zip_builder=make_zip,
+                )
+                if result["status"] == "fulfilled":
+                    fulfilled += 1
+                    imap.uid("store", uid, "+FLAGS", "(\\Seen)")
+                    _notify_owner_sale(float(result.get("amount_thb", 89.0)), str(result.get("verified_by", "")))
+                elif result["status"] == "rejected":
+                    rejected += 1
+                    imap.uid("store", uid, "+FLAGS", "(\\Seen)")
+    except imaplib.IMAP4.error as exc:
+        raise RuntimeError(
+            "เข้าสู่ระบบ Gmail IMAP ไม่สำเร็จ (Invalid credentials): "
+            "กรุณาตรวจว่า (1) GMAIL_APP_PASSWORD เป็นรหัส App Password 16 หลักจาก myaccount.google.com/apppasswords "
+            "ไม่ใช่รหัสผ่าน Gmail ปกติ และ (2) เปิดใช้งาน IMAP ใน Gmail Settings แล้ว "
+            f"(ความยาวรหัสหลังตัดช่องว่าง={len(app_password)} ตัวอักษร, detail={exc})"
+        ) from exc
 
     _save_ledger(ledger_path, ledger)
     budget_guard.save()
