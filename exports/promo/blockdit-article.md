@@ -2,13 +2,13 @@
 
 ทุกวันนี้มีเครื่องมือ AI ออกใหม่แทบทุกวัน แต่หลายตัวโฆษณาเกินจริงหรือคิดค่าบริการแพงโดยไม่จำเป็น บทความนี้คัดเฉพาะเครื่องมือที่ตรวจสอบลิงก์ทางการแล้ว โดยยึดหลัก **บอกทั้งข้อดีและข้อจำกัดตามจริง** เพื่อช่วยให้คนทำงานและเจ้าของธุรกิจไทยเลือกใช้ได้คุ้มค่าที่สุดครับ
 
-## 1. Hermes Agent (Open-Source ฟรี)
-**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skil
+## 1. Grad (Open-Source ฟรี)
+**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Open-source post-training stack for developers. Train, evaluate and ship task-specific models. 
 
-ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skills. Download for Mac, Windows or Linux.
+ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Open-source post-training stack for developers. Train, evaluate and ship task-specific models. - Gradiated/grad
 
 **จุดเด่นที่ใช้งานได้จริง:**
-- ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)
+- ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))
 - เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้
 
 **ข้อจำกัดที่ควรรู้ก่อนใช้:**
@@ -16,44 +16,44 @@
 - อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน
 
 **เงื่อนไขราคา:** ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)
-**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/hermes-agent.html
+**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/grad.html
 
-## 2. Openclaw (Open-Source ฟรี)
-**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: OpenClaw is an open-source AI agent that uses a computer to get work done. Build websites, auto
+## 2. Pomar (มีแพ็กเกจฟรี (Freemium))
+**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta
 
-ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: OpenClaw is an open-source AI agent that uses a computer to get work done. Build websites, automate your work and collaborate with your team from the app or a chat.
+ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build takes about 48 ms and 48 MB of RAM, and Pomar marks every mutation, allocation and hand-over at the call site.
 
 **จุดเด่นที่ใช้งานได้จริง:**
-- ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)
-- เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้
+- ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))
+- สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง
 
 **ข้อจำกัดที่ควรรู้ก่อนใช้:**
 - สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
 - อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน
 
-**เงื่อนไขราคา:** ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)
+**เงื่อนไขราคา:** ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ
+**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/pomar.html
+
+## 3. OpenClaw (Open-Source ฟรี)
+**สรุปสั้น:** AI Agent แบบ Open-Source ที่รันบนเครื่องหรือเซิร์ฟเวอร์ส่วนตัวเพื่อช่วยทำงานอัตโนมัติ
+
+เป็นเฟรมเวิร์ก AI Agent สาย Open-Source ที่ได้รับความนิยมสูงบน GitHub ช่วยเชื่อมต่อเครื่องมือ แชต และการทำงานซ้ำซ้อนเข้าด้วยกันโดยผู้ใช้ควบคุมข้อมูลและสิทธิ์การทำงานเองได้
+
+**จุดเด่นที่ใช้งานได้จริง:**
+- Open-Source โปร่งใส ปรับแต่งสกิลและเชื่อมต่อเครื่องมือเพิ่มเติมได้หลากหลาย
+- ชุมชนนักพัฒนาทั่วโลกตื่นตัว อัปเดตฟีเจอร์และปลั๊กอินใหม่ต่อเนื่อง
+
+**ข้อจำกัดที่ควรรู้ก่อนใช้:**
+- ต้องมีความรู้พื้นฐานด้าน Command Line และการตั้งค่าความปลอดภัยก่อนเปิดสิทธิ์เข้าถึงไฟล์/บัญชี
+- ค่าใช้จ่ายจริงขึ้นอยู่กับโมเดล AI ที่เลือกนำมาเชื่อมต่อ (ใช้โมเดลฟรีหรือ Local LLM เพื่อคุมงบ 0 บาทได้)
+
+**เงื่อนไขราคา:** ซอฟต์แวร์ Open-Source ติดตั้งใช้งานเองฟรี (มีค่า API เฉพาะกรณีเชื่อมต่อโมเดลคลาวด์ภายนอก)
 **ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/openclaw.html
-
-## 3. Prompts.Chat (Open-Source ฟรี)
-**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Free, open-source AI prompts library, formerly Awesome ChatGPT Prompts. Discover, copy and shar
-
-ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Free, open-source AI prompts library, formerly Awesome ChatGPT Prompts. Discover, copy and share thousands of prompts for ChatGPT, Claude, Gemini and more.
-
-**จุดเด่นที่ใช้งานได้จริง:**
-- ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)
-- เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้
-
-**ข้อจำกัดที่ควรรู้ก่อนใช้:**
-- สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-- อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน
-
-**เงื่อนไขราคา:** ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)
-**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/prompts-chat.html
 
 ---
 
 ## สรุป: เลือกตัวไหนดี?
 หากยังไม่แน่ใจว่าจะเริ่มจากตัวไหน แนะนำให้ลองจากตัวที่มีแพ็กเกจฟรีหรือ Open-Source ก่อนเสมอ เพื่อทดสอบว่าเข้ากับงานประจำของคุณจริงหรือไม่
 
-คุณสามารถค้นหาและเปรียบเทียบเครื่องมือทั้งหมด 31 รายการ พร้อมดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่ [ThaiAIHub](https://paulthosabhorn.github.io/thai-ai-tools-agent)
+คุณสามารถค้นหาและเปรียบเทียบเครื่องมือทั้งหมด 29 รายการ พร้อมดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่ [ThaiAIHub](https://paulthosabhorn.github.io/thai-ai-tools-agent)
 *(นโยบายความโปร่งใส: คัดเฉพาะซอฟต์แวร์ถูกกฎหมายและสุจริต 100% และติดป้ายชัดเจนหากมีลิงก์ Affiliate)*
