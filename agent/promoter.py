@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -314,6 +315,19 @@ def _http_post_json(url: str, payload: dict[str, Any], timeout: int = 12) -> dic
             return {"raw": raw}
 
 
+def _http_get_json(url: str, headers: dict[str, str] | None = None, timeout: int = 12) -> dict[str, Any]:
+    req_headers = {"User-Agent": USER_AGENT}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return {"raw": raw}
+
+
 def _http_post_form(url: str, fields: dict[str, str], timeout: int = 12) -> dict[str, Any]:
     encoded = urllib.parse.urlencode(fields).encode("utf-8")
     req = urllib.request.Request(
@@ -354,6 +368,100 @@ def _extract_http_error_detail(exc: urllib.error.HTTPError) -> str:
     except Exception:
         pass
     return detail
+
+
+def _resolve_facebook_page_target(
+    fb_page_id: str,
+    fb_token: str,
+) -> tuple[str, str, str, str | None]:
+    """Resolve the real Facebook Page ID and Page Access Token safely.
+
+    Handles both:
+    - Page Access Token (auto-reads real Page ID via /me even if FB_PAGE_ID was a profile/global ID)
+    - User Access Token (auto-resolves managed Page ID & Page Access Token via /me/accounts)
+    """
+    auth_headers = {"Authorization": f"Bearer {fb_token}"}
+    try:
+        me_resp = _http_get_json(
+            "https://graph.facebook.com/v21.0/me?fields=id,name&metadata=1",
+            headers=auth_headers,
+        )
+    except urllib.error.HTTPError as exc:
+        return ("", "", "", f"ตรวจสอบ Facebook Token ไม่สำเร็จ: {_extract_http_error_detail(exc)}")
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return ("", "", "", f"เชื่อมต่อ Facebook Graph API ไม่สำเร็จ: {exc}")
+
+    me_id = str(me_resp.get("id") or "").strip()
+    me_name = str(me_resp.get("name") or "").strip()
+    node_type = str(((me_resp.get("metadata") or {}).get("type")) or "").strip().lower()
+
+    # Case 1: Already a valid Facebook Page Access Token -> use its own Page ID directly!
+    if node_type == "page" and me_id:
+        return (me_id, fb_token, me_name or me_id, None)
+
+    # Case 2: User Access Token (or unknown type) -> inspect managed Pages via /me/accounts
+    try:
+        acct_resp = _http_get_json(
+            "https://graph.facebook.com/v21.0/me/accounts?fields=id,name,access_token",
+            headers=auth_headers,
+        )
+    except urllib.error.HTTPError as exc:
+        # If /me returned a valid ID without metadata and /accounts isn't supported on that node,
+        # it may be a Page token whose metadata wasn't returned.
+        if node_type != "user" and me_id:
+            return (me_id, fb_token, me_name or me_id, None)
+        return (
+            "",
+            "",
+            "",
+            f"Token นี้เป็น User Token ({me_name or 'user'}) และอ่านรายชื่อเพจไม่สำเร็จ: {_extract_http_error_detail(exc)} — กรุณาเพิ่มสิทธิ์ pages_show_list แล้วกด Get Page Access Token",
+        )
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return ("", "", "", f"อ่านรายชื่อ Facebook Page ไม่สำเร็จ: {exc}")
+
+    raw_accounts = acct_resp.get("data") or []
+    pages = [
+        {
+            "id": str(item.get("id") or "").strip(),
+            "name": str(item.get("name") or "").strip(),
+            "access_token": str(item.get("access_token") or "").strip(),
+        }
+        for item in raw_accounts
+        if isinstance(item, dict) and item.get("id") and item.get("access_token")
+    ]
+
+    if not pages:
+        return (
+            "",
+            "",
+            "",
+            f"Token ที่ใส่เป็นบัญชีผู้ใช้ ({me_name or 'user'}) และไม่พบ Facebook Page ที่ได้รับสิทธิ์ (0 เพจ) — กรุณาสร้าง Facebook Page หรือใน Graph API Explorer กด Get Page Access Token + ติ๊กเลือกเพจ + เพิ่มสิทธิ์ pages_show_list, pages_manage_posts, pages_read_engagement แล้วเลือกชื่อเพจในช่อง User or Page",
+        )
+
+    cleaned_match = re.search(r"\b(\d{6,25})\b", fb_page_id or "")
+    wanted_id = cleaned_match.group(1) if cleaned_match else (fb_page_id or "").strip()
+
+    if wanted_id:
+        for page in pages:
+            if page["id"] == wanted_id:
+                return (page["id"], page["access_token"], page["name"] or page["id"], None)
+
+    if len(pages) == 1:
+        only = pages[0]
+        return (only["id"], only["access_token"], only["name"] or only["id"], None)
+
+    ai_matches = [p for p in pages if "thaiai" in p["name"].lower() or "ai" in p["name"].lower()]
+    if len(ai_matches) == 1:
+        chosen = ai_matches[0]
+        return (chosen["id"], chosen["access_token"], chosen["name"] or chosen["id"], None)
+
+    page_summary = ", ".join(f"{p['name']} (ID: {p['id']})" for p in pages[:5])
+    return (
+        "",
+        "",
+        "",
+        f"พบหลาย Facebook Page ในบัญชีนี้ กรุณาอัปเดต FB_PAGE_ID ให้ตรงกับเพจที่ต้องการ: {page_summary}",
+    )
 
 
 def publish_auto_promotions(
@@ -405,33 +513,46 @@ def publish_auto_promotions(
     # 2. Official Facebook Page Graph API (Posts caption + puts link in First Comment!)
     fb_page_id = os.environ.get("FB_PAGE_ID", "").strip()
     fb_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
-    if fb_page_id and fb_token:
-        try:
-            post_resp = _http_post_form(
-                f"https://graph.facebook.com/v21.0/{fb_page_id}/feed",
-                {"message": fb_caption, "access_token": fb_token},
-            )
-            post_id = str(post_resp.get("id") or "").strip()
-            published_any = True
-            if post_id and fb_comment:
-                try:
-                    _http_post_form(
-                        f"https://graph.facebook.com/v21.0/{post_id}/comments",
-                        {"message": fb_comment, "access_token": fb_token},
-                    )
-                    logs.append(f"เผยแพร่โพสต์ + คอมเมนต์แรกลิงก์บน Facebook Page อัตโนมัติสำเร็จ (post_id={post_id})")
-                except urllib.error.HTTPError as exc:
+    if fb_token:
+        target_page_id, target_fb_token, page_label, resolve_err = _resolve_facebook_page_target(
+            fb_page_id=fb_page_id,
+            fb_token=fb_token,
+        )
+        if resolve_err:
+            logs.append(f"โพสต์ Facebook Page ไม่สำเร็จ: {resolve_err}")
+        else:
+            try:
+                post_resp = _http_post_form(
+                    f"https://graph.facebook.com/v21.0/{target_page_id}/feed",
+                    {"message": fb_caption, "access_token": target_fb_token},
+                )
+                post_id = str(post_resp.get("id") or "").strip()
+                published_any = True
+                if post_id and fb_comment:
+                    try:
+                        _http_post_form(
+                            f"https://graph.facebook.com/v21.0/{post_id}/comments",
+                            {"message": fb_comment, "access_token": target_fb_token},
+                        )
+                        logs.append(
+                            f"เผยแพร่โพสต์ + คอมเมนต์แรกลิงก์บน Facebook Page '{page_label}' อัตโนมัติสำเร็จ (post_id={post_id})"
+                        )
+                    except urllib.error.HTTPError as exc:
+                        logs.append(
+                            f"เผยแพร่โพสต์บน Facebook Page '{page_label}' สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {_extract_http_error_detail(exc)}"
+                        )
+                    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                        logs.append(
+                            f"เผยแพร่โพสต์บน Facebook Page '{page_label}' สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {exc}"
+                        )
+                else:
                     logs.append(
-                        f"เผยแพร่โพสต์บน Facebook Page สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {_extract_http_error_detail(exc)}"
+                        f"เผยแพร่โพสต์บน Facebook Page '{page_label}' อัตโนมัติสำเร็จ (post_id={post_id or 'unknown'})"
                     )
-                except (urllib.error.URLError, TimeoutError, OSError) as exc:
-                    logs.append(f"เผยแพร่โพสต์บน Facebook Page สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {exc}")
-            else:
-                logs.append(f"เผยแพร่โพสต์บน Facebook Page อัตโนมัติสำเร็จ (post_id={post_id or 'unknown'})")
-        except urllib.error.HTTPError as exc:
-            logs.append(f"โพสต์ Facebook Page ไม่สำเร็จ: {_extract_http_error_detail(exc)}")
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            logs.append(f"โพสต์ Facebook Page ไม่สำเร็จ: {exc}")
+            except urllib.error.HTTPError as exc:
+                logs.append(f"โพสต์ Facebook Page '{page_label}' ไม่สำเร็จ: {_extract_http_error_detail(exc)}")
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                logs.append(f"โพสต์ Facebook Page '{page_label}' ไม่สำเร็จ: {exc}")
 
     # 3. Generic Automation Webhook (for Make.com / n8n / LINE OA / Buffer)
     promo_webhook = os.environ.get("PROMO_WEBHOOK_URL", "").strip()

@@ -477,6 +477,39 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
         logs = publish_auto_promotions(bundle, data_dir=state_dir)
         self.assertTrue(any("ป้องกันสแปม" in msg for msg in logs))
 
+    def test_facebook_page_target_auto_resolution(self) -> None:
+        from unittest.mock import patch
+        from agent.promoter import _resolve_facebook_page_target
+
+        # 1. Page Access Token overrides wrong/personal FB_PAGE_ID with real Page ID
+        with patch(
+            "agent.promoter._http_get_json",
+            return_value={"id": "9876543210", "name": "ThaiAIHub Page", "metadata": {"type": "page"}},
+        ):
+            pid, tok, label, err = _resolve_facebook_page_target("1000000000001", "PAGE_TOK")
+            self.assertIsNone(err)
+            self.assertEqual(pid, "9876543210")
+            self.assertEqual(tok, "PAGE_TOK")
+            self.assertEqual(label, "ThaiAIHub Page")
+
+        # 2. User Access Token auto-resolves single managed Page via /me/accounts
+        with patch(
+            "agent.promoter._http_get_json",
+            side_effect=[
+                {"id": "111222", "name": "Owner User", "metadata": {"type": "user"}},
+                {
+                    "data": [
+                        {"id": "555666777", "name": "ThaiAIHub TH", "access_token": "DERIVED_PAGE_TOK"}
+                    ]
+                },
+            ],
+        ):
+            pid, tok, label, err = _resolve_facebook_page_target("wrong-id", "USER_TOK")
+            self.assertIsNone(err)
+            self.assertEqual(pid, "555666777")
+            self.assertEqual(tok, "DERIVED_PAGE_TOK")
+            self.assertEqual(label, "ThaiAIHub TH")
+
 
 class TestAutoFulfillment(unittest.TestCase):
     def setUp(self) -> None:
