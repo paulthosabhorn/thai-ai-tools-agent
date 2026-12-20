@@ -141,7 +141,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:35:55+07:00",
+    "last_verified_at": "2026-12-20T13:07:12+07:00",
     "consecutive_failures": 0
   },
   {
@@ -170,7 +170,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:35:55+07:00",
+    "last_verified_at": "2026-12-20T13:07:12+07:00",
     "consecutive_failures": 0
   },
   {
@@ -199,7 +199,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:35:57+07:00",
+    "last_verified_at": "2026-12-20T13:07:13+07:00",
     "consecutive_failures": 0
   },
   {
@@ -228,7 +228,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:35:57+07:00",
+    "last_verified_at": "2026-12-20T13:07:13+07:00",
     "consecutive_failures": 0
   },
   {
@@ -643,7 +643,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:35+07:00",
-    "last_verified_at": "2026-12-20T12:35:55+07:00",
+    "last_verified_at": "2026-12-20T13:07:13+07:00",
     "consecutive_failures": 0
   },
   {
@@ -674,7 +674,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
-    "last_verified_at": "2026-12-20T12:35:56+07:00",
+    "last_verified_at": "2026-12-20T13:07:13+07:00",
     "consecutive_failures": 0
   },
   {
@@ -705,7 +705,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
-    "last_verified_at": "2026-12-20T12:35:57+07:00",
+    "last_verified_at": "2026-12-20T13:07:14+07:00",
     "consecutive_failures": 0
   },
   {
@@ -736,7 +736,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:37+07:00",
-    "last_verified_at": "2026-12-20T12:35:57+07:00",
+    "last_verified_at": "2026-12-20T13:07:14+07:00",
     "consecutive_failures": 0
   },
   {
@@ -829,7 +829,8 @@
     "verified_status": "verified",
     "enriched_by": "openrouter:openrouter/free",
     "added_at": "2026-12-20T12:21:42+07:00",
-    "last_verified_at": "2026-12-20T12:36:24+07:00"
+    "last_verified_at": "2026-12-20T13:07:14+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "pomar",
@@ -861,7 +862,8 @@
     "verified_status": "verified",
     "enriched_by": "openrouter:openrouter/free",
     "added_at": "2026-12-20T12:21:42+07:00",
-    "last_verified_at": "2026-12-20T12:37:03+07:00"
+    "last_verified_at": "2026-12-20T13:07:14+07:00",
+    "consecutive_failures": 0
   },
   {
     "slug": "ai-era",
