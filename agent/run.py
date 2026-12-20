@@ -272,6 +272,11 @@ def main(argv: list[str] | None = None) -> int:
     promo_files = (report.get("promo") or {}).get("files") or {}
     if promo_files:
         print(f"สร้างชุดคอนเทนต์โปรโมทแล้ว: {len(promo_files)} ช่องทาง (ธีม: {report['promo'].get('theme', '')})")
+    auto_promo_logs = report.get("auto_promo_logs") or []
+    if auto_promo_logs:
+        print(f"ผลการโพสต์อัตโนมัติ ({len(auto_promo_logs)}):")
+        for line in auto_promo_logs:
+            print(f"  - {line}")
     print(f"งบ AI เดือนนี้: {budget['spent_thb']:.2f} / {budget['monthly_cap_thb']:.2f} บาท (คงเหลือ {budget['remaining_thb']:.2f} บาท)")
     if report["warnings"]:
         print(f"คำเตือน ({len(report['warnings'])}):")

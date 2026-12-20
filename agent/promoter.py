@@ -330,6 +330,32 @@ def _http_post_form(url: str, fields: dict[str, str], timeout: int = 12) -> dict
             return {"raw": raw}
 
 
+def _extract_http_error_detail(exc: urllib.error.HTTPError) -> str:
+    """Safely extract API error message without exposing access tokens."""
+    detail = f"HTTP {exc.code}"
+    try:
+        raw = exc.read().decode("utf-8", errors="replace")
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict):
+            err = parsed.get("error")
+            if isinstance(err, dict):
+                code = err.get("code")
+                subcode = err.get("error_subcode")
+                msg = str(err.get("message") or "").strip()
+                parts = [f"HTTP {exc.code}"]
+                if code is not None:
+                    parts.append(f"code={code}" + (f"/{subcode}" if subcode is not None else ""))
+                if msg:
+                    parts.append(msg[:220])
+                return " | ".join(parts)
+            desc = str(parsed.get("description") or parsed.get("message") or "").strip()
+            if desc:
+                return f"HTTP {exc.code} | {desc[:220]}"
+    except Exception:
+        pass
+    return detail
+
+
 def publish_auto_promotions(
     promo_bundle: dict[str, Any],
     data_dir: Path = DATA_DIR,
@@ -385,14 +411,25 @@ def publish_auto_promotions(
                 f"https://graph.facebook.com/v21.0/{fb_page_id}/feed",
                 {"message": fb_caption, "access_token": fb_token},
             )
-            post_id = post_resp.get("id")
-            if post_id and fb_comment:
-                _http_post_form(
-                    f"https://graph.facebook.com/v21.0/{post_id}/comments",
-                    {"message": fb_comment, "access_token": fb_token},
-                )
-            logs.append("เผยแพร่โพสต์ + คอมเมนต์แรกลิงก์บน Facebook Page อัตโนมัติสำเร็จ")
+            post_id = str(post_resp.get("id") or "").strip()
             published_any = True
+            if post_id and fb_comment:
+                try:
+                    _http_post_form(
+                        f"https://graph.facebook.com/v21.0/{post_id}/comments",
+                        {"message": fb_comment, "access_token": fb_token},
+                    )
+                    logs.append(f"เผยแพร่โพสต์ + คอมเมนต์แรกลิงก์บน Facebook Page อัตโนมัติสำเร็จ (post_id={post_id})")
+                except urllib.error.HTTPError as exc:
+                    logs.append(
+                        f"เผยแพร่โพสต์บน Facebook Page สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {_extract_http_error_detail(exc)}"
+                    )
+                except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                    logs.append(f"เผยแพร่โพสต์บน Facebook Page สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {exc}")
+            else:
+                logs.append(f"เผยแพร่โพสต์บน Facebook Page อัตโนมัติสำเร็จ (post_id={post_id or 'unknown'})")
+        except urllib.error.HTTPError as exc:
+            logs.append(f"โพสต์ Facebook Page ไม่สำเร็จ: {_extract_http_error_detail(exc)}")
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             logs.append(f"โพสต์ Facebook Page ไม่สำเร็จ: {exc}")
 
