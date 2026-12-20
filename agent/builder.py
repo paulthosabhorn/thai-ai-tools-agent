@@ -9,6 +9,7 @@ from typing import Any
 from agent.ethics import check_tool_record_policy, check_url_policy, verify_payment_lock
 from agent.exporter import PRICING_LABELS, THAI_BUSINESS_PROMPTS
 from agent.utils import EXPORTS_DIR, ROOT_DIR, SITE_DIR, format_thai_date, is_safe_public_url, iso_now_bkk
+from agent.web_tools import WEB_TOOLS_META, render_web_tools
 
 STYLE_CSS = """
 :root {
@@ -620,10 +621,11 @@ def _render_nav(site_config: dict[str, Any], prefix: str = "") -> str:
       <span>{name}</span>
     </a>
     <nav class="nav-links" aria-label="เมนูหลัก">
-      <a href="{prefix}index.html#directory">คลังเครื่องมือ</a>
+      <a href="{prefix}tools-app/index.html">เครื่องมือคำนวณฟรี</a>
+      <a href="{prefix}index.html#directory">คลัง AI</a>
       <a href="{prefix}guides/index.html">คู่มือเลือกใช้</a>
-      <a href="{prefix}index.html#pro-pack">ชุดคู่มือ Pro</a>
-      <a href="{prefix}updates.html">บันทึกอัปเดต</a>{fb_nav}
+      <a href="{prefix}index.html#pro-pack">ชุดไฟล์ Pro</a>
+      <a href="{prefix}updates.html">อัปเดต</a>{fb_nav}
       <a href="{prefix}feed.xml">RSS</a>
       <button type="button" id="theme-toggle" class="btn-ghost" aria-label="สลับโหมดสว่าง/มืด">🌓 ธีม</button>
     </nav>
@@ -1147,6 +1149,29 @@ def build_site(
       </div>
     </section>
 
+    <section id="free-web-tools" style="margin:12px 0 28px" aria-label="เครื่องมือธุรกิจใช้งานฟรีทันที">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <h2 style="margin:0;font-size:1.35rem">🧰 เครื่องมือฟรีสำหรับแม่ค้าออนไลน์ &amp; ฟรีแลนซ์ไทย (ใช้งานทันทีไม่ต้องล็อกอิน)</h2>
+        <a href="tools-app/index.html" style="font-weight:600;font-size:0.92rem">เปิดดูทั้งหมด →</a>
+      </div>
+      <div class="tool-grid">
+        {"".join(
+            f'''<article class="card">
+          <div class="card-top">
+            <h3 class="card-title"><a href="tools-app/{_esc(m['slug'])}.html">{m['icon']} {_esc(m['short_title_th'])}</a></h3>
+            <span class="score-badge">ฟรี 100%</span>
+          </div>
+          <div class="badges"><span class="tag tag-free">{_esc(m['badge_th'])}</span><span class="tag">ทำงานบนเครื่อง 100%</span></div>
+          <p class="card-desc">{_esc(m['description_th'])}</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="tools-app/{_esc(m['slug'])}.html">เปิดใช้งานฟรีทันที →</a>
+          </div>
+        </article>'''
+            for m in WEB_TOOLS_META
+        )}
+      </div>
+    </section>
+
     <section id="directory" aria-label="ค้นหาและกรองเครื่องมือ">
       <div class="controls">
         <div class="search-row">
@@ -1192,11 +1217,13 @@ def build_site(
       </div>
       <div>
         <div class="stat-card">
-          <strong>สิ่งที่ได้ในชุด Pro Pack ({price_thb} บาท — ส่งไฟล์อัตโนมัติ 24 ชม.):</strong>
+          <strong>ไฟล์ระบบพร้อมใช้งานจริงในชุด Pro Pack ({price_thb} บาท — ส่ง ZIP อัตโนมัติ 24 ชม.):</strong>
           <ul style="margin:8px 0 0;padding-left:18px;font-size:0.9rem;color:var(--muted)">
-            <li>ฐานข้อมูลครบ {len(public_tools)} เครื่องมือ (ไฟล์ Excel + Notion Import)</li>
-            <li>คู่มือฉบับพิมพ์ PDF เปรียบเทียบข้อดี-ข้อเสียจริง</li>
-            <li>ชุด Prompt ภาษาไทยใช้งานจริงครบ {len(THAI_BUSINESS_PROMPTS)} แบบ (ออฟฟิศ, การขาย, SME, Excel, Automation)</li>
+            <li><strong>Excel แท้ (.xlsx) 3 ชีต:</strong> คำนวณกำไร Shopee/Lazada/TikTok + บัญชีรายรับ-รายจ่าย (สูตรทำงานจริง)</li>
+            <li><strong>Excel แท้ (.xlsx):</strong> เทมเพลตใบเสนอราคา/ใบแจ้งหนี้ พร้อมสูตร VAT 7% และหัก ณ ที่จ่าย 3%</li>
+            <li><strong>Google Apps Script (.gs):</strong> โค้ดแจ้งเตือนยอดขายรายวัน &amp; สต็อกใกล้หมดเข้า Gmail/Telegram (0 บาท)</li>
+            <li><strong>n8n Blueprint (.json):</strong> Workflow พร้อม Import สรุปรายงานธุรกิจด้วย AI ฟรีทุกเย็น</li>
+            <li>ฐานข้อมูล AI ครบ {len(public_tools)} เครื่องมือ (Excel + Notion CSV) + คู่มือ PDF &amp; {len(THAI_BUSINESS_PROMPTS)} ชุด Prompt ไทย</li>
           </ul>
         </div>
         {sme_section}
@@ -1351,6 +1378,19 @@ def build_site(
         out_dir=out_dir,
     )
     sitemap_urls.extend(guide_urls)
+
+    # 2.6 Free Interactive Thai Business Web Utilities (site/tools-app/*.html)
+    web_tool_urls = render_web_tools(
+        site_config=site_config,
+        monetization=monetization,
+        updated_th=updated_th,
+        out_dir=out_dir,
+        render_head=_render_head,
+        render_nav=_render_nav,
+        render_payment_dialog=_render_payment_dialog,
+        render_footer=_render_footer,
+    )
+    sitemap_urls.extend(web_tool_urls)
 
     # 3. updates.html (Clean public Changelog — hides internal offline builds & budget figures)
     slug_by_name = {t.get("name", ""): t.get("slug", "") for t in public_tools}
@@ -1532,6 +1572,12 @@ def build_site(
         f"Updated: {updated_iso}",
         f"Total verified tools: {len(public_tools)}",
         "",
+        "## Free Thai Business Web Utilities",
+        *[
+            f"- [{m['title_th']}]({f'{site_url}/tools-app/{m['slug']}.html' if site_url else f'tools-app/{m['slug']}.html'}): {m['description_th']}"
+            for m in WEB_TOOLS_META
+        ],
+        "",
         "## Thai Comparison Guides",
     ]
     for g in SEO_GUIDES:
@@ -1548,5 +1594,6 @@ def build_site(
         "site_dir": str(out_dir),
         "published_tools": len(public_tools),
         "seo_guides_generated": len(SEO_GUIDES) + 1,
-        "pages_generated": len(public_tools) + len(SEO_GUIDES) + 4,
+        "web_utilities_generated": len(WEB_TOOLS_META) + 1,
+        "pages_generated": len(public_tools) + len(SEO_GUIDES) + len(WEB_TOOLS_META) + 5,
     }

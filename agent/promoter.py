@@ -118,6 +118,10 @@ def build_promo_bundle(
     lead_tier = PRICING_LABELS.get(lead.get("pricing_tier", ""), "")
     lead_url = _safe_join_url(site_url, f"tools/{lead['slug']}.html")
     guide_url = _safe_join_url(site_url, "guides/free-ai-tools-thailand.html")
+    profit_tool_url = _safe_join_url(site_url, "tools-app/profit-calculator.html")
+    quote_tool_url = _safe_join_url(site_url, "tools-app/quotation-maker.html")
+    tax_tool_url = _safe_join_url(site_url, "tools-app/tax-baht-text.html")
+    tools_hub_url = _safe_join_url(site_url, "tools-app/index.html")
 
     # 1. Facebook Page / Group Post (Algorithm-safe: NO link in main caption, link in First Comment!)
     fb_items = []
@@ -145,22 +149,78 @@ def build_promo_bundle(
         f"ดูเว็บฟรี + โหลดตัวอย่าง CSV ฟรีได้ที่ลิงก์ในคอมเมนต์แรก ({site_name})"
     )
 
-    fb_caption = (
-        f"📌 {theme_title}\n"
-        f"สรุป {len(spotlight)} เครื่องมือ AI ช่วยทำงานแบบไม่อวย บอกทั้งข้อดีและข้อจำกัดก่อนตัดสินใจใช้:\n\n"
-        + "\n\n".join(fb_items)
-        + "\n\n"
-        f"💬 ปกติคุณใช้ตัวไหนช่วยลดเวลางานอยู่บ้าง คอมเมนต์แลกเปลี่ยนกันได้ครับ\n"
-        f"(แปะลิงก์รวมทั้ง {len(tools)} เครื่องมือ + ไฟล์ตัวอย่าง CSV ให้โหลดฟรีในคอมเมนต์แรกนะครับ)\n\n"
-        f"#เครื่องมือAI #AIช่วยทำงาน #ลดเวลางาน #เทคโนโลยีเพื่อธุรกิจ #{site_name}"
-    )
-    fb_first_comment = (
-        f"🔗 ดูรีวิวเต็มและกรองตามหมวดหมู่ฟรีทั้ง {len(tools)} เครื่องมือได้ที่:\n"
-        f"{site_url}\n\n"
-        f"📘 คู่มือรวมเครื่องมือ AI ฟรี 100%:\n"
-        f"{guide_url}\n\n"
-        f"📦 มีไฟล์ตัวอย่าง CSV ให้โหลดลองใช้ฟรีบนหน้าเว็บ (และชุด Pro Pack ฉบับเต็ม {pro_price} บาท สนับสนุนผ่าน PromptPay ได้โดยตรงครับ)"
-    )
+    weekday = today_dt.weekday()
+    if weekday == 0:
+        fb_image_url = _safe_join_url(site_url, "assets/cards/utility-profit.png") if site_url.startswith("https://") else ""
+        fb_caption = (
+            "🔥 แม่ค้าออนไลน์เคยไหม? ขายดีทุกวันแต่สิ้นเดือนเงินไม่เหลือ!\n\n"
+            "ลองเช็กกำไรสุทธิจริงก่อนตั้งราคาขายด้วยเครื่องคำนวณฟรี 100% (ไม่ต้องล็อกอิน):\n"
+            "✅ หักครบทั้งค่าคอม GP + ค่าธรรมเนียมธุรกรรม + ค่าส่งฟรี/โค้ด + VAT 7% บนค่าธรรมเนียม\n"
+            "✅ คำนวณราคาจุดคุ้มทุน + ราคาขายแนะนำตาม % Margin ที่ต้องการ\n"
+            "✅ หา ROAS ขั้นต่ำและงบโฆษณาสูงสุดต่อออเดอร์ไม่ให้ยิงแอดเข้าเนื้อ\n"
+            "✅ เทียบกำไร Shopee vs Lazada vs TikTok Shop ข้างกันอัตโนมัติ + ส่งออก CSV ได้เลย\n\n"
+            "💬 ปกติคุณขายช่องทางไหนโดนหักค่าธรรมเนียมโหดสุด คอมเมนต์แชร์กันได้ครับ!\n"
+            "(แปะลิงก์เครื่องมือคำนวณฟรีไว้ให้ในคอมเมนต์แรกนะครับ 👇)\n\n"
+            f"#แม่ค้าออนไลน์ #ขายของออนไลน์ #Shopee #Lazada #TikTokShop #คำนวณกำไร #{site_name}"
+        )
+        fb_first_comment = (
+            f"🧮 เปิดใช้งานเครื่องคำนวณกำไร Shopee / Lazada / TikTok Shop ฟรี 100%:\n{profit_tool_url}\n\n"
+            f"🧰 เครื่องมือฟรีทั้งหมด (ใบเสนอราคา PDF / คำนวณ VAT 7%):\n{tools_hub_url}\n\n"
+            f"📦 ถ้าอยากได้ไฟล์ Excel แท้ (.xlsx) บันทึกหลาย SKU + บัญชีรายรับรายจ่าย + โค้ดแจ้งเตือนสต็อก ดูชุด Pro Pack ({pro_price}฿) ได้ที่หน้าเว็บครับ"
+        )
+    elif weekday == 2:
+        fb_image_url = _safe_join_url(site_url, "assets/cards/utility-quote.png") if site_url.startswith("https://") else ""
+        fb_caption = (
+            "📄 ฟรีแลนซ์ & เจ้าของร้านเล็ก เลิกเสียเวลานั่งจัดหน้า Word ทำใบเสนอราคา!\n\n"
+            "แจกฟรีตัวสร้างใบเสนอราคา / ใบแจ้งหนี้ / ใบเสร็จรับเงิน PDF ภาษาไทย (ฟรี 100% ไม่มีลายน้ำ):\n"
+            "✅ กดพิมพ์ออกเป็นไฟล์ A4 PDF สวยคมส่งลูกค้าทาง LINE/Email ได้ทันที\n"
+            "✅ คำนวณ VAT 7% และหักภาษี ณ ที่จ่าย 3% อัตโนมัติ\n"
+            "✅ แปลงยอดเงินเป็นคำอ่านภาษาไทย ('บาทถ้วน') ให้เองไม่ผิดหลัก\n"
+            "✅ แนบรูป QR PromptPay ของร้านคุณลงท้ายบิลได้ (ข้อมูลอยู่เฉพาะบนเครื่องคุณ 100%)\n\n"
+            "💬 เซฟโพสต์นี้เก็บไว้ใช้ตอนออกบิลให้ลูกค้าได้เลยครับ ใครอยากให้เพิ่มเอกสารแบบไหนคอมเมนต์บอกได้!\n"
+            "(ลิงก์เปิดใช้งานฟรีอยู่ในคอมเมนต์แรกนะครับ 👇)\n\n"
+            f"#ฟรีแลนซ์ #ใบเสนอราคา #ใบแจ้งหนี้ #SMEไทย #เครื่องมือฟรี #{site_name}"
+        )
+        fb_first_comment = (
+            f"📄 เปิดใช้งานตัวสร้างใบเสนอราคา / ใบแจ้งหนี้ PDF ฟรี 100%:\n{quote_tool_url}\n\n"
+            f"🧾 เครื่องคำนวณ VAT 7% / หัก ณ ที่จ่าย 3% & แปลงบาทถ้วน:\n{tax_tool_url}\n\n"
+            f"📦 ต้องการไฟล์ Excel (.xlsx) แก้ไขได้ + สคริปต์แจ้งเตือนยอดขาย ดูชุด Pro Pack ({pro_price}฿) บนหน้าเว็บได้เลยครับ"
+        )
+    elif weekday == 4:
+        fb_image_url = _safe_join_url(site_url, "assets/cards/utility-tax.png") if site_url.startswith("https://") else ""
+        fb_caption = (
+            "🧾 ฟรีแลนซ์และฝ่ายบัญชีเซฟเก็บไว้เลย! ถอด VAT 7% + หัก ณ ที่จ่าย 3% + แปลง 'บาทถ้วน' จบใน 3 วิ\n\n"
+            "เครื่องมือฟรีบนเว็บ (ไม่ต้องโหลดแอป ไม่ต้องสมัครสมาชิก):\n"
+            "✅ เลือกได้ทั้ง 'ราคายังไม่รวม VAT' หรือ 'ราคารวม VAT 7% แล้ว'\n"
+            "✅ คำนวณหัก ณ ที่จ่าย 1% / 2% / 3% / 5% จากฐานก่อน VAT อย่างถูกต้อง\n"
+            "✅ แสดงยอดโอนสุทธิจริง + แปลงคำอ่านภาษาไทย ('...บาทถ้วน') กดก๊อปวางได้ในคลิกเดียว\n\n"
+            "💬 เคยสับสนเรื่องคิดหัก ณ ที่จ่าย 3% จากยอดก่อนหรือหลัง VAT กันไหมครับ?\n"
+            "(ลิงก์เครื่องมือฟรี + ตัวสร้างใบเสนอราคา PDF อยู่ในคอมเมนต์แรกครับ 👇)\n\n"
+            f"#ภาษีหักณที่จ่าย #คำนวณVAT #บาทถ้วน #ฟรีแลนซ์ไทย #บัญชีSME #{site_name}"
+        )
+        fb_first_comment = (
+            f"🧾 เปิดใช้งานเครื่องคำนวณ VAT 7% / หัก ณ ที่จ่าย 3% & แปลงบาทถ้วนฟรี:\n{tax_tool_url}\n\n"
+            f"🧮 เครื่องคำนวณกำไร Shopee/Lazada/TikTok + สร้างใบเสนอราคา PDF ฟรี:\n{tools_hub_url}\n\n"
+            f"📦 ชุดไฟล์ Excel แท้ (.xlsx) + Google Apps Script แจ้งเตือนสต็อก/ยอดขาย ({pro_price}฿) ดูรายละเอียดที่หน้าเว็บได้เลยครับ"
+        )
+    else:
+        fb_caption = (
+            f"📌 {theme_title}\n"
+            f"สรุป {len(spotlight)} เครื่องมือ AI ช่วยทำงานแบบไม่อวย บอกทั้งข้อดีและข้อจำกัดก่อนตัดสินใจใช้:\n\n"
+            + "\n\n".join(fb_items)
+            + "\n\n"
+            f"💬 ปกติคุณใช้ตัวไหนช่วยลดเวลางานอยู่บ้าง คอมเมนต์แลกเปลี่ยนกันได้ครับ\n"
+            f"(แปะลิงก์รวมทั้ง {len(tools)} เครื่องมือ + เครื่องมือคำนวณกำไร/ใบเสนอราคา PDF ฟรีในคอมเมนต์แรกนะครับ 👇)\n\n"
+            f"#เครื่องมือAI #AIช่วยทำงาน #ลดเวลางาน #เทคโนโลยีเพื่อธุรกิจ #{site_name}"
+        )
+        fb_first_comment = (
+            f"🔗 ดูรีวิวเต็มและกรองตามหมวดหมู่ฟรีทั้ง {len(tools)} เครื่องมือได้ที่:\n"
+            f"{site_url}\n\n"
+            f"🧰 เครื่องมือฟรีสำหรับแม่ค้าออนไลน์ & ฟรีแลนซ์ (คำนวณกำไร Shopee/Lazada + ใบเสนอราคา PDF):\n"
+            f"{tools_hub_url}\n\n"
+            f"📘 คู่มือรวมเครื่องมือ AI ฟรี 100%:\n"
+            f"{guide_url}"
+        )
 
     fb_md = (
         f"# ชุดโพสต์ Facebook / Facebook Group ({today_str})\n"

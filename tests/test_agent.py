@@ -416,6 +416,14 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
             "assets/og-cover.png",
             "assets/cards/day-0.png",
             "assets/cards/day-6.png",
+            "assets/cards/utility-profit.png",
+            "assets/cards/utility-quote.png",
+            "assets/cards/utility-tax.png",
+            "tools-app/index.html",
+            "tools-app/profit-calculator.html",
+            "tools-app/quotation-maker.html",
+            "tools-app/tax-baht-text.html",
+            "tools-app/tools-app.css",
             "exports/thai-ai-tools-sample.csv",
             "guides/index.html",
             "guides/free-ai-tools-thailand.html",
@@ -454,6 +462,10 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
         self.assertIn("25 ชุด Prompt", idx_html)
         sitemap_text = (site_dir / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("guides/free-ai-tools-thailand.html", sitemap_text)
+        self.assertIn("tools-app/profit-calculator.html", sitemap_text)
+        self.assertIn("tools-app/quotation-maker.html", sitemap_text)
+        self.assertIn("tools-app/tax-baht-text.html", sitemap_text)
+        self.assertIn("tools-app/profit-calculator.html", idx_html)
 
         # Verify all 5 multi-channel promotion kit files exist and are clean
         promo_files = (report.get("promo") or {}).get("files") or {}
@@ -569,6 +581,37 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
         self.assertEqual(claim.transaction_ref, "REF998877")
         self.assertEqual(guard.get_summary()["spent_thb"], 0.0)
         self.assertIn("google/gemma-4-26b-a4b-it:free", claim.verified_by)
+
+    def test_pro_pack_zip_contains_valid_native_xlsx_and_automation_files(self) -> None:
+        import io
+        import zipfile
+        from agent.fulfillment import build_pro_pack_zip_bytes
+
+        zbytes = build_pro_pack_zip_bytes()
+        with zipfile.ZipFile(io.BytesIO(zbytes)) as zf:
+            names = set(zf.namelist())
+            for expected in (
+                "01-Shopee-Lazada-TikTok-Profit-Calculator.xlsx",
+                "02-Thai-Quotation-Invoice-Template.xlsx",
+                "03-Google-Sheets-Auto-Alert-AppsScript.gs",
+                "04-n8n-Daily-SME-Summary-Blueprint.json",
+                "thai-ai-tools-database.csv",
+                "thai-ai-tools-notion-import.csv",
+                "monthly-thai-ai-guide.html",
+            ):
+                self.assertIn(expected, names)
+
+            for xlsx_name in (
+                "01-Shopee-Lazada-TikTok-Profit-Calculator.xlsx",
+                "02-Thai-Quotation-Invoice-Template.xlsx",
+            ):
+                with zipfile.ZipFile(io.BytesIO(zf.read(xlsx_name))) as xzf:
+                    for member in xzf.namelist():
+                        ET.fromstring(xzf.read(member))
+
+            n8n_obj = json.loads(zf.read("04-n8n-Daily-SME-Summary-Blueprint.json").decode("utf-8"))
+            self.assertIn("nodes", n8n_obj)
+            self.assertGreaterEqual(len(n8n_obj["nodes"]), 4)
 
 
 class TestAutoFulfillment(unittest.TestCase):

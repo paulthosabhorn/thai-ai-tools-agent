@@ -29,6 +29,12 @@ from agent.budget import BudgetGuard
 from agent.ethics import verify_payment_lock
 from agent.exporter import generate_exports
 from agent.run import load_or_init_tools
+from agent.toolkit_gen import (
+    build_ecommerce_profit_xlsx,
+    build_google_apps_script_text,
+    build_n8n_sme_blueprint_json,
+    build_thai_quotation_xlsx,
+)
 from agent.utils import (
     BKK_TZ,
     CONFIG_DIR,
@@ -606,15 +612,22 @@ def build_pro_pack_zip_bytes(
         )
         readme_text = (
             f"ขอบคุณที่สนับสนุน {site_cfg.get('site_name', 'ThaiAIHub')} ครับ!\n"
-            f"อัปเดตฐานข้อมูลล่าสุด: {format_thai_date()}\n\n"
-            "ไฟล์ภายในชุด Pro Pack นี้:\n"
-            "1. thai-ai-tools-database.csv — เปิดด้วย Microsoft Excel หรือ Google Sheets ได้ทันที (รองรับภาษาไทยครบถ้วน)\n"
-            "2. thai-ai-tools-notion-import.csv — นำเข้า Notion ได้ในคลิกเดียว (Import -> CSV)\n"
-            "3. monthly-thai-ai-guide.html — ดับเบิลคลิกเปิดในเบราว์เซอร์เพื่ออ่านคู่มือเปรียบเทียบ + ชุด Prompt ภาษาไทย (กด Print -> Save as PDF ได้ทันที)\n\n"
+            f"อัปเดตชุดไฟล์ล่าสุด: {format_thai_date()}\n\n"
+            "รายการไฟล์ระบบพร้อมใช้งานจริงภายในชุด Pro Pack นี้:\n"
+            "1. 01-Shopee-Lazada-TikTok-Profit-Calculator.xlsx — ไฟล์ Excel แท้ 3 ชีตพร้อมสูตรคำนวณกำไรสุทธิ, VAT 7% บนค่าธรรมเนียม และบัญชีรายรับ-รายจ่ายรายเดือน (เปิดได้ทั้ง Excel และ Google Sheets)\n"
+            "2. 02-Thai-Quotation-Invoice-Template.xlsx — ไฟล์ Excel เทมเพลตใบเสนอราคา/ใบแจ้งหนี้ภาษาไทยพร้อมสูตร VAT 7% และหัก ณ ที่จ่าย 3% อัตโนมัติ\n"
+            "3. 03-Google-Sheets-Auto-Alert-AppsScript.gs — โค้ด Google Apps Script วางใช้ได้ทันทีสำหรับแจ้งเตือนกำไรประจำวัน & สต็อกใกล้หมดเข้า Gmail/Telegram ฟรี 0 บาท\n"
+            "4. 04-n8n-Daily-SME-Summary-Blueprint.json — ไฟล์ Workflow พร้อม Import เข้า n8n เพื่อสรุปยอดขายด้วย AI ฟรีทุกเย็น\n"
+            "5. thai-ai-tools-database.csv และ thai-ai-tools-notion-import.csv — ฐานข้อมูลเครื่องมือ AI คัดกรองแล้วสำหรับ Excel/Notion\n"
+            "6. monthly-thai-ai-guide.html — คู่มือเปรียบเทียบ + ชุด Prompt ธุรกิจไทย 25 แบบ (เปิดในเบราว์เซอร์แล้วกด Print -> Save as PDF ได้ทันที)\n\n"
             f"หากมีคำถามหรือต้องการความช่วยเหลือ ติดต่อกลับได้ที่ {site_cfg.get('contact_email', 'paulthosabhorn@gmail.com')}\n"
         )
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("01-Shopee-Lazada-TikTok-Profit-Calculator.xlsx", build_ecommerce_profit_xlsx())
+            zf.writestr("02-Thai-Quotation-Invoice-Template.xlsx", build_thai_quotation_xlsx())
+            zf.writestr("03-Google-Sheets-Auto-Alert-AppsScript.gs", build_google_apps_script_text().encode("utf-8"))
+            zf.writestr("04-n8n-Daily-SME-Summary-Blueprint.json", build_n8n_sme_blueprint_json().encode("utf-8"))
             zf.write(paths["full_csv"], arcname="thai-ai-tools-database.csv")
             zf.write(paths["notion_csv"], arcname="thai-ai-tools-notion-import.csv")
             zf.write(paths["guide_html"], arcname="monthly-thai-ai-guide.html")

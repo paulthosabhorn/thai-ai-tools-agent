@@ -16,8 +16,8 @@
   },
   "digital_product": {
     "enabled": true,
-    "title_th": "ชุดคู่มือ & ฐานข้อมูล ThaiAIHub Pro Pack (อัปเดตล่าสุด)",
-    "subtitle_th": "ไฟล์ CSV นำเข้า Notion/Excel ได้ทันที + คู่มือเลือกเครื่องมือ AI ฉบับพิมพ์ + ชุด Prompt ภาษาไทยพร้อมใช้ 25 แบบ (ชำระผ่าน PromptPay QR กรุงไทยเท่านั้น)",
+    "title_th": "ชุดไฟล์ระบบพร้อมใช้งานจริง ThaiAIHub Seller & SME Pro Pack",
+    "subtitle_th": "ไฟล์ Excel แท้ (.xlsx) คำนวณกำไร Shopee/Lazada/TikTok + บัญชีรายรับ-รายจ่าย + เทมเพลตใบเสนอราคา VAT/หัก ณ ที่จ่าย + สคริปต์ Google Apps Script แจ้งเตือนสต็อก/ยอดขาย + n8n Blueprint + ฐานข้อมูล AI & 25 Prompt (โอน 89฿ รับไฟล์ ZIP ทางอีเมลอัตโนมัติ 24 ชม.)",
     "price_thb": 89,
     "free_sample_path": "exports/thai-ai-tools-sample.csv"
   },
@@ -78,6 +78,22 @@
       "category": "opensource",
       "title_th": "External SSD ความเร็วสูงสำหรับเก็บโมเดล AI ออฟไลน์ (Ollama / Local LLM)",
       "note_th": "ไฟล์โมเดล Local AI มักมีขนาด 4-40 GB ช่วยให้เครื่องหลักไม่เต็ม",
+      "shopee_affiliate_url": "",
+      "lazada_affiliate_url": ""
+    },
+    {
+      "id": "gear-thermal-printer",
+      "category": "seller",
+      "title_th": "เครื่องพิมพ์ใบปะหน้าพัสดุความร้อน (Thermal Printer) ไม่ใช้หมึก เชื่อมมือถือ/คอมได้",
+      "note_th": "ช่วยลดเวลาแพ็กออเดอร์ Shopee / Lazada / TikTok Shop และประหยัดค่าหมึกพิมพ์ระยะยาว",
+      "shopee_affiliate_url": "",
+      "lazada_affiliate_url": ""
+    },
+    {
+      "id": "gear-scale",
+      "category": "seller",
+      "title_th": "ตาชั่งพัสดุดิจิทัลสำหรับร้านค้าออนไลน์ (เช็กน้ำหนักก่อนส่งกันค่าส่งบานปลาย)",
+      "note_th": "ช่วยให้คำนวณต้นทุนค่าส่งต่อชิ้นได้แม่นยำไม่โดนปรับน้ำหนักพัสดุ",
       "shopee_affiliate_url": "",
       "lazada_affiliate_url": ""
     }
