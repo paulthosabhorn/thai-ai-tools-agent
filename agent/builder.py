@@ -560,6 +560,8 @@ def _render_head(
     json_ld: dict[str, Any] | None = None,
     prefix: str = "",
     google_verification: str = "",
+    og_image_url: str = "",
+    site_name: str = "ThaiAIHub",
 ) -> str:
     ld_html = ""
     if json_ld:
@@ -569,6 +571,17 @@ def _render_head(
         if google_verification
         else ""
     )
+    og_img_meta = ""
+    if og_image_url:
+        og_img_meta = (
+            f'\n  <meta property="og:image" content="{_esc(og_image_url)}">'
+            f'\n  <meta property="og:image:width" content="1200">'
+            f'\n  <meta property="og:image:height" content="630">'
+            f'\n  <meta name="twitter:card" content="summary_large_image">'
+            f'\n  <meta name="twitter:title" content="{_esc(title)}">'
+            f'\n  <meta name="twitter:description" content="{_esc(description)}">'
+            f'\n  <meta name="twitter:image" content="{_esc(og_image_url)}">'
+        )
     return f"""<!doctype html>
 <html lang="th">
 <head>
@@ -577,10 +590,12 @@ def _render_head(
   <title>{_esc(title)}</title>
   <meta name="description" content="{_esc(description)}">{gsc_meta}
   <link rel="canonical" href="{_esc(canonical)}">
+  <meta property="og:site_name" content="{_esc(site_name)}">
+  <meta property="og:url" content="{_esc(canonical)}">
   <meta property="og:title" content="{_esc(title)}">
   <meta property="og:description" content="{_esc(description)}">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="th_TH">
+  <meta property="og:locale" content="th_TH">{og_img_meta}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -592,6 +607,12 @@ def _render_head(
 
 def _render_nav(site_config: dict[str, Any], prefix: str = "") -> str:
     name = _esc(site_config.get("site_name", "ThaiAIHub"))
+    fb_url = str(site_config.get("facebook_page_url") or "").strip()
+    fb_nav = (
+        f'\n      <a href="{_esc(fb_url)}" target="_blank" rel="noopener noreferrer">Facebook</a>'
+        if fb_url and check_url_policy(fb_url).accepted
+        else ""
+    )
     return f"""<header class="topbar">
   <div class="container topbar-inner">
     <a class="brand" href="{prefix}index.html">
@@ -602,7 +623,7 @@ def _render_nav(site_config: dict[str, Any], prefix: str = "") -> str:
       <a href="{prefix}index.html#directory">คลังเครื่องมือ</a>
       <a href="{prefix}guides/index.html">คู่มือเลือกใช้</a>
       <a href="{prefix}index.html#pro-pack">ชุดคู่มือ Pro</a>
-      <a href="{prefix}updates.html">บันทึกอัปเดต</a>
+      <a href="{prefix}updates.html">บันทึกอัปเดต</a>{fb_nav}
       <a href="{prefix}feed.xml">RSS</a>
       <button type="button" id="theme-toggle" class="btn-ghost" aria-label="สลับโหมดสว่าง/มืด">🌓 ธีม</button>
     </nav>
@@ -652,6 +673,13 @@ def _render_footer(
     zero_tol = _esc(monetization.get("zero_tolerance_policy_th", ""))
     lock = monetization.get("payment_lock", {})
     acct = _esc(lock.get("account_name_th", ""))
+    fb_url = str(site_config.get("facebook_page_url") or "").strip()
+    fb_name = _esc(site_config.get("facebook_page_name") or name)
+    fb_line = (
+        f'ติดตามเพจ Facebook: <a href="{_esc(fb_url)}" target="_blank" rel="noopener noreferrer">{fb_name} ↗</a><br>\n        '
+        if fb_url and check_url_policy(fb_url).accepted
+        else ""
+    )
     return f"""<footer>
   <div class="container">
     <div class="disclosure-box">
@@ -665,8 +693,8 @@ def _render_footer(
         อัปเดตและตรวจลิงก์ล่าสุด: {_esc(updated_th)}
       </div>
       <div>
-        ติดต่อเสนอเครื่องมือ / ส่งสลิป / แจ้งแก้ไขข้อมูล / ขอถอดรายการ: <a href="mailto:{email}">{email}</a><br>
-        <a href="{prefix}tools.json">JSON API</a> · <a href="{prefix}llms.txt">llms.txt</a> · <a href="{prefix}sitemap.xml">Sitemap</a>
+        {fb_line}ติดต่อเสนอเครื่องมือ / ส่งสลิป / แจ้งแก้ไขข้อมูล / ขอถอดรายการ: <a href="mailto:{email}">{email}</a><br>
+        <a href="{prefix}privacy.html">นโยบายความเป็นส่วนตัว (PDPA)</a> · <a href="{prefix}tools.json">JSON API</a> · <a href="{prefix}llms.txt">llms.txt</a> · <a href="{prefix}sitemap.xml">Sitemap</a>
       </div>
     </div>
   </div>
@@ -779,6 +807,7 @@ def _render_seo_guides(
     guides_dir.mkdir(parents=True, exist_ok=True)
     site_name = site_config.get("site_name", "ThaiAIHub")
     site_url = site_config.get("site_url", "").rstrip("/")
+    og_image_url = f"{site_url}/assets/og-cover.png" if site_url else ""
     pro_price = (monetization.get("digital_product") or {}).get("price_thb", 89)
 
     guide_urls: list[str] = [f"{site_url}/guides/index.html" if site_url else "guides/index.html"]
@@ -862,6 +891,8 @@ def _render_seo_guides(
                 "../styles.css",
                 faq_ld,
                 prefix="../",
+                og_image_url=og_image_url,
+                site_name=site_name,
             )
             + f"""
 <body>
@@ -909,6 +940,8 @@ def _render_seo_guides(
             index_canonical,
             "../styles.css",
             prefix="../",
+            og_image_url=og_image_url,
+            site_name=site_name,
         )
         + f"""
 <body>
@@ -955,12 +988,21 @@ def build_site(
     site_exports_dir.mkdir(parents=True, exist_ok=True)
     site_assets_dir.mkdir(parents=True, exist_ok=True)
 
-    # Copy verified PromptPay QR image, Google Search Console verification files & free sample CSV
+    # Copy verified PromptPay QR image, OG cover, weekday social cards, GSC verification files & free sample CSV
     shutil.copy2(qr_source_path, site_assets_dir / "promptpay-qr.jpg")
     assets_root = (root_dir or ROOT_DIR) / "assets"
     if assets_root.exists():
         for verify_file in sorted(assets_root.glob("google*.html")):
             shutil.copy2(verify_file, out_dir / verify_file.name)
+        og_src = assets_root / "og-cover.png"
+        if og_src.exists():
+            shutil.copy2(og_src, site_assets_dir / "og-cover.png")
+        cards_src = assets_root / "cards"
+        if cards_src.exists():
+            site_cards_dir = site_assets_dir / "cards"
+            site_cards_dir.mkdir(parents=True, exist_ok=True)
+            for card_img in sorted(cards_src.glob("*.png")):
+                shutil.copy2(card_img, site_cards_dir / card_img.name)
     indexnow_key = str(site_config.get("indexnow_key") or "").strip()
     if indexnow_key:
         (out_dir / f"{indexnow_key}.txt").write_text(indexnow_key + "\n", encoding="utf-8")
@@ -973,6 +1015,7 @@ def build_site(
 
     site_name = site_config.get("site_name", "ThaiAIHub")
     site_url = site_config.get("site_url", "").rstrip("/")
+    og_image_url = f"{site_url}/assets/og-cover.png" if site_url and (site_assets_dir / "og-cover.png").exists() else ""
     updated_iso = iso_now_bkk()
     updated_th = format_thai_date(updated_iso)
     categories = site_config.get("categories", [])
@@ -1070,6 +1113,8 @@ def build_site(
             "styles.css",
             index_ld,
             google_verification=str(site_config.get("google_site_verification") or "").strip(),
+            og_image_url=og_image_url,
+            site_name=site_name,
         )
         + f"""
 <body>
@@ -1181,7 +1226,11 @@ def build_site(
 
     # 2. Individual SEO pages: site/tools/<slug>.html
     gear_items = monetization.get("thai_gear_recommendations", [])
-    sitemap_urls = [f"{site_url}/" if site_url else "index.html", f"{site_url}/updates.html" if site_url else "updates.html"]
+    sitemap_urls = [
+        f"{site_url}/" if site_url else "index.html",
+        f"{site_url}/updates.html" if site_url else "updates.html",
+        f"{site_url}/privacy.html" if site_url else "privacy.html",
+    ]
 
     for t in public_tools:
         slug = t["slug"]
@@ -1235,6 +1284,8 @@ def build_site(
                 "../styles.css",
                 tool_ld,
                 prefix="../",
+                og_image_url=og_image_url,
+                site_name=site_name,
             )
             + f"""
 <body>
@@ -1340,6 +1391,8 @@ def build_site(
             "ติดตามรายการเครื่องมือ AI ที่เพิ่มใหม่และการตรวจสอบลิงก์ประจำวันบน ThaiAIHub",
             f"{site_url}/updates.html" if site_url else "updates.html",
             "styles.css",
+            og_image_url=og_image_url,
+            site_name=site_name,
         )
         + f"""
 <body>
@@ -1356,6 +1409,68 @@ def build_site(
 """
     )
     (out_dir / "updates.html").write_text(updates_html, encoding="utf-8")
+
+    # 3.5 privacy.html (Thai PDPA & Meta App Privacy Policy + Data Deletion Instructions)
+    privacy_canonical = f"{site_url}/privacy.html" if site_url else "privacy.html"
+    acct_name = _esc(lock_cfg.get("account_name_th", ""))
+    bank_name = _esc(lock_cfg.get("bank_name_th", ""))
+    privacy_html = (
+        _render_head(
+            f"นโยบายความเป็นส่วนตัว (Privacy Policy & PDPA) | {site_name}",
+            f"นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA) และคำแนะนำการขอลบข้อมูลของ {site_name}",
+            privacy_canonical,
+            "styles.css",
+            og_image_url=og_image_url,
+            site_name=site_name,
+        )
+        + f"""
+<body>
+  {_render_nav(site_config)}
+  <main class="container" style="padding-top:24px">
+    <p><a href="index.html">← กลับหน้าแรก</a></p>
+    <article class="detail-wrap">
+      <div class="badges" style="margin-bottom:10px">
+        <span class="tag tag-free">PDPA Compliant</span>
+        <span class="tag">อัปเดตล่าสุด {_esc(updated_th)}</span>
+      </div>
+      <h1 style="margin:6px 0 12px">นโยบายความเป็นส่วนตัว (Privacy Policy &amp; PDPA)</h1>
+      <p style="color:var(--muted)">เว็บไซต์ <strong>{_esc(site_name)}</strong> เคารพความเป็นส่วนตัวของผู้ใช้งานทุกคนตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) และดำเนินงานด้วยความสุจริต โปร่งใส 100%</p>
+
+      <h2>1. ข้อมูลที่เราเก็บรวบรวม</h2>
+      <ul>
+        <li><strong>การเข้าชมเว็บไซต์ทั่วไป:</strong> ไม่มีการบังคับสมัครสมาชิก ไม่มีการเก็บคุกกี้ติดตามโฆษณาข้ามเว็บไซต์ และบันทึกเฉพาะค่าธีมสว่าง/มืดในเบราว์เซอร์ของคุณเอง</li>
+        <li><strong>การสั่งซื้อชุดคู่มือ Pro Pack หรือบริการติดตั้ง SME:</strong> ระบบจะได้รับเฉพาะอีเมลและภาพหลักฐานการโอนเงิน (สลิป PromptPay) ที่คุณส่งมาด้วยความสมัครใจทางอีเมล <a href="mailto:{email}">{email}</a> เท่านั้น</li>
+      </ul>
+
+      <h2>2. วัตถุประสงค์การใช้และการคุ้มครองข้อมูล</h2>
+      <ul>
+        <li>ใช้เพื่อตรวจสอบยอดชำระเงินเข้าบัญชี <strong>{bank_name} ({acct_name})</strong> และจัดส่งไฟล์ชุดคู่มือดิจิทัลกลับไปยังอีเมลของคุณโดยอัตโนมัติ</li>
+        <li><strong>ไม่ขาย ไม่แลกเปลี่ยน และไม่เปิดเผย</strong> อีเมลหรือภาพสลิปของลูกค้าแก่บุคคลภายนอก</li>
+        <li>บันทึกตรวจสอบรายการซ้ำ (Ledger) ในระบบจะเก็บเฉพาะค่ารหัสย่อทางคณิตศาสตร์แบบทางเดียว (SHA-256 Hash) เท่านั้น ไม่มีการบันทึกอีเมลจริงหรือภาพสลิปในที่เก็บข้อมูลสาธารณะ</li>
+      </ul>
+
+      <h2>3. การเชื่อมต่อกับแพลตฟอร์มภายนอก (Meta / Facebook Page)</h2>
+      <p>ระบบอัตโนมัติของ {_esc(site_name)} ใช้ Facebook Graph API เพื่อเผยแพร่บทความรีวิวเครื่องมือ AI และลิงก์ความรู้ไปยังเพจทางการของ {_esc(site_name)} เท่านั้น ไม่มีการดึง เก็บ หรือประมวลผลข้อมูลส่วนตัวของผู้ติดตามเพจ</p>
+
+      <h2>4. นโยบายความสุจริต</h2>
+      <p>{_esc(monetization.get("zero_tolerance_policy_th", ""))} และเปิดเผยลิงก์แนะนำ (Affiliate) ทุกจุดอย่างชัดเจน</p>
+
+      <h2>5. สิทธิและวิธีขอลบข้อมูล (Data Deletion Instructions)</h2>
+      <p>คุณสามารถขอเข้าถึง แก้ไข หรือลบประวัติอีเมล/สลิปการสั่งซื้อของคุณออกจากกล่องจดหมายของเราได้ทุกเมื่อ โดยส่งอีเมลมาที่ <a href="mailto:{email}?subject=Data%20Deletion%20Request%20-%20ThaiAIHub">{email}</a> พร้อมระบุหัวข้อ <code>Data Deletion Request</code> เราจะดำเนินการลบข้อมูลให้ภายใน 7 วันทำการ</p>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+      <p style="font-size:0.88rem;color:var(--muted)">
+        <strong>English Summary (Privacy Policy &amp; Data Deletion):</strong> {_esc(site_name)} is a public Thai AI software directory. We do not require user accounts or sell personal data. Emails and Thai PromptPay payment slips voluntarily sent to <a href="mailto:{email}">{email}</a> are used strictly to verify orders and deliver digital products. Our Facebook Page automation only publishes editorial AI tool updates to our own official Page and does not collect user data. To request data deletion at any time, email <a href="mailto:{email}?subject=Data%20Deletion%20Request%20-%20ThaiAIHub">{email}</a> with subject "Data Deletion Request" and your request will be fulfilled within 7 business days.
+      </p>
+    </article>
+  </main>
+  {_render_footer(site_config, monetization, updated_th)}
+  <script src="app.js" defer></script>
+</body>
+</html>
+"""
+    )
+    (out_dir / "privacy.html").write_text(privacy_html, encoding="utf-8")
 
     # 4. Machine-readable files: tools.json, sitemap.xml, robots.txt, feed.xml, llms.txt
     (out_dir / "tools.json").write_text(
@@ -1433,5 +1548,5 @@ def build_site(
         "site_dir": str(out_dir),
         "published_tools": len(public_tools),
         "seo_guides_generated": len(SEO_GUIDES) + 1,
-        "pages_generated": len(public_tools) + len(SEO_GUIDES) + 3,
+        "pages_generated": len(public_tools) + len(SEO_GUIDES) + 4,
     }

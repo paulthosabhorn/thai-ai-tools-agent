@@ -81,6 +81,16 @@ def run_pipeline(
     existing_domains = {extract_domain(t.get("url", "")) for t in tools}
     existing_slugs = {str(t.get("slug", "")) for t in tools}
 
+    # Respect editorial rejection list so pruned off-topic items are never re-added
+    rejected_cfg = load_json(data_dir / "rejected_slugs.json", default={})
+    if isinstance(rejected_cfg, dict):
+        for slug in rejected_cfg.get("rejected_slugs") or []:
+            if slug:
+                existing_slugs.add(str(slug).strip().lower())
+        for dom in rejected_cfg.get("rejected_domains") or []:
+            if dom:
+                existing_domains.add(str(dom).strip().lower())
+
     warnings: list[str] = []
     newly_added: list[dict[str, Any]] = []
     checked_existing = 0

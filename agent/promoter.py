@@ -102,7 +102,13 @@ def build_promo_bundle(
     site_url = site_config.get("site_url", "").rstrip("/")
     pro_price = (monetization.get("digital_product") or {}).get("price_thb", 89)
     updated_th = format_thai_date()
-    today_str = now_bkk().strftime("%Y-%m-%d")
+    today_dt = now_bkk()
+    today_str = today_dt.strftime("%Y-%m-%d")
+    fb_image_url = (
+        _safe_join_url(site_url, f"assets/cards/day-{today_dt.weekday()}.png")
+        if site_url.startswith("https://")
+        else ""
+    )
 
     theme_title, spotlight = _pick_daily_spotlight(tools, newly_added, count=3)
     if not spotlight:
@@ -295,6 +301,7 @@ def build_promo_bundle(
         "files": {k: str(v) for k, v in paths.items()},
         "fb_caption": fb_caption,
         "fb_first_comment": fb_first_comment,
+        "fb_image_url": fb_image_url,
         "broadcast_text": broadcast_text,
         "lead_url": lead_url,
     }
@@ -475,6 +482,7 @@ def publish_auto_promotions(
     broadcast = str(promo_bundle.get("broadcast_text") or "")
     fb_caption = str(promo_bundle.get("fb_caption") or "")
     fb_comment = str(promo_bundle.get("fb_first_comment") or "")
+    fb_image_url = str(promo_bundle.get("fb_image_url") or "").strip()
 
     # Re-verify zero-tolerance policy right before any outbound API call
     for txt in (broadcast, fb_caption, fb_comment):
@@ -522,12 +530,31 @@ def publish_auto_promotions(
             logs.append(f"โพสต์ Facebook Page ไม่สำเร็จ: {resolve_err}")
         else:
             try:
-                post_resp = _http_post_form(
-                    f"https://graph.facebook.com/v21.0/{target_page_id}/feed",
-                    {"message": fb_caption, "access_token": target_fb_token},
-                )
-                post_id = str(post_resp.get("id") or "").strip()
+                post_id = ""
+                used_photo = False
+                if fb_image_url.startswith("https://"):
+                    try:
+                        photo_resp = _http_post_form(
+                            f"https://graph.facebook.com/v21.0/{target_page_id}/photos",
+                            {
+                                "url": fb_image_url,
+                                "caption": fb_caption,
+                                "published": "true",
+                                "access_token": target_fb_token,
+                            },
+                        )
+                        post_id = str(photo_resp.get("post_id") or photo_resp.get("id") or "").strip()
+                        used_photo = bool(post_id)
+                    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
+                        used_photo = False
+                if not used_photo:
+                    post_resp = _http_post_form(
+                        f"https://graph.facebook.com/v21.0/{target_page_id}/feed",
+                        {"message": fb_caption, "access_token": target_fb_token},
+                    )
+                    post_id = str(post_resp.get("id") or "").strip()
                 published_any = True
+                post_kind = "โพสต์ภาพ" if used_photo else "โพสต์"
                 if post_id and fb_comment:
                     try:
                         _http_post_form(
@@ -535,19 +562,19 @@ def publish_auto_promotions(
                             {"message": fb_comment, "access_token": target_fb_token},
                         )
                         logs.append(
-                            f"เผยแพร่โพสต์ + คอมเมนต์แรกลิงก์บน Facebook Page '{page_label}' อัตโนมัติสำเร็จ (post_id={post_id})"
+                            f"เผยแพร่{post_kind} + คอมเมนต์แรกลิงก์บน Facebook Page '{page_label}' อัตโนมัติสำเร็จ (post_id={post_id})"
                         )
                     except urllib.error.HTTPError as exc:
                         logs.append(
-                            f"เผยแพร่โพสต์บน Facebook Page '{page_label}' สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {_extract_http_error_detail(exc)}"
+                            f"เผยแพร่{post_kind}บน Facebook Page '{page_label}' สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {_extract_http_error_detail(exc)}"
                         )
                     except (urllib.error.URLError, TimeoutError, OSError) as exc:
                         logs.append(
-                            f"เผยแพร่โพสต์บน Facebook Page '{page_label}' สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {exc}"
+                            f"เผยแพร่{post_kind}บน Facebook Page '{page_label}' สำเร็จ (post_id={post_id}) แต่คอมเมนต์แรกลิงก์ไม่สำเร็จ: {exc}"
                         )
                 else:
                     logs.append(
-                        f"เผยแพร่โพสต์บน Facebook Page '{page_label}' อัตโนมัติสำเร็จ (post_id={post_id or 'unknown'})"
+                        f"เผยแพร่{post_kind}บน Facebook Page '{page_label}' อัตโนมัติสำเร็จ (post_id={post_id or 'unknown'})"
                     )
             except urllib.error.HTTPError as exc:
                 logs.append(f"โพสต์ Facebook Page '{page_label}' ไม่สำเร็จ: {_extract_http_error_detail(exc)}")

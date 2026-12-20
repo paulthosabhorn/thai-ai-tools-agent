@@ -381,13 +381,21 @@ def verify_slip_via_gemini_vision(
     )
 
 
+FREE_OPENROUTER_VISION_MODELS = (
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "openrouter/free",
+)
+
+
 def verify_slip_via_openrouter_vision(
     image_bytes: bytes,
     image_mime: str,
     agent_config: dict[str, Any],
     budget_guard: BudgetGuard,
 ) -> SlipClaim:
-    """Zero-cost OpenRouter free vision slip inspection guarded by BudgetGuard (0 THB)."""
+    """Zero-cost OpenRouter free vision cascade slip inspection guarded by BudgetGuard (0 THB)."""
     api_key = re.sub(r"\s+", "", os.environ.get("OPENROUTER_API_KEY", ""))
     if not api_key:
         gem_key = re.sub(r"\s+", "", os.environ.get("GEMINI_API_KEY", ""))
@@ -396,9 +404,14 @@ def verify_slip_via_openrouter_vision(
     if not api_key:
         return SlipClaim(False, "", "", 0.0, "", "", "openrouter_vision", "ยังไม่ได้ตั้งค่า OPENROUTER_API_KEY")
 
-    model = str((agent_config.get("ai_provider") or {}).get("openrouter_model", "openrouter/free"))
-    is_free_tier = (":free" in model) or (model == "openrouter/free")
-    decision = budget_guard.can_call_ai(estimated_input_tokens=1500, estimated_output_tokens=300, is_free_tier=is_free_tier)
+    ai_cfg = agent_config.get("ai_provider") or {}
+    preferred = str(ai_cfg.get("openrouter_vision_model") or "").strip()
+    candidate_models: list[str] = []
+    for m in (preferred, *FREE_OPENROUTER_VISION_MODELS):
+        if m and m not in candidate_models and (":free" in m or m == "openrouter/free"):
+            candidate_models.append(m)
+
+    decision = budget_guard.can_call_ai(estimated_input_tokens=1500, estimated_output_tokens=300, is_free_tier=True)
     if not decision.allowed:
         return SlipClaim(False, "", "", 0.0, "", "", "openrouter_vision", f"เกินเพดานงบประมาณ: {decision.reason}")
 
@@ -412,63 +425,85 @@ def verify_slip_via_openrouter_vision(
         '  "receiver_bank": "ธนาคารผู้รับหรือ PromptPay",\n'
         '  "amount_thb": 89.0,\n'
         '  "transaction_ref": "รหัสอ้างอิง/เลขที่รายการบนสลิป",\n'
-        '  "transfer_date_iso": "YYYY-MM-DD (ค.ศ.)",\n'
+        '  "transfer_date_iso": "YYYY-MM-DD (ค.ศ. เช่น ถ้าสลิปเป็น พ.ศ. 2569 ให้แปลงเป็น 2026)",\n'
         '  "note_th": "เหตุผลสั้น ๆ หากภาพไม่ใช่สลิปหรืออ่านไม่ได้"\n'
         "}"
     )
     data_uri = f"data:{image_mime or 'image/jpeg'};base64,{base64.b64encode(image_bytes).decode('ascii')}"
-    payload = {
-        "model": model,
-        "temperature": 0.0,
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": prompt},
-                    {"type": "image_url", "image_url": {"url": data_uri}},
-                ],
-            }
-        ],
-    }
-    req = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-            "User-Agent": USER_AGENT,
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        data = json.loads(resp.read().decode("utf-8", errors="replace"))
 
-    usage = data.get("usage") or {}
-    in_tok = int(usage.get("prompt_tokens") or 1200)
-    out_tok = int(usage.get("completion_tokens") or 200)
-    budget_guard.record_usage("openrouter", model, in_tok, out_tok, is_free_tier=is_free_tier, note="slip-verify")
+    errors: list[str] = []
+    for model in candidate_models:
+        payload = {
+            "model": model,
+            "temperature": 0.0,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt},
+                        {"type": "image_url", "image_url": {"url": data_uri}},
+                    ],
+                }
+            ],
+        }
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": USER_AGENT,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as exc:
+            errors.append(f"{model}: HTTP {exc.code}")
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{model}: {exc}")
+            continue
 
-    choices = data.get("choices") or []
-    raw_text = ((choices[0].get("message") or {}).get("content") or "") if choices else ""
-    parsed = _extract_json_object(raw_text)
-    if not parsed:
-        return SlipClaim(False, "", "", 0.0, "", "", "openrouter_vision", "ไม่สามารถอ่านข้อมูลจากภาพสลิปได้")
+        choices = data.get("choices") or []
+        raw_text = ((choices[0].get("message") or {}).get("content") or "") if choices else ""
+        parsed = _extract_json_object(raw_text)
+        if not parsed:
+            errors.append(f"{model}: invalid JSON")
+            continue
 
-    try:
-        amount = float(parsed.get("amount_thb") or 0.0)
-    except (TypeError, ValueError):
-        amount = 0.0
+        usage = data.get("usage") or {}
+        in_tok = int(usage.get("prompt_tokens") or 1200)
+        out_tok = int(usage.get("completion_tokens") or 200)
+        budget_guard.record_usage("openrouter", model, in_tok, out_tok, is_free_tier=True, note="slip-verify")
 
-    is_ok = bool(parsed.get("is_thai_bank_slip")) and bool(parsed.get("looks_authentic"))
+        try:
+            amount = float(parsed.get("amount_thb") or 0.0)
+        except (TypeError, ValueError):
+            amount = 0.0
+
+        is_ok = bool(parsed.get("is_thai_bank_slip")) and bool(parsed.get("looks_authentic"))
+        return SlipClaim(
+            is_valid_slip=is_ok,
+            receiver_name=str(parsed.get("receiver_name") or "").strip(),
+            receiver_bank=str(parsed.get("receiver_bank") or "").strip(),
+            amount_thb=amount,
+            transaction_ref=str(parsed.get("transaction_ref") or "").strip(),
+            transfer_date_iso=str(parsed.get("transfer_date_iso") or "").strip(),
+            verified_by=f"openrouter_vision:{model}",
+            note_th=str(parsed.get("note_th") or "").strip(),
+        )
+
     return SlipClaim(
-        is_valid_slip=is_ok,
-        receiver_name=str(parsed.get("receiver_name") or "").strip(),
-        receiver_bank=str(parsed.get("receiver_bank") or "").strip(),
-        amount_thb=amount,
-        transaction_ref=str(parsed.get("transaction_ref") or "").strip(),
-        transfer_date_iso=str(parsed.get("transfer_date_iso") or "").strip(),
-        verified_by=f"openrouter_vision:{model}",
-        note_th=str(parsed.get("note_th") or "").strip(),
+        False,
+        "",
+        "",
+        0.0,
+        "",
+        "",
+        "openrouter_vision",
+        f"ไม่สามารถอ่านข้อมูลจากภาพสลิปได้ ({'; '.join(errors[:3]) or 'no response'})",
     )
 
 

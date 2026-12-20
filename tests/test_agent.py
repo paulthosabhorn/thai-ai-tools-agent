@@ -407,11 +407,15 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
             "styles.css",
             "app.js",
             "updates.html",
+            "privacy.html",
             "sitemap.xml",
             "robots.txt",
             "feed.xml",
             "llms.txt",
             "tools.json",
+            "assets/og-cover.png",
+            "assets/cards/day-0.png",
+            "assets/cards/day-6.png",
             "exports/thai-ai-tools-sample.csv",
             "guides/index.html",
             "guides/free-ai-tools-thailand.html",
@@ -429,7 +433,12 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
         self.assertEqual(gsc_content, "google-site-verification: google1c7ccdbb0e60162b.html")
         idx_html = (site_dir / "index.html").read_text(encoding="utf-8")
         upd_html = (site_dir / "updates.html").read_text(encoding="utf-8")
+        priv_html = (site_dir / "privacy.html").read_text(encoding="utf-8")
         self.assertIn('name="google-site-verification" content="b4ncEt89j5KEE8CKPSU8bm-aPCtWKx2TPVPNdzV83IQ"', idx_html)
+        self.assertIn('property="og:image" content="https://paulthosabhorn.github.io/thai-ai-tools-agent/assets/og-cover.png"', idx_html)
+        self.assertIn("https://www.facebook.com/profile.php?id=61597667647125", idx_html)
+        self.assertIn("Data Deletion Request", priv_html)
+        self.assertIn("PDPA", priv_html)
         self.assertNotIn("offline-build", upd_html)
         self.assertNotIn("งบ AI สะสมเดือนนี้", upd_html)
         self.assertNotIn("/ 100 ฿", idx_html)
@@ -509,6 +518,57 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
             self.assertEqual(pid, "555666777")
             self.assertEqual(tok, "DERIVED_PAGE_TOK")
             self.assertEqual(label, "ThaiAIHub TH")
+
+    def test_openrouter_vision_free_cascade_fallback(self) -> None:
+        import io
+        import os
+        import urllib.error
+        from unittest.mock import MagicMock, patch
+        from agent.fulfillment import verify_slip_via_openrouter_vision
+
+        agent_cfg = load_json(CONFIG_DIR / "agent.json")
+        guard = BudgetGuard(agent_cfg, ledger_path=self.tmp / "budget_vision.json")
+
+        fake_ok_body = json.dumps(
+            {
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "is_thai_bank_slip": True,
+                                    "looks_authentic": True,
+                                    "receiver_name": "นายทศพร อิศรางกูร ณ อยุธยา",
+                                    "receiver_bank": "ธนาคารกรุงไทย",
+                                    "amount_thb": 89.0,
+                                    "transaction_ref": "REF998877",
+                                    "transfer_date_iso": "2026-12-20",
+                                    "note_th": "ok",
+                                }
+                            )
+                        }
+                    }
+                ],
+                "usage": {"prompt_tokens": 1100, "completion_tokens": 150},
+            }
+        ).encode("utf-8")
+
+        fake_resp = MagicMock()
+        fake_resp.__enter__.return_value = fake_resp
+        fake_resp.__exit__.return_value = False
+        fake_resp.read.return_value = fake_ok_body
+
+        rate_limit_err = urllib.error.HTTPError(
+            "https://openrouter.ai/api/v1/chat/completions", 429, "Too Many Requests", {}, io.BytesIO(b"{}")
+        )
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "sk-or-v1-test", "OPENROUTER_API_KEY": ""}, clear=False):
+            with patch("urllib.request.urlopen", side_effect=[rate_limit_err, fake_resp]):
+                claim = verify_slip_via_openrouter_vision(b"\xff\xd8\xff", "image/jpeg", agent_cfg, guard)
+        self.assertTrue(claim.is_valid_slip)
+        self.assertEqual(claim.amount_thb, 89.0)
+        self.assertEqual(claim.transaction_ref, "REF998877")
+        self.assertEqual(guard.get_summary()["spent_thb"], 0.0)
+        self.assertIn("google/gemma-4-26b-a4b-it:free", claim.verified_by)
 
 
 class TestAutoFulfillment(unittest.TestCase):
