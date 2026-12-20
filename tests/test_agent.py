@@ -434,9 +434,15 @@ class TestEnricherAndEndToEndBuild(unittest.TestCase):
         self.assertNotIn("งบ AI สะสมเดือนนี้", upd_html)
         self.assertNotIn("/ 100 ฿", idx_html)
 
-        # Verify FAQPage JSON-LD exists on SEO guides and guides are in sitemap.xml
+        # Verify FAQPage JSON-LD & site-wide PromptPay modal exist on SEO guides and tool pages
         guide_html = (site_dir / "guides" / "free-ai-tools-thailand.html").read_text(encoding="utf-8")
         self.assertIn('"@type": "FAQPage"', guide_html)
+        self.assertIn('id="payment-dialog"', guide_html)
+        self.assertIn('../assets/promptpay-qr.jpg', guide_html)
+        tool_html = (site_dir / "tools" / "notebooklm.html").read_text(encoding="utf-8")
+        self.assertIn('id="payment-dialog"', tool_html)
+        self.assertIn("990 บาท", idx_html)
+        self.assertIn("25 ชุด Prompt", idx_html)
         sitemap_text = (site_dir / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("guides/free-ai-tools-thailand.html", sitemap_text)
 

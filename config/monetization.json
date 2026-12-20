@@ -17,9 +17,16 @@
   "digital_product": {
     "enabled": true,
     "title_th": "ชุดคู่มือ & ฐานข้อมูล ThaiAIHub Pro Pack (อัปเดตล่าสุด)",
-    "subtitle_th": "ไฟล์ CSV นำเข้า Notion/Excel ได้ทันที + คู่มือเลือกเครื่องมือ AI ลดเวลาทำงานสำหรับคนไทย + ชุด Prompt พร้อมใช้ (ชำระผ่าน PromptPay QR กรุงไทยเท่านั้น)",
+    "subtitle_th": "ไฟล์ CSV นำเข้า Notion/Excel ได้ทันที + คู่มือเลือกเครื่องมือ AI ฉบับพิมพ์ + ชุด Prompt ภาษาไทยพร้อมใช้ 25 แบบ (ชำระผ่าน PromptPay QR กรุงไทยเท่านั้น)",
     "price_thb": 89,
     "free_sample_path": "exports/thai-ai-tools-sample.csv"
+  },
+  "sme_service": {
+    "enabled": true,
+    "title_th": "บริการตั้งค่าระบบเว็บ/AI Automation อัตโนมัติ (สำหรับฟรีแลนซ์ & SME)",
+    "price_thb": 990,
+    "price_note_th": "เริ่มต้น 990 บาท/ระบบ (ตั้งค่าเว็บอัปเดตอัตโนมัติ, ระบบเช็กสลิปส่งไฟล์ทางอีเมล หรือ Workflow ลดงานซ้ำซ้อนแบบต้นทุนรายเดือน 0 บาท • รับเฉพาะงานสุจริต)",
+    "contact_url": "mailto:paulthosabhorn@gmail.com?subject=สนใจบริการติดตั้งระบบ%20AI%20Automation%20(990%20บาท)"
   },
   "sponsor": {
     "enabled": true,

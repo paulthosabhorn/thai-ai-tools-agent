@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from agent.ethics import check_tool_record_policy, check_url_policy, verify_payment_lock
-from agent.exporter import PRICING_LABELS
+from agent.exporter import PRICING_LABELS, THAI_BUSINESS_PROMPTS
 from agent.utils import EXPORTS_DIR, ROOT_DIR, SITE_DIR, format_thai_date, is_safe_public_url, iso_now_bkk
 
 STYLE_CSS = """
@@ -294,8 +294,41 @@ APP_JS = r"""
     });
   }
 
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetUrl = btn.getAttribute("data-copy-link") || window.location.href;
+      const orig = btn.textContent;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(targetUrl);
+          btn.textContent = "✓ คัดลอกแล้ว";
+          setTimeout(() => { btn.textContent = orig; }, 2200);
+        }
+      } catch (_) {}
+    });
+  });
+
   const dataEl = document.getElementById("tools-data");
   const grid = document.getElementById("tool-grid");
+  const payDialog = document.getElementById("payment-dialog");
+  const payClose = document.getElementById("payment-close");
+  const payItemLabel = document.getElementById("payment-item-label");
+  document.querySelectorAll("[data-open-payment]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!payDialog) return;
+      if (payItemLabel) {
+        payItemLabel.textContent = btn.getAttribute("data-open-payment") || "ชุดคู่มือ ThaiAIHub Pro Pack (89 บาท)";
+      }
+      payDialog.showModal();
+    });
+  });
+  if (payDialog && payClose) {
+    payClose.addEventListener("click", () => payDialog.close());
+    payDialog.addEventListener("click", (e) => {
+      if (e.target === payDialog) payDialog.close();
+    });
+  }
+
   if (!dataEl || !grid) return;
 
   const payload = JSON.parse(dataEl.textContent || "{}");
@@ -399,39 +432,6 @@ APP_JS = r"""
       if (e.target === dialog) dialog.close();
     });
   }
-
-  const payDialog = document.getElementById("payment-dialog");
-  const payClose = document.getElementById("payment-close");
-  const payItemLabel = document.getElementById("payment-item-label");
-  document.querySelectorAll("[data-open-payment]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (!payDialog) return;
-      if (payItemLabel) {
-        payItemLabel.textContent = btn.getAttribute("data-open-payment") || "ชุดคู่มือ ThaiAIHub Pro Pack (89 บาท)";
-      }
-      payDialog.showModal();
-    });
-  });
-  if (payDialog && payClose) {
-    payClose.addEventListener("click", () => payDialog.close());
-    payDialog.addEventListener("click", (e) => {
-      if (e.target === payDialog) payDialog.close();
-    });
-  }
-
-  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const targetUrl = btn.getAttribute("data-copy-link") || window.location.href;
-      const orig = btn.textContent;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(targetUrl);
-          btn.textContent = "✓ คัดลอกลิงก์แล้ว";
-          setTimeout(() => { btn.textContent = orig; }, 2200);
-        }
-      } catch (_) {}
-    });
-  });
 
   function render() {
     const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
@@ -608,6 +608,39 @@ def _render_nav(site_config: dict[str, Any], prefix: str = "") -> str:
     </nav>
   </div>
 </header>"""
+
+
+def _render_payment_dialog(
+    site_config: dict[str, Any], monetization: dict[str, Any], prefix: str = ""
+) -> str:
+    lock_cfg = monetization.get("payment_lock", {})
+    pro_cfg = monetization.get("digital_product", {})
+    price_thb = _esc(pro_cfg.get("price_thb", 89))
+    email = _esc(site_config.get("contact_email", "paulthosabhorn@gmail.com"))
+    return f"""<dialog id="payment-dialog" aria-labelledby="payment-title">
+    <div class="dialog-head">
+      <h2 id="payment-title">ชำระเงินผ่าน Thai QR PromptPay เท่านั้น</h2>
+      <button type="button" id="payment-close" class="btn-ghost" aria-label="ปิดหน้าต่างชำระเงิน">✕ ปิด</button>
+    </div>
+    <div>
+      <p style="margin:0 0 8px"><strong>รายการ:</strong> <span id="payment-item-label">ชุดคู่มือ ThaiAIHub Pro Pack ({price_thb} บาท)</span></p>
+      <div class="qr-frame">
+        <img src="{prefix}assets/promptpay-qr.jpg" alt="Thai QR Payment PromptPay ธนาคารกรุงไทย บัญชี {_esc(lock_cfg.get('account_name_th', ''))}" loading="lazy">
+      </div>
+      <div class="stat-card" style="margin-bottom:12px">
+        <p style="margin:0 0 4px"><strong>ธนาคาร:</strong> {_esc(lock_cfg.get("bank_name_th", ""))}</p>
+        <p style="margin:0"><strong>ชื่อบัญชี:</strong> {_esc(lock_cfg.get("account_name_th", ""))}</p>
+      </div>
+      <div class="disclosure-box" style="margin:10px 0">
+        <strong>{_esc(lock_cfg.get("warning_th", ""))}</strong>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin:8px 0 14px">{_esc(lock_cfg.get("slip_confirm_instruction_th", ""))}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-primary" style="flex:1" href="mailto:{email}?subject=แจ้งสลิปโอนเงิน%20ThaiAIHub">เปิดแอปอีเมลส่งสลิป ({email})</a>
+        <button type="button" class="btn" data-copy-link="{email}">📋 คัดลอกอีเมล</button>
+      </div>
+    </div>
+  </dialog>"""
 
 
 def _render_footer(
@@ -843,7 +876,7 @@ def _render_seo_guides(
       <h1 style="margin:6px 0 10px">{_esc(g['title_th'])}</h1>
       <p style="color:var(--muted);margin:0 0 14px">{_esc(g['intro_th'])}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="../index.html#pro-pack">รับไฟล์ตารางเทียบ + ชุด Prompt ({_esc(pro_price)} บาท)</a>
+        <button type="button" class="btn btn-primary" data-open-payment="ชุดคู่มือ &amp; ฐานข้อมูล ThaiAIHub Pro Pack ({_esc(pro_price)} บาท)">สแกน QR PromptPay รับชุด Pro Pack ({_esc(pro_price)} บาท)</button>
         <a class="btn" href="../exports/thai-ai-tools-sample.csv" download>โหลดตัวอย่าง CSV ฟรี</a>
         <button type="button" class="btn" data-copy-link="{_esc(canonical)}">🔗 แชร์คู่มือนี้</button>
       </div>
@@ -858,6 +891,7 @@ def _render_seo_guides(
       {faq_html}
     </section>
   </main>
+  {_render_payment_dialog(site_config, monetization, prefix="../")}
   {_render_footer(site_config, monetization, updated_th, prefix="../")}
   <script src="../app.js" defer></script>
 </body>
@@ -977,6 +1011,29 @@ def build_site(
         f'สแกน QR PromptPay รับชุด Pro Pack ({price_thb} บาท)</button>'
     )
 
+    sme_cfg = monetization.get("sme_service", {})
+    sme_section = ""
+    if sme_cfg.get("enabled"):
+        sme_price = _esc(sme_cfg.get("price_thb", 990))
+        sme_section = f"""
+        <section class="stat-card" style="margin-top:14px;border-color:var(--accent-border)">
+          <span class="tag tag-free">บริการติดตั้งสำหรับธุรกิจ</span>
+          <strong style="display:block;margin-top:6px">{_esc(sme_cfg.get("title_th", ""))}</strong>
+          <p style="margin:6px 0 10px;color:var(--muted);font-size:0.9rem">{_esc(sme_cfg.get("price_note_th", ""))}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" data-open-payment="จองคิวตั้งค่าระบบ AI Automation สำหรับ SME (เริ่มต้น {sme_price} บาท)">ดู QR PromptPay ({sme_price} บาท)</button>
+            <a class="btn" href="{_esc(sme_cfg.get('contact_url', '#'))}">ส่งโจทย์งานทางอีเมล</a>
+          </div>
+        </section>"""
+
+    sample_prompts_html = "".join(
+        f"""<div style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin-top:8px">
+  <strong style="font-size:0.9rem">{i}. {_esc(title)}</strong>
+  <p style="margin:4px 0 0;font-size:0.84rem;color:var(--muted)">{_esc(body)}</p>
+</div>"""
+        for i, (title, body) in enumerate(THAI_BUSINESS_PROMPTS[:3], 1)
+    )
+
     sponsor_cfg = monetization.get("sponsor", {})
     sponsor_section = ""
     if sponsor_cfg.get("enabled"):
@@ -1083,16 +1140,21 @@ def build_site(
           {pro_cta}
           <a class="btn" href="exports/thai-ai-tools-sample.csv" download>ดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรี (5 รายการ)</a>
         </div>
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;font-weight:600;color:var(--accent)">👀 คลิกดูตัวอย่าง 3 จาก {len(THAI_BUSINESS_PROMPTS)} ชุด Prompt ภาษาไทยฟรี</summary>
+          {sample_prompts_html}
+        </details>
       </div>
       <div>
         <div class="stat-card">
-          <strong>สิ่งที่ได้ในชุด Pro Pack:</strong>
+          <strong>สิ่งที่ได้ในชุด Pro Pack ({price_thb} บาท — ส่งไฟล์อัตโนมัติ 24 ชม.):</strong>
           <ul style="margin:8px 0 0;padding-left:18px;font-size:0.9rem;color:var(--muted)">
             <li>ฐานข้อมูลครบ {len(public_tools)} เครื่องมือ (ไฟล์ Excel + Notion Import)</li>
-            <li>คู่มือฉบับพิมพ์ PDF เปรียบเทียบข้อดี-ข้อเสีย</li>
-            <li>ชุด Prompt ภาษาไทยใช้งานจริงสำหรับคนทำงาน & SME</li>
+            <li>คู่มือฉบับพิมพ์ PDF เปรียบเทียบข้อดี-ข้อเสียจริง</li>
+            <li>ชุด Prompt ภาษาไทยใช้งานจริงครบ {len(THAI_BUSINESS_PROMPTS)} แบบ (ออฟฟิศ, การขาย, SME, Excel, Automation)</li>
           </ul>
         </div>
+        {sme_section}
         {sponsor_section}
       </div>
     </section>
@@ -1106,27 +1168,7 @@ def build_site(
     <div id="dialog-body"></div>
   </dialog>
 
-  <dialog id="payment-dialog" aria-labelledby="payment-title">
-    <div class="dialog-head">
-      <h2 id="payment-title">ชำระเงินผ่าน Thai QR PromptPay เท่านั้น</h2>
-      <button type="button" id="payment-close" class="btn-ghost" aria-label="ปิดหน้าต่างชำระเงิน">✕ ปิด</button>
-    </div>
-    <div>
-      <p style="margin:0 0 8px"><strong>รายการ:</strong> <span id="payment-item-label">ชุดคู่มือ ThaiAIHub Pro Pack ({price_thb} บาท)</span></p>
-      <div class="qr-frame">
-        <img src="assets/promptpay-qr.jpg" alt="Thai QR Payment PromptPay ธนาคารกรุงไทย บัญชี {_esc(lock_cfg.get('account_name_th', ''))}" loading="lazy">
-      </div>
-      <div class="stat-card" style="margin-bottom:12px">
-        <p style="margin:0 0 4px"><strong>ธนาคาร:</strong> {_esc(lock_cfg.get("bank_name_th", ""))}</p>
-        <p style="margin:0"><strong>ชื่อบัญชี:</strong> {_esc(lock_cfg.get("account_name_th", ""))}</p>
-      </div>
-      <div class="disclosure-box" style="margin:10px 0">
-        <strong>{_esc(lock_cfg.get("warning_th", ""))}</strong>
-      </div>
-      <p style="font-size:0.9rem;color:var(--muted);margin:8px 0 14px">{_esc(lock_cfg.get("slip_confirm_instruction_th", ""))}</p>
-      <a class="btn btn-primary" style="width:100%" href="mailto:{email}?subject=แจ้งสลิปโอนเงิน%20ThaiAIHub">ส่งสลิปยืนยันทางอีเมล ({email})</a>
-    </div>
-  </dialog>
+  {_render_payment_dialog(site_config, monetization, prefix="")}
 
   {_render_footer(site_config, monetization, updated_th)}
   <script id="tools-data" type="application/json">{_safe_json_for_script(client_payload)}</script>
@@ -1233,12 +1275,13 @@ def build_site(
 
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn btn-primary" href="{_esc(t['outbound_url'])}" target="_blank" rel="{rel_attr}">{btn_label}</a>
-        <a class="btn" href="../index.html#pro-pack">ดาวน์โหลดฐานข้อมูลรวม (CSV/Notion)</a>
+        <button type="button" class="btn" data-open-payment="ชุดคู่มือ &amp; ฐานข้อมูล ThaiAIHub Pro Pack ({price_thb} บาท)">สแกน QR รับ Pro Pack ({price_thb} บาท)</button>
         <button type="button" class="btn" data-copy-link="{_esc(page_url)}">🔗 แชร์หน้านี้</button>
       </div>
       {related_gear_html}
     </article>
   </main>
+  {_render_payment_dialog(site_config, monetization, prefix="../")}
   {_render_footer(site_config, monetization, updated_th, prefix="../")}
   <script src="../app.js" defer></script>
 </body>

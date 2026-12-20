@@ -199,7 +199,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:02:16+07:00",
+    "last_verified_at": "2026-12-19T22:45:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -228,7 +228,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:02:16+07:00",
+    "last_verified_at": "2026-12-19T22:45:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -257,7 +257,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:02:16+07:00",
+    "last_verified_at": "2026-12-19T22:45:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -286,7 +286,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:02:16+07:00",
+    "last_verified_at": "2026-12-19T22:45:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -315,7 +315,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T12:02:16+07:00",
+    "last_verified_at": "2026-12-19T22:45:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -523,33 +523,33 @@
   },
   {
     "slug": "openclaw",
-    "name": "Openclaw",
+    "name": "OpenClaw",
     "url": "https://openclaw.ai",
     "category": "automation",
     "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: OpenClaw is an open-source AI agent that uses a computer to get work done. Build websites, auto",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: OpenClaw is an open-source AI agent that uses a computer to get work done. Build websites, automate your work and collaborate with your team from the app or a chat.",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source ติดตั้งใช้งานเองฟรี (มีค่า API เฉพาะกรณีเชื่อมต่อโมเดลคลาวด์ภายนอก)",
+    "tagline_th": "AI Agent แบบ Open-Source ที่รันบนเครื่องหรือเซิร์ฟเวอร์ส่วนตัวเพื่อช่วยทำงานอัตโนมัติ",
+    "summary_th": "เป็นเฟรมเวิร์ก AI Agent สาย Open-Source ที่ได้รับความนิยมสูงบน GitHub ช่วยเชื่อมต่อเครื่องมือ แชต และการทำงานซ้ำซ้อนเข้าด้วยกันโดยผู้ใช้ควบคุมข้อมูลและสิทธิ์การทำงานเองได้",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "Open-Source โปร่งใส ปรับแต่งสกิลและเชื่อมต่อเครื่องมือเพิ่มเติมได้หลากหลาย",
+      "ชุมชนนักพัฒนาทั่วโลกตื่นตัว อัปเดตฟีเจอร์และปลั๊กอินใหม่ต่อเนื่อง"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "ต้องมีความรู้พื้นฐานด้าน Command Line และการตั้งค่าความปลอดภัยก่อนเปิดสิทธิ์เข้าถึงไฟล์/บัญชี",
+      "ค่าใช้จ่ายจริงขึ้นอยู่กับโมเดล AI ที่เลือกนำมาเชื่อมต่อ (ใช้โมเดลฟรีหรือ Local LLM เพื่อคุมงบ 0 บาทได้)"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.7,
+    "best_for_th": "นักพัฒนา สายเทค และเจ้าของธุรกิจที่ต้องการสร้างผู้ช่วย AI ส่วนตัวที่ปรับแต่งได้เอง",
+    "thai_support": "ดี (ขึ้นอยู่กับโมเดล LLM ที่เลือกเชื่อมต่อ)",
+    "value_score": 8.9,
     "source_name": "GitHub Public API",
     "source_url": "https://github.com/openclaw/openclaw",
     "is_open_source": true,
     "stars": 396443,
     "hn_points": null,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T21:57:58+07:00",
-    "last_verified_at": "2026-12-20T12:02:16+07:00",
+    "last_verified_at": "2026-12-19T22:45:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -558,27 +558,27 @@
     "url": "https://hermesagent.com",
     "category": "automation",
     "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skil",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: The official Hermes Agent from Nous Research. A free, open-source AI agent with memory and skills. Download for Mac, Windows or Linux.",
+    "pricing_note_th": "Open-Source ใช้งานฟรีบน GitHub (ตรวจสอบสัญญาอนุญาตและข้อกำหนดโมเดลล่าสุดที่เว็บทางการ)",
+    "tagline_th": "AI Agent แบบ Open-Source จากทีม Nous Research เน้นความสามารถด้านการเรียกใช้เครื่องมือ (Tool Calling)",
+    "summary_th": "ออกแบบมาเพื่อให้โมเดล AI สามารถวางแผน ค้นหาข้อมูล และเรียกใช้เครื่องมือภายนอกได้อย่างเป็นระบบ เหมาะสำหรับนักพัฒนาที่อยากควบคุมโครงสร้าง Agent ด้วยตัวเอง",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "พัฒนาโดยทีมวิจัย Open-Source ที่เชี่ยวชาญด้าน Function/Tool Calling",
+      "ปรับแต่งเชื่อมต่อกับโมเดล Open-Source หรือ API ที่คุมงบเองได้"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "เป็นเครื่องมือสายเทคนิคที่ต้องติดตั้งและตั้งค่าเอง ยังไม่เหมาะกับผู้ใช้ทั่วไปที่ไม่เขียนโค้ด",
+      "เอกสารและชุมชนหลักเป็นภาษาอังกฤษ"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.7,
+    "best_for_th": "นักพัฒนา AI ที่ต้องการสร้าง Agent สายเรียกใช้เครื่องมือแบบ Open-Source",
+    "thai_support": "ปานกลาง–ดี (ขึ้นกับโมเดลที่เลือกใช้)",
+    "value_score": 8.5,
     "source_name": "GitHub Public API",
     "source_url": "https://github.com/NousResearch/hermes-agent",
     "is_open_source": true,
     "stars": 274453,
     "hn_points": null,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T21:57:58+07:00",
     "last_verified_at": "2026-12-20T07:34:38+07:00",
     "consecutive_failures": 0
@@ -588,28 +588,29 @@
     "name": "Firecrawl",
     "url": "https://www.firecrawl.dev/",
     "category": "automation",
-    "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents ",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "มีแพ็กเกจฟรีสำหรับทดลองดึงข้อมูล และสามารถ Self-host แบบ Open-Source ได้ ตรวจสอบโควต้าล่าสุดที่เว็บทางการ",
+    "tagline_th": "ดึงข้อมูลจากหน้าเว็บและแปลงเป็น Markdown/JSON สะอาดพร้อมส่งเข้า AI Agent และ RAG",
+    "summary_th": "ช่วยแก้ปัญหาเว็บสมัยใหม่ที่โหลดด้วย JavaScript แล้วสแครปธรรมดาอ่านไม่ได้ Firecrawl แปลงหน้าเว็บให้เป็นข้อความสะอาดพร้อมใช้งานกับ LLM หรือระบบวิจัยข้อมูลอัตโนมัติทันที",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "แปลงหน้าเว็บซับซ้อนเป็น Markdown/JSON ที่ AI อ่านเข้าใจได้แม่นยำ",
+      "รองรับทั้งการดึงหน้าเดียว ค้นหาเว็บ และเชื่อมต่อผ่าน MCP Server",
+      "มีโค้ด Open-Source ให้ตรวจสอบและนำไปติดตั้งเองได้"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "แพ็กเกจฟรีบน Cloud มีจำกัดจำนวนเครดิตต่อเดือน หากดึงข้อมูลจำนวนมากต้องคุมโควต้าหรือติดตั้งเอง",
+      "ควรใช้งานอย่างถูกกฎหมายและเคารพเงื่อนไขของเว็บไซต์ต้นทางเสมอ"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.7,
+    "best_for_th": "นักพัฒนา AI Agent นักวิจัยข้อมูล และทีมที่ทำระบบสรุปข้อมูลจากเว็บอัตโนมัติ",
+    "thai_support": "ดี (ดึงเนื้อหาภาษาไทยบนเว็บได้ครบถ้วน)",
+    "value_score": 9.1,
     "source_name": "GitHub Public API",
     "source_url": "https://github.com/firecrawl/firecrawl",
     "is_open_source": true,
     "stars": 221887,
     "hn_points": null,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T21:57:59+07:00",
     "last_verified_at": "2026-12-20T07:34:40+07:00",
     "consecutive_failures": 0
@@ -620,27 +621,27 @@
     "url": "https://agpt.co",
     "category": "automation",
     "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Build your team of AI Experts for content, sales, research, and recurring work. Share the conte",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Build your team of AI Experts for content, sales, research, and recurring work. Share the context, connect your tools, and let Otto coordinate.",
+    "pricing_note_th": "Open-Source ใช้งานและติดตั้งเองได้ฟรี (เสียเฉพาะค่า API ของโมเดลที่เชื่อมต่อ ตรวจสอบเงื่อนไขล่าสุดที่เว็บทางการ)",
+    "tagline_th": "แพลตฟอร์มสร้างและรัน AI Agent Workflow แบบต่อเนื่องสำหรับงานคอนเทนต์และวิจัยข้อมูล",
+    "summary_th": "พัฒนาจากโปรเจกต์ AI Agent ยอดนิยมบน GitHub สู่แพลตฟอร์มสร้าง Workflow ที่แบ่งงานซับซ้อนให้ AI ทำทีละขั้นแบบอัตโนมัติ เหมาะสำหรับทีมที่ต้องการต่อยอดระบบทำงานเอง",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "เป็นโปรเจกต์ Open-Source ที่มีชุมชนและตัวอย่างการใช้งานจำนวนมาก",
+      "รองรับการออกแบบ Workflow แบบบล็อกเพื่อลดการเขียนโค้ดซ้ำซ้อน"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "การรัน Agent หลายรอบต่อเนื่องอาจกินโควต้า API เร็ว ต้องตั้งเพดานงบประมาณและจำนวนรอบให้ชัดเจน",
+      "การติดตั้งเองบนเซิร์ฟเวอร์ต้องใช้ความรู้ด้าน Docker พอสมควร"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.7,
+    "best_for_th": "นักพัฒนา ทีมสาย Automation และผู้ที่ต้องการทดลองสร้าง Multi-step AI Agent",
+    "thai_support": "ดี (รองรับข้อมูลภาษาไทยตามโมเดลที่เชื่อมต่อ)",
+    "value_score": 8.6,
     "source_name": "GitHub Public API",
     "source_url": "https://github.com/Significant-Gravitas/AutoGPT",
     "is_open_source": true,
     "stars": 188615,
     "hn_points": null,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:35+07:00",
     "last_verified_at": "2026-12-20T08:06:44+07:00",
     "consecutive_failures": 0
@@ -649,29 +650,29 @@
     "slug": "prompts-chat",
     "name": "Prompts.Chat",
     "url": "https://prompts.chat",
-    "category": "opensource",
+    "category": "writing",
     "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: Free, open-source AI prompts library, formerly Awesome ChatGPT Prompts. Discover, copy and shar",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: Free, open-source AI prompts library, formerly Awesome ChatGPT Prompts. Discover, copy and share thousands of prompts for ChatGPT, Claude, Gemini and more.",
+    "pricing_note_th": "ใช้งานและคัดลอกคลัง Prompt ได้ฟรี 100% แบบ Open-Source",
+    "tagline_th": "คลังรวมชุดคำสั่ง (AI Prompts) แบบ Open-Source ขนาดใหญ่ที่ชุมชนช่วยกันคัดสรรและใช้งานได้ฟรี",
+    "summary_th": "รวบรวมโครงสร้าง Prompt สำหรับงานเขียน การตลาด โค้ด การสอน และการวิเคราะห์ธุรกิจหลายร้อยแบบ ช่วยให้มือใหม่เริ่มต้นสั่งงาน AI ได้แม่นยำขึ้นทันทีโดยไม่ต้องคิดคำสั่งใหม่จากศูนย์",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "ฟรี 100% เปิดค้นหาและคัดลอกไปปรับใช้กับ ChatGPT, Gemini หรือ Claude ได้ทันที",
+      "เป็นโปรเจกต์ Open-Source ยอดนิยมที่มีชุมชนช่วยปรับปรุงคำสั่งอย่างต่อเนื่อง"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "ชุดคำสั่งส่วนใหญ่เป็นภาษาอังกฤษ ต้องแปลหรือปรับบริบทให้เข้ากับงานและภาษาไทยก่อนใช้งานจริง",
+      "บาง Prompt มีความยาวหรือเป็นแนวทั่วไป ควรเพิ่มตัวอย่างข้อมูลงานของตัวเองเข้าไปด้วย"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.7,
+    "best_for_th": "มือใหม่ใช้ AI นักการตลาด นักเขียน และคนทำงานที่อยากได้ไอเดียตั้งต้นสำหรับสั่งงาน AI",
+    "thai_support": "อินเทอร์เฟซอังกฤษ (นำไปปรับใช้กับงานภาษาไทยได้ง่าย)",
+    "value_score": 8.8,
     "source_name": "GitHub Public API",
     "source_url": "https://github.com/f/prompts.chat",
     "is_open_source": true,
     "stars": 180363,
     "hn_points": null,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
     "last_verified_at": "2026-12-20T08:06:45+07:00",
     "consecutive_failures": 0
@@ -682,246 +683,122 @@
     "url": "https://github.com/msitarzewski/agency-agents",
     "category": "automation",
     "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, fro",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables. - msitarzewski/a",
+    "pricing_note_th": "ฟรี 100% Open-Source บน GitHub",
+    "tagline_th": "ชุดแม่แบบบทบาท AI Agent แบบ Open-Source สำหรับจำลองทีมงานด้านออกแบบ โค้ด การตลาด และตรวจสอบงาน",
+    "summary_th": "รวมไฟล์นิยามบทบาทและคำสั่งการทำงานของ AI Agent หลายตำแหน่ง ช่วยให้คนทำงานคนเดียวหรือทีมเล็กนำโครงสร้างบทบาทไปใช้กับเครื่องมือ Coding/AI Agent เพื่อตรวจงานหลายมุมมองได้เป็นระบบ",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "ฟรี 100% นำโครงสร้างไปปรับเป็นภาษาไทยและประยุกต์ใช้กับงานจริงได้ทันที",
+      "ช่วยแยกบทบาทการคิด การตรวจทาน และการวางแผนให้เป็นระบบมากขึ้น"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "เป็นชุดแม่แบบข้อความ/คอนฟิก ไม่ใช่แอปแบบกดเปิดใช้งานทันที ต้องนำไปใช้คู่กับเครื่องมือ Agent อื่น",
+      "ต้นฉบับเป็นภาษาอังกฤษ ควรปรับให้ตรงบริบทลูกค้าและตลาดไทย"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.7,
+    "best_for_th": "โซโล่พรีเนอร์ นักพัฒนา และฟรีแลนซ์ที่ต้องการวางระบบทีม AI ช่วยตรวจและวางแผนงาน",
+    "thai_support": "อินเทอร์เฟซอังกฤษ (ปรับคำสั่งเป็นภาษาไทยได้)",
+    "value_score": 8.4,
     "source_name": "GitHub Public API",
     "source_url": "https://github.com/msitarzewski/agency-agents",
     "is_open_source": true,
     "stars": 176895,
     "hn_points": null,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
     "last_verified_at": "2026-12-20T08:06:45+07:00",
     "consecutive_failures": 0
   },
   {
     "slug": "transformers",
-    "name": "Transformers",
+    "name": "Hugging Face Transformers",
     "url": "https://huggingface.co/docs/transformers/index",
     "category": "coding",
     "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก GitHub Public API: We’re on a journey to advance and democratize artificial intelligence through open source and o",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (GitHub Public API) รายละเอียดต้นทาง: We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+    "pricing_note_th": "ฟรี 100% Open-Source (Apache 2.0) ใช้ได้ทั้งงานวิจัยและเชิงพาณิชย์",
+    "tagline_th": "ไลบรารีมาตรฐานโลกสำหรับรันและปรับแต่งโมเดล AI ด้านข้อความ ภาพ และเสียงด้วย Python",
+    "summary_th": "เป็นแกนหลักของวงการ Open-Source AI ช่วยให้นักพัฒนาโหลดโมเดลฟรีนับแสนตัวจาก Hugging Face (รวมถึงโมเดลภาษาไทยอย่าง Typhoon, SeaLLM, Qwen, Gemma) มารันบนเครื่องหรือเซิร์ฟเวอร์ตัวเองได้สะดวก",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (GitHub Public API)",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+      "ฟรี Open-Source และรองรับโมเดลภาษาไทย/หลายภาษาจำนวนมาก",
+      "มีเอกสารคู่มือและชุมชนนักพัฒนาที่ใหญ่ที่สุดในสาย Machine Learning"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "เหมาะสำหรับนักพัฒนาที่เขียน Python เป็น ไม่ใช่แอปสำเร็จรูปสำหรับผู้ใช้ทั่วไป",
+      "การรันโมเดลขนาดใหญ่ต้องใช้การ์ดจอ (GPU) ที่มีหน่วยความจำเพียงพอ"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.7,
+    "best_for_th": "โปรแกรมเมอร์ นักวิทยาศาสตร์ข้อมูล และทีมที่ต้องการสร้างระบบ AI ของตัวเองแบบไม่ผูกขาด",
+    "thai_support": "ดีมาก (รองรับโมเดลภาษาไทยหลากหลายตระกูล)",
+    "value_score": 9.2,
     "source_name": "GitHub Public API",
     "source_url": "https://github.com/huggingface/transformers",
     "is_open_source": true,
     "stars": 170013,
     "hn_points": null,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:37+07:00",
-    "last_verified_at": "2026-12-20T12:02:15+07:00",
+    "last_verified_at": "2026-12-19T22:41:40+07:00",
     "consecutive_failures": 0
   },
   {
     "slug": "dotplane",
     "name": "Dotplane",
     "url": "https://dotplane.ai/app",
-    "category": "research",
+    "category": "coding",
     "pricing_tier": "freemium",
-    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Fast desktop database browser for SQLite, PostgreSQL, MySQL, MariaDB and Qdrant. Run SQL, inspe",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Fast desktop database browser for SQLite, PostgreSQL, MySQL, MariaDB and Qdrant. Run SQL, inspect live iOS Simulator SQLite, and analyze data in one workspace.",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและรายละเอียดรุ่นล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือจัดการฐานข้อมูล SQL บนเดสก์ท็อปที่มาพร้อมตัวช่วยวิเคราะห์ข้อมูลและ AI ในตัว",
+    "summary_th": "ช่วยให้คนทำงานข้อมูลและนักพัฒนาเปิดดูตาราง SQL เขียนคิวรี และสรุปแนวโน้มข้อมูลได้รวดเร็วในหน้าจอเดียว เหมาะกับการวิเคราะห์ยอดขายหรือฐานข้อมูลธุรกิจ",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+      "ทำงานเร็วแบบแอปเดสก์ท็อป และช่วยวิเคราะห์ข้อมูลจากตาราง SQL ได้สะดวก",
+      "ลดเวลาการเขียนคำสั่ง SQL ซับซ้อนสำหรับงานรายงานธุรกิจ"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "เป็นเครื่องมือเฉพาะทางสายฐานข้อมูล ไม่เหมาะกับคนที่ไม่เคยใช้งาน SQL หรือฐานข้อมูลเลย",
+      "ควรตรวจสอบนโยบายการส่งข้อมูล schema/คิวรีไปยัง AI ก่อนเชื่อมต่อฐานข้อมูลความลับ"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.0,
+    "best_for_th": "นักวิเคราะห์ข้อมูล โปรแกรมเมอร์ และทีมธุรกิจที่มีฐานข้อมูล SQL",
+    "thai_support": "อินเทอร์เฟซอังกฤษ (คิวรีข้อมูลภาษาไทยได้)",
+    "value_score": 8.3,
     "source_name": "Hacker News (Show HN)",
     "source_url": "https://news.ycombinator.com/item?id=50944071",
     "is_open_source": false,
     "stars": null,
     "hn_points": 15,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:06:23+07:00",
-    "last_verified_at": "2026-12-20T12:02:17+07:00",
+    "last_verified_at": "2026-12-19T22:45:07+07:00",
     "consecutive_failures": 0
   },
   {
-    "slug": "whiteboard-yc-w26",
+    "slug": "whiteboard",
     "name": "Whiteboard",
     "url": "https://whiteboard.build/",
     "category": "coding",
     "pricing_tier": "freemium",
-    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Whiteboard turns pull requests into visual, interactive RFCs. Start with the architecture, then",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Whiteboard turns pull requests into visual, interactive RFCs. Start with the architecture, then click any diagram to zoom down to the diff.",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาสำหรับทีมล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือแปลง Pull Request และความเปลี่ยนแปลงของโค้ดให้เป็นแผนภาพเข้าใจง่ายสำหรับทีมพัฒนา",
+    "summary_th": "ช่วยลดเวลาการนั่งไล่อ่านโค้ดที่แก้หลายไฟล์พร้อมกัน โดยสรุปความสัมพันธ์ของโค้ดและสถาปัตยกรรมเป็นภาพ ช่วยให้การรีวิวโค้ดและการอธิบายงานในทีมทำได้เร็วขึ้น",
     "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+      "ช่วยเห็นภาพรวมของการแก้โค้ดได้เร็วกว่าการไล่ดู diff ทีละบรรทัด",
+      "มีประโยชน์มากสำหรับทีมที่มีนักพัฒนาหลายคนหรือรับคนใหม่เข้าโปรเจกต์"
     ],
     "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+      "เจาะจงสำหรับทีมพัฒนาซอฟต์แวร์ที่ใช้ Git/Pull Request เท่านั้น",
+      "ต้องตรวจสอบสิทธิ์การเข้าถึง Repository ก่อนเชื่อมต่อกับโค้ดส่วนตัวของบริษัท"
     ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.0,
+    "best_for_th": "โปรแกรมเมอร์ Tech Lead และทีมพัฒนาซอฟต์แวร์",
+    "thai_support": "อินเทอร์เฟซอังกฤษ",
+    "value_score": 8.2,
     "source_name": "Hacker News (Show HN)",
     "source_url": "https://news.ycombinator.com/item?id=50941287",
     "is_open_source": false,
     "stars": null,
     "hn_points": 62,
     "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
+    "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:06:23+07:00",
-    "last_verified_at": "2026-12-20T12:02:17+07:00",
-    "consecutive_failures": 0
-  },
-  {
-    "slug": "no-slop-ui",
-    "name": "No Slop UI",
-    "url": "https://no-slop-ui.dev/",
-    "category": "design",
-    "pricing_tier": "freemium",
-    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the be",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the before and after slider or borrow a prompt for your own app.",
-    "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
-    ],
-    "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
-    ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.4,
-    "source_name": "Hacker News (Show HN)",
-    "source_url": "https://news.ycombinator.com/item?id=50865101",
-    "is_open_source": false,
-    "stars": null,
-    "hn_points": 221,
-    "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
-    "added_at": "2026-12-19T22:11:57+07:00",
-    "last_verified_at": "2026-12-20T07:34:42+07:00",
-    "consecutive_failures": 0
-  },
-  {
-    "slug": "grad",
-    "name": "Grad",
-    "url": "https://github.com/gradiated/grad",
-    "category": "coding",
-    "pricing_tier": "opensource",
-    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Open-source post-training stack for developers. Train, evaluate and ship task-specific models. ",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Open-source post-training stack for developers. Train, evaluate and ship task-specific models. - Gradiated/grad",
-    "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
-    ],
-    "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
-    ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.4,
-    "source_name": "Hacker News (Show HN)",
-    "source_url": "https://news.ycombinator.com/item?id=50893397",
-    "is_open_source": true,
-    "stars": null,
-    "hn_points": 231,
-    "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
-    "added_at": "2026-12-19T22:25:02+07:00",
-    "last_verified_at": "2026-12-20T12:02:17+07:00",
-    "consecutive_failures": 0
-  },
-  {
-    "slug": "pomar",
-    "name": "Pomar",
-    "url": "https://bbodi.github.io/pomarlang/",
-    "category": "coding",
-    "pricing_tier": "freemium",
-    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build takes about 48 ms and 48 MB of RAM, and Pomar marks every mutation, allocation and hand-over at the call site.",
-    "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
-    ],
-    "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
-    ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.0,
-    "source_name": "Hacker News (Show HN)",
-    "source_url": "https://news.ycombinator.com/item?id=50891170",
-    "is_open_source": false,
-    "stars": null,
-    "hn_points": 68,
-    "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
-    "added_at": "2026-12-19T22:25:02+07:00",
     "last_verified_at": "2026-12-19T22:45:07+07:00",
-    "consecutive_failures": 0
-  },
-  {
-    "slug": "ai-era",
-    "name": "AI Era",
-    "url": "https://eraofai.org/",
-    "category": "research",
-    "pricing_tier": "freemium",
-    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
-    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field",
-    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: An open timeline of how artificial intelligence developed since 1700 and what it changed, field by field. Every event cites its sources.",
-    "pros_th": [
-      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
-      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
-    ],
-    "cons_th": [
-      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
-      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
-    ],
-    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
-    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
-    "value_score": 8.4,
-    "source_name": "Hacker News (Show HN)",
-    "source_url": "https://news.ycombinator.com/item?id=50861666",
-    "is_open_source": false,
-    "stars": null,
-    "hn_points": 102,
-    "verified_status": "verified",
-    "enriched_by": "rule-based-zero-cost",
-    "added_at": "2026-12-19T22:34:23+07:00",
-    "last_verified_at": "2026-12-20T08:06:37+07:00",
     "consecutive_failures": 0
   }
 ]
