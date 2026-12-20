@@ -1,13 +1,20 @@
 {
-  "last_published_date": "",
-  "last_content_hash": "b517034805a0f288",
-  "last_published_at": "2026-12-20T13:13:29+07:00",
+  "last_published_date": "2026-12-20",
+  "last_content_hash": "28d749fa2f38d095",
+  "last_published_at": "2026-12-20T13:43:44+07:00",
   "history": [
     {
       "date": "2026-12-20",
       "hash": "b517034805a0f288",
       "logs": [
         "เผยแพร่โพสต์ + คอมเมนต์แรกลิงก์บน Facebook Page 'THAI AI HUB' อัตโนมัติสำเร็จ (post_id=1575348138992452_122101955871588921)"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "hash": "28d749fa2f38d095",
+      "logs": [
+        "เผยแพร่โพสต์ภาพ + คอมเมนต์แรกลิงก์บน Facebook Page 'THAI AI HUB' อัตโนมัติสำเร็จ (post_id=1575348138992452_122101972953588921)"
       ]
     }
   ]
