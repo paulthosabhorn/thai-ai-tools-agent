@@ -190,20 +190,22 @@ def build_xlsx_bytes(sheets: list[tuple[str, list[list[Any]], list[float]]]) -> 
 
 def build_ecommerce_profit_xlsx() -> bytes:
     """Native multi-sheet Thai E-Commerce Profit + SME Cashflow Excel workbook with live formulas."""
-    # Sheet 1: Per-SKU Profit Calculator (Shopee / Lazada / TikTok Shop)
+    # Sheet 1: Per-SKU Profit Calculator (Shopee / Lazada / TikTok Shop with automatic +30% Marketplace Markup)
     s1_rows: list[list[Any]] = [
-        [CellSpec("ThaiAIHub — ตารางคำนวณกำไรสุทธิร้านค้าออนไลน์ (Shopee / Lazada / TikTok Shop)", style=1)],
-        [CellSpec("วิธีใช้: แก้ตัวเลขเฉพาะคอลัมน์ B–I ระบบจะคำนวณค่าธรรมเนียม, VAT 7% บนค่าธรรมเนียม, กำไรสุทธิ และ %Margin ให้อัตโนมัติ", style=0)],
+        [CellSpec("ThaiAIHub — ตารางคำนวณกำไรสุทธิร้านค้าออนไลน์ (Shopee / Lazada / TikTok Shop — บวกเพิ่ม +30% อัตโนมัติ)", style=1)],
+        [CellSpec("วิธีใช้: กรอกราคาขายปกติ (คอลัมน์ C) ระบบจะคำนวณราคาขายแพลตฟอร์ม (+30%) ในคอลัมน์ D, ค่าธรรมเนียม+Affiliate+VAT7%, กำไรสุทธิ และ %Margin ให้อัตโนมัติ", style=0)],
         [],
         [
             CellSpec("ชื่อสินค้า (SKU)", style=2),
             CellSpec("แพลตฟอร์ม", style=2),
-            CellSpec("ราคาขาย (฿)", style=2),
+            CellSpec("ราคาขายปกติ (฿)", style=2),
+            CellSpec("ราคาขายแพลตฟอร์ม +30% (฿)", style=2),
             CellSpec("ต้นทุนสินค้า (฿)", style=2),
             CellSpec("ค่าแพ็ก/ส่งร้านออก (฿)", style=2),
-            CellSpec("ค่าคอม GP (%)", style=2),
-            CellSpec("ค่าธุรกรรม (%)", style=2),
+            CellSpec("GP (%)", style=2),
+            CellSpec("ธุรกรรม (%)", style=2),
             CellSpec("ส่งฟรี/โค้ด (%)", style=2),
+            CellSpec("Affiliate/แคมเปญ (%)", style=2),
             CellSpec("ค่าแอด/ออเดอร์ (฿)", style=2),
             CellSpec("รวมค่าธรรมเนียม+VAT7% (฿)", style=2),
             CellSpec("กำไรสุทธิ (฿)", style=2),
@@ -213,36 +215,39 @@ def build_ecommerce_profit_xlsx() -> bytes:
     ]
 
     sample_skus = [
-        ("เสื้อยืด Oversize คอตตอน 100%", "Shopee", 299.0, 115.0, 12.0, 6.42, 3.21, 5.35, 25.0),
-        ("เสื้อยืด Oversize คอตตอน 100%", "Lazada", 299.0, 115.0, 12.0, 5.35, 3.21, 5.00, 25.0),
-        ("เสื้อยืด Oversize คอตตอน 100%", "TikTok Shop", 299.0, 115.0, 12.0, 5.35, 3.21, 4.28, 30.0),
-        ("กระเป๋าผ้าแคนวาสใส่โน้ตบุ๊ก", "Shopee", 450.0, 180.0, 18.0, 6.42, 3.21, 5.35, 40.0),
-        ("แท่นวางโน้ตบุ๊กอลูมิเนียมพับได้", "TikTok Shop", 389.0, 165.0, 15.0, 5.35, 3.21, 4.28, 35.0),
-        ("สินค้าตัวอย่าง (แก้ตัวเลขได้)", "Shopee", 199.0, 110.0, 15.0, 6.42, 3.21, 5.35, 35.0),
+        ("เสื้อยืด Oversize คอตตอน 100%", "Shopee", 299.0, 115.0, 12.0, 7.49, 3.21, 6.42, 5.00, 25.0),
+        ("เสื้อยืด Oversize คอตตอน 100%", "Lazada", 299.0, 115.0, 12.0, 6.42, 3.21, 6.00, 5.00, 25.0),
+        ("เสื้อยืด Oversize คอตตอน 100%", "TikTok Shop", 299.0, 115.0, 12.0, 6.42, 3.21, 5.35, 10.00, 30.0),
+        ("กระเป๋าผ้าแคนวาสใส่โน้ตบุ๊ก", "Shopee", 450.0, 180.0, 18.0, 7.49, 3.21, 6.42, 5.00, 40.0),
+        ("แท่นวางโน้ตบุ๊กอลูมิเนียมพับได้", "TikTok Shop", 389.0, 165.0, 15.0, 6.42, 3.21, 5.35, 10.00, 35.0),
+        ("สินค้าตัวอย่าง (แก้ตัวเลขได้)", "Shopee", 199.0, 110.0, 15.0, 7.49, 3.21, 6.42, 5.00, 35.0),
     ]
 
-    for offset, (sku, plat, price, cost, pack, gp, tx, prog, ads) in enumerate(sample_skus):
+    for offset, (sku, plat, base_price, cost, pack, gp, tx, prog, aff, ads) in enumerate(sample_skus):
         r = 5 + offset
-        raw_fees = price * (gp + tx + prog) / 100.0
+        plat_price = round(base_price * 1.30, 0)
+        raw_fees = plat_price * (gp + tx + prog + aff) / 100.0
         fees_with_vat = round(raw_fees * 1.07, 2)
-        net_profit = round(price - cost - pack - ads - fees_with_vat, 2)
-        margin = round(net_profit / price, 4) if price else 0.0
+        net_profit = round(plat_price - cost - pack - ads - fees_with_vat, 2)
+        margin = round(net_profit / plat_price, 4) if plat_price else 0.0
         status = "กำไรดี" if margin >= 0.2 else ("กำไรบาง" if net_profit > 0 else "ขาดทุน!")
         s1_rows.append(
             [
                 CellSpec(sku, style=0),
                 CellSpec(plat, style=0),
-                CellSpec(price, style=3),
+                CellSpec(base_price, style=3),
+                CellSpec(value=plat_price, formula=f"ROUND(C{r}*1.3,0)", style=5),
                 CellSpec(cost, style=3),
                 CellSpec(pack, style=3),
                 CellSpec(gp, style=3),
                 CellSpec(tx, style=3),
                 CellSpec(prog, style=3),
+                CellSpec(aff, style=3),
                 CellSpec(ads, style=3),
-                CellSpec(value=fees_with_vat, formula=f"ROUND((C{r}*(F{r}+G{r}+H{r})/100)*1.07,2)", style=3),
-                CellSpec(value=net_profit, formula=f"ROUND(C{r}-D{r}-E{r}-I{r}-J{r},2)", style=5),
-                CellSpec(value=margin, formula=f"IF(C{r}>0,K{r}/C{r},0)", style=4),
-                CellSpec(value=status, formula=f'IF(K{r}<=0,"ขาดทุน!",IF(L{r}>=0.2,"กำไรดี","กำไรบาง"))', style=6),
+                CellSpec(value=fees_with_vat, formula=f"ROUND((D{r}*(G{r}+H{r}+I{r}+J{r})/100)*1.07,2)", style=3),
+                CellSpec(value=net_profit, formula=f"ROUND(D{r}-E{r}-F{r}-K{r}-L{r},2)", style=5),
+                CellSpec(value=margin, formula=f"IF(D{r}>0,M{r}/D{r},0)", style=4),
+                CellSpec(value=status, formula=f'IF(M{r}<=0,"ขาดทุน!",IF(N{r}>=0.2,"กำไรดี","กำไรบาง"))', style=6),
             ]
         )
 
@@ -253,15 +258,17 @@ def build_ecommerce_profit_xlsx() -> bytes:
             CellSpec("สรุปรวมทุก SKU ตัวอย่าง", style=6),
             CellSpec("", style=6),
             CellSpec(value=round(sum(x[2] for x in sample_skus), 2), formula=f"SUM(C5:C{last_r})", style=5),
-            CellSpec(value=round(sum(x[3] for x in sample_skus), 2), formula=f"SUM(D5:D{last_r})", style=5),
-            CellSpec(value=round(sum(x[4] for x in sample_skus), 2), formula=f"SUM(E5:E{last_r})", style=5),
+            CellSpec(value=round(sum(round(x[2] * 1.3, 0) for x in sample_skus), 2), formula=f"SUM(D5:D{last_r})", style=5),
+            CellSpec(value=round(sum(x[3] for x in sample_skus), 2), formula=f"SUM(E5:E{last_r})", style=5),
+            CellSpec(value=round(sum(x[4] for x in sample_skus), 2), formula=f"SUM(F5:F{last_r})", style=5),
             CellSpec("", style=6),
             CellSpec("", style=6),
             CellSpec("", style=6),
-            CellSpec(value=round(sum(x[8] for x in sample_skus), 2), formula=f"SUM(I5:I{last_r})", style=5),
-            CellSpec(value=0.0, formula=f"SUM(J5:J{last_r})", style=5),
-            CellSpec(value=0.0, formula=f"SUM(K5:K{last_r})", style=7),
-            CellSpec(value=0.0, formula=f"IF(C{tot_r}>0,K{tot_r}/C{tot_r},0)", style=4),
+            CellSpec("", style=6),
+            CellSpec(value=round(sum(x[9] for x in sample_skus), 2), formula=f"SUM(K5:K{last_r})", style=5),
+            CellSpec(value=0.0, formula=f"SUM(L5:L{last_r})", style=5),
+            CellSpec(value=0.0, formula=f"SUM(M5:M{last_r})", style=7),
+            CellSpec(value=0.0, formula=f"IF(D{tot_r}>0,M{tot_r}/D{tot_r},0)", style=4),
             CellSpec("", style=6),
         ]
     )
@@ -354,16 +361,16 @@ def build_ecommerce_profit_xlsx() -> bytes:
         [CellSpec("ตารางอ้างอิงอัตราค่าธรรมเนียมโดยประมาณ (อัปเดตได้ตามประกาศแพลตฟอร์ม)", style=1)],
         [],
         [CellSpec("แพลตฟอร์ม", style=2), CellSpec("ค่าคอม GP โดยประมาณ (%)", style=2), CellSpec("ค่าธุรกรรมชำระเงิน (%)", style=2), CellSpec("โปรแกรมส่งฟรี/โค้ด (%)", style=2), CellSpec("ข้อควรระวัง", style=2)],
-        [CellSpec("Shopee"), CellSpec("4.28% - 9.63%"), CellSpec("3.21%"), CellSpec("4.28% - 5.35%"), CellSpec("ค่าธรรมเนียมบางรายการอาจยังไม่รวม VAT 7% ตรวจสอบใน Seller Centre")],
-        [CellSpec("Lazada"), CellSpec("4.28% - 8.56%"), CellSpec("3.21%"), CellSpec("4.00% - 6.00%"), CellSpec("ตรวจหมวดสินค้าและโปรแกรมส่งฟรีพิเศษก่อนตั้งราคาขาย")],
-        [CellSpec("TikTok Shop"), CellSpec("4.28% - 7.49%"), CellSpec("3.21%"), CellSpec("3.21% - 5.35%"), CellSpec("อย่าลืมบวกค่าคอมมิชชันนายหน้า Affiliate (5%-15%) ถ้าเปิดตะกร้าให้ครีเอเตอร์")],
+        [CellSpec("Shopee"), CellSpec("5.35% - 10.70%"), CellSpec("3.21%"), CellSpec("5.35% - 7.49%"), CellSpec("ควรบวกราคาขายเพิ่มจากราคาปกติอย่างน้อย +30% เพื่อรองรับ GP + ส่งฟรี + แคมเปญ + ค่าแอด + VAT 7%")],
+        [CellSpec("Lazada"), CellSpec("5.35% - 9.63%"), CellSpec("3.21%"), CellSpec("5.00% - 6.42%"), CellSpec("ควรบวกราคาขายเพิ่ม +30% และตรวจสอบค่าส่งฟรี/แคมเปญใน Seller Center ก่อนจัดโปร")],
+        [CellSpec("TikTok Shop"), CellSpec("5.35% - 8.56%"), CellSpec("3.21%"), CellSpec("4.28% - 6.42%"), CellSpec("ควรบวกราคาขายเพิ่ม +30% เพราะมักมีค่าคอมนายหน้า Affiliate ครีเอเตอร์เพิ่มอีก 5%-15%")],
         [],
         [CellSpec("เปิดใช้งานเว็บเครื่องมือคำนวณออนไลน์ฟรีตลอดชีพที่: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools-app/profit-calculator.html", style=6)],
     ]
 
     return build_xlsx_bytes(
         [
-            ("คำนวณกำไรต่อชิ้น", s1_rows, [28, 13, 13, 14, 16, 13, 13, 13, 15, 21, 15, 13, 12]),
+            ("คำนวณกำไรต่อชิ้น", s1_rows, [28, 13, 14, 21, 14, 16, 10, 11, 13, 16, 15, 21, 15, 13, 12]),
             ("รายรับ-รายจ่ายรายเดือน", s2_rows, [13, 16, 30, 18, 15, 22, 3, 28, 18]),
             ("อ้างอิงค่าธรรมเนียม", s3_rows, [16, 22, 20, 20, 48]),
         ]

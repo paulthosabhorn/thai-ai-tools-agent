@@ -459,22 +459,22 @@ def render_web_tools(
     profit_js = THAI_BAHT_TEXT_JS + r"""
 (() => {
   const PRESETS = {
-    shopee: { name: "Shopee", gp: 6.42, tx: 3.21, prog: 5.35, vatOnFee: true },
-    lazada: { name: "Lazada", gp: 5.35, tx: 3.21, prog: 5.00, vatOnFee: true },
-    tiktok: { name: "TikTok Shop", gp: 5.35, tx: 3.21, prog: 4.28, vatOnFee: true },
-    custom: { name: "กำหนดเอง", gp: 0, tx: 0, prog: 0, vatOnFee: false },
+    shopee: { name: "Shopee", gp: 7.49, tx: 3.21, prog: 6.42, aff: 5.00, vatOnFee: true },
+    lazada: { name: "Lazada", gp: 6.42, tx: 3.21, prog: 6.00, aff: 5.00, vatOnFee: true },
+    tiktok: { name: "TikTok Shop", gp: 6.42, tx: 3.21, prog: 5.35, aff: 10.00, vatOnFee: true },
+    custom: { name: "กำหนดเอง", gp: 0, tx: 0, prog: 0, aff: 0, vatOnFee: false },
   };
   const $ = (id) => document.getElementById(id);
   const form = $("profit-form");
   if (!form) return;
 
-  function calcFor(price, cost, pack, ship, ads, gp, tx, prog, vatOnFee) {
-    const rawFee = price * (gp + tx + prog) / 100;
+  function calcFor(price, cost, pack, ship, ads, gp, tx, prog, aff, vatOnFee) {
+    const rawFee = price * (gp + tx + prog + aff) / 100;
     const feeTotal = vatOnFee ? rawFee * 1.07 : rawFee;
     const totalCost = cost + pack + ship + ads + feeTotal;
     const profit = price - totalCost;
     const margin = price > 0 ? (profit / price) * 100 : 0;
-    const feeRate = ((gp + tx + prog) / 100) * (vatOnFee ? 1.07 : 1);
+    const feeRate = ((gp + tx + prog + aff) / 100) * (vatOnFee ? 1.07 : 1);
     const fixedCost = cost + pack + ship + ads;
     const breakEven = feeRate < 0.99 ? fixedCost / (1 - feeRate) : 0;
     const targetMargin = Math.min(80, Math.max(0, parseMoney($("target-margin").value))) / 100;
@@ -489,7 +489,13 @@ def render_web_tools(
   let latestRows = [];
 
   function render() {
-    const price = parseMoney($("sell-price").value);
+    const basePrice = parseMoney($("base-price").value);
+    const autoMarkup = $("auto-markup-30").checked;
+    const sellInput = $("sell-price");
+    if (autoMarkup) {
+      sellInput.value = String(Math.ceil(basePrice * 1.3));
+    }
+    const price = parseMoney(sellInput.value);
     const cost = parseMoney($("unit-cost").value);
     const pack = parseMoney($("pack-cost").value);
     const ship = parseMoney($("ship-cost").value);
@@ -497,25 +503,27 @@ def render_web_tools(
     const gp = parseMoney($("gp-pct").value);
     const tx = parseMoney($("tx-pct").value);
     const prog = parseMoney($("prog-pct").value);
+    const aff = parseMoney($("aff-pct").value);
     const vatOnFee = $("vat-on-fee").checked;
 
-    const r = calcFor(price, cost, pack, ship, ads, gp, tx, prog, vatOnFee);
+    const r = calcFor(price, cost, pack, ship, ads, gp, tx, prog, aff, vatOnFee);
     const hero = $("kpi-hero");
     hero.classList.remove("is-loss", "is-warn");
     let badge = "✅ กำไรแข็งแรง";
     if (r.profit <= 0) {
       hero.classList.add("is-loss");
-      badge = "❌ ขาดทุน! ควรปรับราคาขายหรือลดต้นทุน";
+      badge = "❌ ขาดทุน! ควรบวกเพิ่มอย่างน้อย +30% หรือลดต้นทุน";
     } else if (r.margin < 15) {
       hero.classList.add("is-warn");
-      badge = "⚠️ กำไรค่อนข้างบาง (< 15%) ระวังค่าแอดบานปลาย";
+      badge = "⚠️ กำไรค่อนข้างบาง (< 15%) ระวังค่าแอด/แคมเปญบานปลาย";
     }
 
+    const plus30Price = Math.ceil(basePrice * 1.3);
     $("res-profit").textContent = (r.profit >= 0 ? "+" : "") + fmtMoney(r.profit) + " บาท / ชิ้น";
-    $("res-margin").textContent = "อัตรากำไรสุทธิ " + r.margin.toFixed(1) + "% · " + badge;
-    $("res-fees").textContent = fmtMoney(r.feeTotal) + " ฿";
+    $("res-margin").textContent = "อัตรากำไรสุทธิ " + r.margin.toFixed(1) + "% (ราคาขายบนแพลตฟอร์ม " + fmtMoney(price) + "฿) · " + badge;
+    $("res-fees").textContent = fmtMoney(r.feeTotal) + " ฿ (" + (price > 0 ? ((r.feeTotal / price) * 100).toFixed(1) : "0.0") + "%)";
     $("res-breakeven").textContent = fmtMoney(r.breakEven) + " ฿";
-    $("res-suggested").textContent = r.suggestedPrice > 0 ? fmtMoney(r.suggestedPrice) + " ฿" : "Margin เป้าหมายสูงเกินไป";
+    $("res-suggested").textContent = fmtMoney(plus30Price) + " ฿ (ตามเป้า " + (r.suggestedPrice > 0 ? fmtMoney(r.suggestedPrice) + "฿" : "-") + ")";
     $("res-roas").textContent = r.minRoas > 0 ? r.minRoas.toFixed(2) + "x (Max CPA " + fmtMoney(r.maxCpa) + "฿)" : "-";
 
     const tbody = $("compare-tbody");
@@ -523,7 +531,7 @@ def render_web_tools(
     latestRows = [];
     ["shopee", "lazada", "tiktok"].forEach((key) => {
       const p = PRESETS[key];
-      const cr = calcFor(price, cost, pack, ship, ads, p.gp, p.tx, p.prog, p.vatOnFee);
+      const cr = calcFor(price, cost, pack, ship, ads, p.gp, p.tx, p.prog, p.aff, p.vatOnFee);
       latestRows.push([p.name, price, cost + pack + ship + ads, cr.feeTotal, cr.profit, cr.margin]);
       const tr = document.createElement("tr");
       const cells = [
@@ -546,8 +554,9 @@ def render_web_tools(
 
     latestSummary = [
       "📊 สรุปคำนวณกำไรสินค้า (ThaiAIHub)",
-      "• ราคาขาย: " + fmtMoney(price) + " บาท | ต้นทุนรวม: " + fmtMoney(cost + pack + ship + ads) + " บาท",
-      "• ค่าธรรมเนียมแพลตฟอร์ม" + (vatOnFee ? " (+VAT 7%)" : "") + ": " + fmtMoney(r.feeTotal) + " บาท",
+      "• ราคาขายปกติ: " + fmtMoney(basePrice) + " บาท → ราคาขายแพลตฟอร์ม (+30%): " + fmtMoney(price) + " บาท",
+      "• ต้นทุน+แพ็ก+ส่ง+แอด: " + fmtMoney(cost + pack + ship + ads) + " บาท",
+      "• ค่าธรรมเนียม+Affiliate" + (vatOnFee ? " (+VAT 7%)" : "") + ": " + fmtMoney(r.feeTotal) + " บาท",
       "• กำไรสุทธิ: " + fmtMoney(r.profit) + " บาท (" + r.margin.toFixed(1) + "%)",
       "• ราคาจุดคุ้มทุน: " + fmtMoney(r.breakEven) + " บาท | ROAS ขั้นต่ำ: " + (r.minRoas > 0 ? r.minRoas.toFixed(2) + "x" : "-"),
       "คำนวณฟรีที่: " + location.href,
@@ -562,10 +571,18 @@ def render_web_tools(
         $("gp-pct").value = String(p.gp);
         $("tx-pct").value = String(p.tx);
         $("prog-pct").value = String(p.prog);
+        $("aff-pct").value = String(p.aff);
         $("vat-on-fee").checked = p.vatOnFee;
       }
       render();
     });
+  });
+
+  $("sell-price").addEventListener("input", () => {
+    if ($("auto-markup-30").checked) {
+      $("auto-markup-30").checked = false;
+    }
+    render();
   });
 
   form.addEventListener("input", render);
@@ -633,9 +650,22 @@ def render_web_tools(
 
         <div class="field-grid">
           <div class="field">
-            <label for="sell-price">ราคาขายหน้าร้าน (บาท)</label>
-            <input type="text" id="sell-price" name="sell_price" inputmode="decimal" value="299" enterkeyhint="next">
+            <label for="base-price">ราคาขายปกติ / ขายตรงหน้าร้าน (บาท)</label>
+            <input type="text" id="base-price" name="base_price" inputmode="decimal" value="299" enterkeyhint="next">
           </div>
+          <div class="field">
+            <label for="sell-price">ราคาขายบน Shopee / Lazada / TikTok (บาท)</label>
+            <input type="text" id="sell-price" name="sell_price" inputmode="decimal" value="389" enterkeyhint="next">
+          </div>
+        </div>
+        <div style="margin:8px 0 14px">
+          <label class="check-opt">
+            <input type="checkbox" id="auto-markup-30" checked>
+            <strong>บวกเพิ่ม +30% จากราคาขายปกติอัตโนมัติ</strong> (เพื่อรองรับค่า GP + ส่งฟรี + Affiliate + VAT + ค่าแอดใน Shopee / Lazada / TikTok)
+          </label>
+        </div>
+
+        <div class="field-grid">
           <div class="field">
             <label for="unit-cost">ต้นทุนสินค้าต่อชิ้น (บาท)</label>
             <input type="text" id="unit-cost" name="unit_cost" inputmode="decimal" value="115" enterkeyhint="next">
@@ -649,8 +679,12 @@ def render_web_tools(
             <input type="text" id="ship-cost" name="ship_cost" inputmode="decimal" value="0" enterkeyhint="next">
           </div>
           <div class="field">
+            <label for="ads-cost">ค่าโฆษณาเฉลี่ยต่อออเดอร์ (บาท)</label>
+            <input type="text" id="ads-cost" name="ads_cost" inputmode="decimal" value="25" enterkeyhint="next">
+          </div>
+          <div class="field">
             <label for="gp-pct">ค่าคอมมิชชันขาย GP (%)</label>
-            <input type="text" id="gp-pct" name="gp_pct" inputmode="decimal" value="6.42" enterkeyhint="next">
+            <input type="text" id="gp-pct" name="gp_pct" inputmode="decimal" value="7.49" enterkeyhint="next">
           </div>
           <div class="field">
             <label for="tx-pct">ค่าธรรมเนียมธุรกรรม/ชำระเงิน (%)</label>
@@ -658,11 +692,11 @@ def render_web_tools(
           </div>
           <div class="field">
             <label for="prog-pct">โปรแกรมส่งฟรี / โค้ดส่วนลด (%)</label>
-            <input type="text" id="prog-pct" name="prog_pct" inputmode="decimal" value="5.35" enterkeyhint="next">
+            <input type="text" id="prog-pct" name="prog_pct" inputmode="decimal" value="6.42" enterkeyhint="next">
           </div>
           <div class="field">
-            <label for="ads-cost">ค่าโฆษณาเฉลี่ยต่อออเดอร์ (บาท)</label>
-            <input type="text" id="ads-cost" name="ads_cost" inputmode="decimal" value="25" enterkeyhint="next">
+            <label for="aff-pct">ค่าคอมนายหน้า Affiliate / แคมเปญ (%)</label>
+            <input type="text" id="aff-pct" name="aff_pct" inputmode="decimal" value="5.00" enterkeyhint="next">
           </div>
           <div class="field">
             <label for="target-margin">กำไรเป้าหมายที่ต้องการ (%)</label>
@@ -695,7 +729,7 @@ def render_web_tools(
             <div id="res-breakeven" class="k-val">0.00 ฿</div>
           </div>
           <div class="kpi-mini">
-            <div class="k-lbl">ราคาขายแนะนำตาม Margin เป้าหมาย</div>
+            <div class="k-lbl">ราคาแนะนำบนแพลตฟอร์ม (+30% จากราคาปกติ)</div>
             <div id="res-suggested" class="k-val">0.00 ฿</div>
           </div>
           <div class="kpi-mini">
