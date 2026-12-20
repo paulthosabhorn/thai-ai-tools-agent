@@ -143,8 +143,16 @@ def _call_openrouter(prompt: str, model: str, api_key: str, timeout: int = 20) -
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    except urllib.error.HTTPError as exc:
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8", errors="replace")[:260]
+        except Exception:
+            pass
+        raise urllib.error.URLError(f"HTTP {exc.code}: {err_body}") from exc
 
     choices = data.get("choices") or []
     text = ((choices[0].get("message") or {}).get("content") or "") if choices else ""
@@ -240,8 +248,13 @@ def enrich_candidate(
     provider = str(provider_cfg.get("provider", "gemini")).lower()
     fallback_allowed = bool(provider_cfg.get("fallback_to_rule_based_when_capped", True))
 
-    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    gemini_key = re.sub(r"\s+", "", os.environ.get("GEMINI_API_KEY", ""))
+    openrouter_key = re.sub(r"\s+", "", os.environ.get("OPENROUTER_API_KEY", ""))
+    # Auto-route if an OpenRouter key (sk-or-...) was placed into GEMINI_API_KEY
+    if gemini_key.startswith("sk-or-"):
+        if not openrouter_key:
+            openrouter_key = gemini_key
+        gemini_key = ""
 
     provider_attempts: list[tuple[str, str, str, bool]] = []
     gemini_model = str(provider_cfg.get("gemini_model", "gemini-2.5-flash"))

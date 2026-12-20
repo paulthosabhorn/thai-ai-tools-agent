@@ -390,6 +390,10 @@ def verify_slip_via_openrouter_vision(
     """Zero-cost OpenRouter free vision slip inspection guarded by BudgetGuard (0 THB)."""
     api_key = re.sub(r"\s+", "", os.environ.get("OPENROUTER_API_KEY", ""))
     if not api_key:
+        gem_key = re.sub(r"\s+", "", os.environ.get("GEMINI_API_KEY", ""))
+        if gem_key.startswith("sk-or-"):
+            api_key = gem_key
+    if not api_key:
         return SlipClaim(False, "", "", 0.0, "", "", "openrouter_vision", "ยังไม่ได้ตั้งค่า OPENROUTER_API_KEY")
 
     model = str((agent_config.get("ai_provider") or {}).get("openrouter_model", "openrouter/free"))
@@ -825,8 +829,10 @@ def run_email_fulfillment(
     def verifier(img_bytes: bytes, mime: str, fname: str) -> SlipClaim:
         if mode == "bank_api" or (mode == "auto" and has_bank_api):
             return verify_slip_via_bank_api(img_bytes, mime, fname)
-        has_openrouter = bool(os.environ.get("OPENROUTER_API_KEY", "").strip())
-        has_gemini = bool(os.environ.get("GEMINI_API_KEY", "").strip())
+        raw_gem = re.sub(r"\s+", "", os.environ.get("GEMINI_API_KEY", ""))
+        raw_or = re.sub(r"\s+", "", os.environ.get("OPENROUTER_API_KEY", ""))
+        has_openrouter = bool(raw_or or raw_gem.startswith("sk-or-"))
+        has_gemini = bool(raw_gem and not raw_gem.startswith("sk-or-"))
         if has_gemini:
             try:
                 claim = verify_slip_via_gemini_vision(img_bytes, mime, agent_cfg, budget_guard)
