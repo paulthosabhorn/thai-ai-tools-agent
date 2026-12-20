@@ -35,6 +35,7 @@ jobs:
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SLIP_VERIFY_API_URL: ${{ secrets.SLIP_VERIFY_API_URL }}
           SLIP_VERIFY_API_KEY: ${{ secrets.SLIP_VERIFY_API_KEY }}
           LEDGER_SALT: ${{ secrets.LEDGER_SALT }}

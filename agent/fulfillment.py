@@ -381,6 +381,93 @@ def verify_slip_via_gemini_vision(
     )
 
 
+def verify_slip_via_openrouter_vision(
+    image_bytes: bytes,
+    image_mime: str,
+    agent_config: dict[str, Any],
+    budget_guard: BudgetGuard,
+) -> SlipClaim:
+    """Zero-cost OpenRouter free vision slip inspection guarded by BudgetGuard (0 THB)."""
+    api_key = re.sub(r"\s+", "", os.environ.get("OPENROUTER_API_KEY", ""))
+    if not api_key:
+        return SlipClaim(False, "", "", 0.0, "", "", "openrouter_vision", "ยังไม่ได้ตั้งค่า OPENROUTER_API_KEY")
+
+    model = str((agent_config.get("ai_provider") or {}).get("openrouter_model", "openrouter/free"))
+    is_free_tier = (":free" in model) or (model == "openrouter/free")
+    decision = budget_guard.can_call_ai(estimated_input_tokens=1500, estimated_output_tokens=300, is_free_tier=is_free_tier)
+    if not decision.allowed:
+        return SlipClaim(False, "", "", 0.0, "", "", "openrouter_vision", f"เกินเพดานงบประมาณ: {decision.reason}")
+
+    prompt = (
+        "ตรวจสอบภาพนี้ว่าเป็นสลิปโอนเงินของธนาคารไทย/PromptPay ที่สมบูรณ์หรือไม่ "
+        "ห้ามเดาหรือแต่งข้อมูลที่มองไม่เห็น ตอบเป็น JSON เดียวเท่านั้น (ห้ามมี markdown):\n"
+        "{\n"
+        '  "is_thai_bank_slip": true,\n'
+        '  "looks_authentic": true,\n'
+        '  "receiver_name": "ชื่อผู้รับเงินที่ปรากฏบนสลิป",\n'
+        '  "receiver_bank": "ธนาคารผู้รับหรือ PromptPay",\n'
+        '  "amount_thb": 89.0,\n'
+        '  "transaction_ref": "รหัสอ้างอิง/เลขที่รายการบนสลิป",\n'
+        '  "transfer_date_iso": "YYYY-MM-DD (ค.ศ.)",\n'
+        '  "note_th": "เหตุผลสั้น ๆ หากภาพไม่ใช่สลิปหรืออ่านไม่ได้"\n'
+        "}"
+    )
+    data_uri = f"data:{image_mime or 'image/jpeg'};base64,{base64.b64encode(image_bytes).decode('ascii')}"
+    payload = {
+        "model": model,
+        "temperature": 0.0,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt},
+                    {"type": "image_url", "image_url": {"url": data_uri}},
+                ],
+            }
+        ],
+    }
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+
+    usage = data.get("usage") or {}
+    in_tok = int(usage.get("prompt_tokens") or 1200)
+    out_tok = int(usage.get("completion_tokens") or 200)
+    budget_guard.record_usage("openrouter", model, in_tok, out_tok, is_free_tier=is_free_tier, note="slip-verify")
+
+    choices = data.get("choices") or []
+    raw_text = ((choices[0].get("message") or {}).get("content") or "") if choices else ""
+    parsed = _extract_json_object(raw_text)
+    if not parsed:
+        return SlipClaim(False, "", "", 0.0, "", "", "openrouter_vision", "ไม่สามารถอ่านข้อมูลจากภาพสลิปได้")
+
+    try:
+        amount = float(parsed.get("amount_thb") or 0.0)
+    except (TypeError, ValueError):
+        amount = 0.0
+
+    is_ok = bool(parsed.get("is_thai_bank_slip")) and bool(parsed.get("looks_authentic"))
+    return SlipClaim(
+        is_valid_slip=is_ok,
+        receiver_name=str(parsed.get("receiver_name") or "").strip(),
+        receiver_bank=str(parsed.get("receiver_bank") or "").strip(),
+        amount_thb=amount,
+        transaction_ref=str(parsed.get("transaction_ref") or "").strip(),
+        transfer_date_iso=str(parsed.get("transfer_date_iso") or "").strip(),
+        verified_by=f"openrouter_vision:{model}",
+        note_th=str(parsed.get("note_th") or "").strip(),
+    )
+
+
 def _parse_slip_date(raw_date: str) -> datetime | None:
     s = (raw_date or "").strip()
     if not s:
@@ -738,6 +825,18 @@ def run_email_fulfillment(
     def verifier(img_bytes: bytes, mime: str, fname: str) -> SlipClaim:
         if mode == "bank_api" or (mode == "auto" and has_bank_api):
             return verify_slip_via_bank_api(img_bytes, mime, fname)
+        has_openrouter = bool(os.environ.get("OPENROUTER_API_KEY", "").strip())
+        has_gemini = bool(os.environ.get("GEMINI_API_KEY", "").strip())
+        if has_gemini:
+            try:
+                claim = verify_slip_via_gemini_vision(img_bytes, mime, agent_cfg, budget_guard)
+                if claim.is_valid_slip or not has_openrouter:
+                    return claim
+            except Exception:
+                if not has_openrouter:
+                    raise
+        if has_openrouter:
+            return verify_slip_via_openrouter_vision(img_bytes, mime, agent_cfg, budget_guard)
         return verify_slip_via_gemini_vision(img_bytes, mime, agent_cfg, budget_guard)
 
     def sender(to_addr: str, subj: str, body: str, att_bytes: bytes | None, att_name: str) -> None:
