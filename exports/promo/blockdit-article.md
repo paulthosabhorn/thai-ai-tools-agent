@@ -2,26 +2,10 @@
 
 ทุกวันนี้มีเครื่องมือ AI ออกใหม่แทบทุกวัน แต่หลายตัวโฆษณาเกินจริงหรือคิดค่าบริการแพงโดยไม่จำเป็น บทความนี้คัดเฉพาะเครื่องมือที่ตรวจสอบลิงก์ทางการแล้ว โดยยึดหลัก **บอกทั้งข้อดีและข้อจำกัดตามจริง** เพื่อช่วยให้คนทำงานและเจ้าของธุรกิจไทยเลือกใช้ได้คุ้มค่าที่สุดครับ
 
-## 1. Grad (Open-Source ฟรี)
-**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Open-source post-training stack for developers. Train, evaluate and ship task-specific models. 
+## 1. AI Era (มีแพ็กเกจฟรี (Freemium))
+**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field
 
-ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Open-source post-training stack for developers. Train, evaluate and ship task-specific models. - Gradiated/grad
-
-**จุดเด่นที่ใช้งานได้จริง:**
-- ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))
-- เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้
-
-**ข้อจำกัดที่ควรรู้ก่อนใช้:**
-- สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-- อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน
-
-**เงื่อนไขราคา:** ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)
-**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/grad.html
-
-## 2. Pomar (มีแพ็กเกจฟรี (Freemium))
-**สรุปสั้น:** เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta
-
-ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build takes about 48 ms and 48 MB of RAM, and Pomar marks every mutation, allocation and hand-over at the call site.
+ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: An open timeline of how artificial intelligence developed since 1700 and what it changed, field by field. Every event cites its sources.
 
 **จุดเด่นที่ใช้งานได้จริง:**
 - ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))
@@ -32,9 +16,9 @@
 - อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน
 
 **เงื่อนไขราคา:** ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ
-**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/pomar.html
+**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ai-era.html
 
-## 3. OpenClaw (Open-Source ฟรี)
+## 2. OpenClaw (Open-Source ฟรี)
 **สรุปสั้น:** AI Agent แบบ Open-Source ที่รันบนเครื่องหรือเซิร์ฟเวอร์ส่วนตัวเพื่อช่วยทำงานอัตโนมัติ
 
 เป็นเฟรมเวิร์ก AI Agent สาย Open-Source ที่ได้รับความนิยมสูงบน GitHub ช่วยเชื่อมต่อเครื่องมือ แชต และการทำงานซ้ำซ้อนเข้าด้วยกันโดยผู้ใช้ควบคุมข้อมูลและสิทธิ์การทำงานเองได้
@@ -50,10 +34,26 @@
 **เงื่อนไขราคา:** ซอฟต์แวร์ Open-Source ติดตั้งใช้งานเองฟรี (มีค่า API เฉพาะกรณีเชื่อมต่อโมเดลคลาวด์ภายนอก)
 **ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/openclaw.html
 
+## 3. Prompts.Chat (Open-Source ฟรี)
+**สรุปสั้น:** คลังรวมชุดคำสั่ง (AI Prompts) แบบ Open-Source ขนาดใหญ่ที่ชุมชนช่วยกันคัดสรรและใช้งานได้ฟรี
+
+รวบรวมโครงสร้าง Prompt สำหรับงานเขียน การตลาด โค้ด การสอน และการวิเคราะห์ธุรกิจหลายร้อยแบบ ช่วยให้มือใหม่เริ่มต้นสั่งงาน AI ได้แม่นยำขึ้นทันทีโดยไม่ต้องคิดคำสั่งใหม่จากศูนย์
+
+**จุดเด่นที่ใช้งานได้จริง:**
+- ฟรี 100% เปิดค้นหาและคัดลอกไปปรับใช้กับ ChatGPT, Gemini หรือ Claude ได้ทันที
+- เป็นโปรเจกต์ Open-Source ยอดนิยมที่มีชุมชนช่วยปรับปรุงคำสั่งอย่างต่อเนื่อง
+
+**ข้อจำกัดที่ควรรู้ก่อนใช้:**
+- ชุดคำสั่งส่วนใหญ่เป็นภาษาอังกฤษ ต้องแปลหรือปรับบริบทให้เข้ากับงานและภาษาไทยก่อนใช้งานจริง
+- บาง Prompt มีความยาวหรือเป็นแนวทั่วไป ควรเพิ่มตัวอย่างข้อมูลงานของตัวเองเข้าไปด้วย
+
+**เงื่อนไขราคา:** ใช้งานและคัดลอกคลัง Prompt ได้ฟรี 100% แบบ Open-Source
+**ดูรายละเอียดเพิ่มเติม:** https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/prompts-chat.html
+
 ---
 
 ## สรุป: เลือกตัวไหนดี?
 หากยังไม่แน่ใจว่าจะเริ่มจากตัวไหน แนะนำให้ลองจากตัวที่มีแพ็กเกจฟรีหรือ Open-Source ก่อนเสมอ เพื่อทดสอบว่าเข้ากับงานประจำของคุณจริงหรือไม่
 
-คุณสามารถค้นหาและเปรียบเทียบเครื่องมือทั้งหมด 29 รายการ พร้อมดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่ [ThaiAIHub](https://paulthosabhorn.github.io/thai-ai-tools-agent)
+คุณสามารถค้นหาและเปรียบเทียบเครื่องมือทั้งหมด 30 รายการ พร้อมดาวน์โหลดไฟล์ตัวอย่าง CSV ฟรีได้ที่ [ThaiAIHub](https://paulthosabhorn.github.io/thai-ai-tools-agent)
 *(นโยบายความโปร่งใส: คัดเฉพาะซอฟต์แวร์ถูกกฎหมายและสุจริต 100% และติดป้ายชัดเจนหากมีลิงก์ Affiliate)*

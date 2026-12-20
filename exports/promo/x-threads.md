@@ -5,26 +5,26 @@
 
 ---
 
-2/5 **Grad** (Open-Source ฟรี)
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Open-source post-training stack for developers. Train, evaluate and ship task-specific models. 
+2/5 **AI Era** (มีแพ็กเกจฟรี (Freemium))
+• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): An open timeline of how artificial intelligence developed since 1700 and what it changed, field
 • ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/grad.html
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/ai-era.html
 
 ---
 
-3/5 **Pomar** (มีแพ็กเกจฟรี (Freemium))
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Pomar is a small systems language for native code and WebAssembly. A 50,000-line debug build ta
-• ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/pomar.html
-
----
-
-4/5 **OpenClaw** (Open-Source ฟรี)
+3/5 **OpenClaw** (Open-Source ฟรี)
 • AI Agent แบบ Open-Source ที่รันบนเครื่องหรือเซิร์ฟเวอร์ส่วนตัวเพื่อช่วยทำงานอัตโนมัติ
 • ข้อควรรู้: ต้องมีความรู้พื้นฐานด้าน Command Line และการตั้งค่าความปลอดภัยก่อนเปิดสิทธิ์เข้าถึงไฟล์/บัญชี
 • รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/openclaw.html
 
 ---
 
-5/5 รวมทั้งหมด 29 เครื่องมือที่ระบบตรวจลิงก์ให้อัตโนมัติทุกวัน + โหลดตัวอย่าง CSV ฟรีได้ที่:
+4/5 **Prompts.Chat** (Open-Source ฟรี)
+• คลังรวมชุดคำสั่ง (AI Prompts) แบบ Open-Source ขนาดใหญ่ที่ชุมชนช่วยกันคัดสรรและใช้งานได้ฟรี
+• ข้อควรรู้: ชุดคำสั่งส่วนใหญ่เป็นภาษาอังกฤษ ต้องแปลหรือปรับบริบทให้เข้ากับงานและภาษาไทยก่อนใช้งานจริง
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/prompts-chat.html
+
+---
+
+5/5 รวมทั้งหมด 30 เครื่องมือที่ระบบตรวจลิงก์ให้อัตโนมัติทุกวัน + โหลดตัวอย่าง CSV ฟรีได้ที่:
 https://paulthosabhorn.github.io/thai-ai-tools-agent
