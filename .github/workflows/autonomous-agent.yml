@@ -69,7 +69,10 @@ jobs:
           git add data/ exports/
           if ! git diff --cached --quiet; then
             git commit -m "chore(agent): autonomous daily research & exports update [skip ci]"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push && break
+              sleep 3
+            done
           else
             echo "No data/export changes to commit."
           fi

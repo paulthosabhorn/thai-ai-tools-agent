@@ -2,8 +2,8 @@ name: ThaiAIHub 24/7 Auto-Fulfill Email Orders
 
 on:
   schedule:
-    # ตรวจสอบอีเมลสลิปและส่ง Pro Pack อัตโนมัติทุก 30 นาที ตลอด 24 ชม. (100% ฟรี)
-    - cron: "*/30 * * * *"
+    # ตรวจสอบอีเมลสลิปและส่ง Pro Pack อัตโนมัติทุก 30 นาที (นาทีที่ 15 และ 45 เพื่อไม่ชนรอบอัปเดตเว็บ 07:00 น.)
+    - cron: "15,45 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -56,7 +56,10 @@ jobs:
           git add data/fulfillment_ledger.json data/budget_ledger.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(fulfillment): update PDPA-safe hashed ledger [skip ci]"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push && break
+              sleep 3
+            done
           else
             echo "No fulfillment ledger changes."
           fi
