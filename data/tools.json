@@ -54,7 +54,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T14:05:42+07:00",
+    "last_verified_at": "2026-12-23T07:44:18+07:00",
     "consecutive_failures": 0
   },
   {
@@ -83,7 +83,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T14:05:42+07:00",
+    "last_verified_at": "2026-12-23T07:44:18+07:00",
     "consecutive_failures": 0
   },
   {
@@ -112,7 +112,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T14:05:42+07:00",
+    "last_verified_at": "2026-12-23T07:44:18+07:00",
     "consecutive_failures": 0
   },
   {
@@ -141,7 +141,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T14:05:42+07:00",
+    "last_verified_at": "2026-12-23T07:44:18+07:00",
     "consecutive_failures": 0
   },
   {
@@ -170,7 +170,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T14:05:42+07:00",
+    "last_verified_at": "2026-12-23T07:44:19+07:00",
     "consecutive_failures": 0
   },
   {
@@ -199,7 +199,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T14:05:42+07:00",
+    "last_verified_at": "2026-12-23T07:44:19+07:00",
     "consecutive_failures": 0
   },
   {
@@ -228,7 +228,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-21T08:02:26+07:00",
+    "last_verified_at": "2026-12-23T07:44:19+07:00",
     "consecutive_failures": 0
   },
   {
@@ -518,7 +518,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-20T14:05:35+07:00",
+    "last_verified_at": "2026-12-23T07:44:09+07:00",
     "consecutive_failures": 0
   },
   {
@@ -612,7 +612,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T21:57:59+07:00",
-    "last_verified_at": "2026-12-20T14:05:35+07:00",
+    "last_verified_at": "2026-12-23T07:44:09+07:00",
     "consecutive_failures": 0
   },
   {
@@ -643,7 +643,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:35+07:00",
-    "last_verified_at": "2026-12-21T08:02:26+07:00",
+    "last_verified_at": "2026-12-23T07:44:19+07:00",
     "consecutive_failures": 0
   },
   {

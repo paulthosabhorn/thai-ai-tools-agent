@@ -390,5 +390,16 @@
     "spent_thb": 0.0,
     "monthly_cap_thb": 100.0,
     "warnings_count": 0
+  },
+  {
+    "at": "2026-12-23T07:44:19+07:00",
+    "mode": "live-autonomous",
+    "total_tools": 28,
+    "newly_added_count": 0,
+    "newly_added_names": [],
+    "checked_existing": 10,
+    "spent_thb": 0.0,
+    "monthly_cap_thb": 100.0,
+    "warnings_count": 0
   }
 ]
