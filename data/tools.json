@@ -257,7 +257,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-21T08:02:27+07:00",
+    "last_verified_at": "2026-12-24T07:42:43+07:00",
     "consecutive_failures": 0
   },
   {
@@ -286,7 +286,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-21T08:02:27+07:00",
+    "last_verified_at": "2026-12-24T07:42:43+07:00",
     "consecutive_failures": 0
   },
   {
@@ -315,7 +315,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-21T08:02:28+07:00",
+    "last_verified_at": "2026-12-24T07:42:44+07:00",
     "consecutive_failures": 0
   },
   {
@@ -344,7 +344,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-21T08:02:28+07:00",
+    "last_verified_at": "2026-12-24T07:42:44+07:00",
     "consecutive_failures": 0
   },
   {
@@ -373,7 +373,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-22T07:43:42+07:00",
+    "last_verified_at": "2026-12-24T07:42:46+07:00",
     "consecutive_failures": 0
   },
   {
@@ -402,7 +402,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-22T07:43:42+07:00",
+    "last_verified_at": "2026-12-24T07:42:46+07:00",
     "consecutive_failures": 0
   },
   {
@@ -674,7 +674,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
-    "last_verified_at": "2026-12-21T08:02:27+07:00",
+    "last_verified_at": "2026-12-24T07:42:44+07:00",
     "consecutive_failures": 0
   },
   {
@@ -705,7 +705,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:36+07:00",
-    "last_verified_at": "2026-12-21T08:02:28+07:00",
+    "last_verified_at": "2026-12-24T07:42:44+07:00",
     "consecutive_failures": 0
   },
   {
@@ -736,7 +736,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:37+07:00",
-    "last_verified_at": "2026-12-21T08:02:28+07:00",
+    "last_verified_at": "2026-12-24T07:42:45+07:00",
     "consecutive_failures": 0
   },
   {
@@ -829,7 +829,37 @@
     "verified_status": "verified",
     "enriched_by": "openrouter:openrouter/free",
     "added_at": "2026-12-20T12:21:42+07:00",
-    "last_verified_at": "2026-12-21T08:02:28+07:00",
+    "last_verified_at": "2026-12-24T07:42:45+07:00",
     "consecutive_failures": 0
+  },
+  {
+    "slug": "random-earth",
+    "name": "Random Earth",
+    "url": "https://random.earth/",
+    "category": "research",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Spin the globe to visit a random place on Earth. Choose a country or try a random airport, beac",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Spin the globe to visit a random place on Earth. Choose a country or try a random airport, beach, stadium or castle on the satellite map.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.4,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=51008513",
+    "is_open_source": false,
+    "stars": null,
+    "hn_points": 80,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-24T07:42:47+07:00",
+    "last_verified_at": "2026-12-24T07:42:47+07:00"
   }
 ]
