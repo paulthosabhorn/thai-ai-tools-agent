@@ -1,28 +1,28 @@
 # เธรดสำหรับ X (Twitter) / Threads
 
-1/5 🧵 วันพฤหัสบดี — ออกแบบกราฟิกและทำสไลด์ไวขึ้น 5 เท่า
-คัด 3 เครื่องมือ AI ที่ใช้งานได้จริง + บอกข้อจำกัดตรง ๆ แบบไม่อวย (อัปเดต 2026-12-24) 👇
+1/5 🧵 วันศุกร์ — รวมเครื่องมือช่วยทำธุรกิจและสร้างรายได้สุจริต
+คัด 3 เครื่องมือ AI ที่ใช้งานได้จริง + บอกข้อจำกัดตรง ๆ แบบไม่อวย (อัปเดต 2026-12-25) 👇
 
 ---
 
-2/5 **Random Earth** (มีแพ็กเกจฟรี (Freemium))
-• เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Spin the globe to visit a random place on Earth. Choose a country or try a random airport, beac
-• ข้อควรรู้: สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/random-earth.html
+2/5 **Agency Agents** (Open-Source ฟรี)
+• ชุดแม่แบบบทบาท AI Agent แบบ Open-Source สำหรับจำลองทีมงานด้านออกแบบ โค้ด การตลาด และตรวจสอบงาน
+• ข้อควรรู้: เป็นชุดแม่แบบข้อความ/คอนฟิก ไม่ใช่แอปแบบกดเปิดใช้งานทันที ต้องนำไปใช้คู่กับเครื่องมือ Agent อื่น
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/agency-agents.html
 
 ---
 
-3/5 **Claude** (มีแพ็กเกจฟรี (Freemium))
-• AI เด่นด้านงานเขียนที่อ่านเป็นธรรมชาติ การวิเคราะห์เอกสารยาว และการเขียนโค้ดคุณภาพสูง
-• ข้อควรรู้: แพ็กเกจฟรีมีโควต้าข้อความค่อนข้างจำกัดในช่วงเวลาที่คนใช้งานหนาแน่น
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/claude.html
+3/5 **n8n** (Open-Source ฟรี)
+• เครื่องมือเชื่อมระบบและสร้าง AI Agent Workflow อัตโนมัติแบบลากวาง ประหยัดกว่าเจ้าใหญ่หลายเท่า
+• ข้อควรรู้: ถ้าติดตั้งเองต้องมีความรู้พื้นฐานด้าน Docker/เซิร์ฟเวอร์บ้าง
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/n8n.html
 
 ---
 
-4/5 **Obsidian** (ฟรี 100%)
-• แอปจดบันทึกและสร้างคลังความรู้แบบไฟล์ Markdown บนเครื่องตัวเอง เร็ว เป็นส่วนตัว และฟรีจริง
-• ข้อควรรู้: หน้าตาเน้นข้อความ ไม่ได้ออกแบบมาทำตารางสเปรดชีตหรือจัดการทีมแบบ Notion
-• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/obsidian.html
+4/5 **Firecrawl** (มีแพ็กเกจฟรี (Freemium))
+• ดึงข้อมูลจากหน้าเว็บและแปลงเป็น Markdown/JSON สะอาดพร้อมส่งเข้า AI Agent และ RAG
+• ข้อควรรู้: แพ็กเกจฟรีบน Cloud มีจำกัดจำนวนเครดิตต่อเดือน หากดึงข้อมูลจำนวนมากต้องคุมโควต้าหรือติดตั้งเอง
+• รายละเอียด: https://paulthosabhorn.github.io/thai-ai-tools-agent/tools/firecrawl.html
 
 ---
 
