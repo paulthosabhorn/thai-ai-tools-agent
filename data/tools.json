@@ -54,7 +54,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-23T07:44:18+07:00",
+    "last_verified_at": "2026-12-26T07:43:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -83,7 +83,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-23T07:44:18+07:00",
+    "last_verified_at": "2026-12-26T07:43:06+07:00",
     "consecutive_failures": 0
   },
   {
@@ -112,7 +112,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-23T07:44:18+07:00",
+    "last_verified_at": "2026-12-26T07:43:07+07:00",
     "consecutive_failures": 0
   },
   {
@@ -141,7 +141,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-23T07:44:18+07:00",
+    "last_verified_at": "2026-12-26T07:43:07+07:00",
     "consecutive_failures": 0
   },
   {
@@ -170,7 +170,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-23T07:44:19+07:00",
+    "last_verified_at": "2026-12-26T07:43:07+07:00",
     "consecutive_failures": 0
   },
   {
@@ -199,7 +199,7 @@
     "is_open_source": true,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-23T07:44:19+07:00",
+    "last_verified_at": "2026-12-26T07:43:07+07:00",
     "consecutive_failures": 0
   },
   {
@@ -228,7 +228,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-23T07:44:19+07:00",
+    "last_verified_at": "2026-12-26T07:43:07+07:00",
     "consecutive_failures": 0
   },
   {
@@ -257,7 +257,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-24T07:42:43+07:00",
+    "last_verified_at": "2026-12-26T07:43:08+07:00",
     "consecutive_failures": 0
   },
   {
@@ -286,7 +286,7 @@
     "is_open_source": false,
     "verified_status": "verified",
     "added_at": "2026-12-19T00:00:00+07:00",
-    "last_verified_at": "2026-12-24T07:42:43+07:00",
+    "last_verified_at": "2026-12-26T07:43:08+07:00",
     "consecutive_failures": 0
   },
   {
@@ -643,7 +643,7 @@
     "verified_status": "verified",
     "enriched_by": "editorial-thai-verified",
     "added_at": "2026-12-19T22:01:35+07:00",
-    "last_verified_at": "2026-12-23T07:44:19+07:00",
+    "last_verified_at": "2026-12-26T07:43:07+07:00",
     "consecutive_failures": 0
   },
   {
@@ -861,5 +861,65 @@
     "enriched_by": "rule-based-zero-cost",
     "added_at": "2026-12-24T07:42:47+07:00",
     "last_verified_at": "2026-12-24T07:42:47+07:00"
+  },
+  {
+    "slug": "swift-native",
+    "name": "Swift Native",
+    "url": "https://github.com/cl3m/swift-native",
+    "category": "writing",
+    "pricing_tier": "opensource",
+    "pricing_note_th": "ซอฟต์แวร์ Open-Source (ตรวจสอบสัญญาอนุญาตและเงื่อนไขการใช้งานล่าสุดที่เว็บทางการ)",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Write iOS and Android apps in Swift, with real native views and hot reload. - cl3m/swift-native",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Write iOS and Android apps in Swift, with real native views and hot reload. - cl3m/swift-native",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "เป็นเครื่องมือ Open-Source ที่ตรวจสอบโค้ดและต่อยอดได้"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.0,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=51049676",
+    "is_open_source": true,
+    "stars": null,
+    "hn_points": 40,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-26T07:43:09+07:00",
+    "last_verified_at": "2026-12-26T07:43:09+07:00"
+  },
+  {
+    "slug": "elaris",
+    "name": "Elaris",
+    "url": "https://www.elarisbrowser.com/",
+    "category": "research",
+    "pricing_tier": "freemium",
+    "pricing_note_th": "ตรวจสอบแพ็กเกจฟรีและราคาล่าสุดที่เว็บไซต์ทางการ",
+    "tagline_th": "เครื่องมือที่ค้นพบอัตโนมัติจาก Hacker News (Show HN): Browse the web you know with Elaris, an independent, open-source browser built on Ladybird, a w",
+    "summary_th": "ค้นพบและตรวจสอบลิงก์อัตโนมัติจากแหล่งข้อมูลสาธารณะ (Hacker News (Show HN)) รายละเอียดต้นทาง: Browse the web you know with Elaris, an independent, open-source browser built on Ladybird, a web engine written from scratch.",
+    "pros_th": [
+      "ผ่านการตรวจสอบว่าลิงก์ทางการใช้งานได้จริง และมีชุมชน/แหล่งอ้างอิงชัดเจน (Hacker News (Show HN))",
+      "สามารถเข้าไปทดลองดูรายละเอียดและเงื่อนไขจากผู้พัฒนาได้โดยตรง"
+    ],
+    "cons_th": [
+      "สรุปเบื้องต้นจากโหมดอัตโนมัติแบบประหยัดงบ (0 บาท) ควรตรวจสอบฟีเจอร์และราคาล่าสุดจากเว็บทางการก่อนใช้งานจริง",
+      "อินเทอร์เฟซหลักมักเป็นภาษาอังกฤษ ควรทดสอบการรองรับภาษาไทยกับงานของคุณก่อน"
+    ],
+    "best_for_th": "ผู้ที่มองหาเครื่องมือ AI และซอฟต์แวร์รุ่นใหม่ที่เพิ่งได้รับความสนใจในชุมชนเทคโนโลยี",
+    "thai_support": "รอการทดสอบเพิ่มเติม (ตรวจสอบที่เว็บทางการ)",
+    "value_score": 8.0,
+    "source_name": "Hacker News (Show HN)",
+    "source_url": "https://news.ycombinator.com/item?id=51029005",
+    "is_open_source": false,
+    "stars": null,
+    "hn_points": 44,
+    "verified_status": "verified",
+    "enriched_by": "rule-based-zero-cost",
+    "added_at": "2026-12-26T07:43:09+07:00",
+    "last_verified_at": "2026-12-26T07:43:09+07:00"
   }
 ]
